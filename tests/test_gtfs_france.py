@@ -168,3 +168,57 @@ def test_registered():
     for series in ("rail", "cities", "k"):
         assert {"gtfs-france-" + series, "gtfs-france-%s-feeds" % series} <= set(W.ALL)
     assert W.ALL["gtfs-france-cities"].data_dir(8).endswith("gtfs-france/cities/8/concat")
+
+
+spec_e = importlib.util.spec_from_file_location("gtfs_france_expected", os.path.join(ROOT, "scripts", "gtfs_france_expected.py"))
+E = importlib.util.module_from_spec(spec_e)
+spec_e.loader.exec_module(E)
+
+
+def write_csv(path, header, rows):
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(header)
+        w.writerows(rows)
+
+
+def test_iri_safe():
+    assert E.iri_safe("A:B C/é") == "A%3AB%20C%2Fé"
+    assert E.iri_safe("a-b._~") == "a-b._~"
+
+
+def test_expected_geometry_and_trip_bounds(tmp_path):
+    write_csv(tmp_path / "SHAPES.csv", ["feed_id", "shape_id", "shape_pt_lat", "shape_pt_lon", "shape_pt_sequence", "shape_dist_traveled"],
+              [["f", "S", "45.1", "4.1", "10", ""], ["f", "S", "45.0", "4.0", "2", ""], ["g", "S", "1", "2", "1", ""]])
+    write_csv(tmp_path / "STOP_TIMES.csv", ["feed_id", "trip_id", "arrival_time", "departure_time", "stop_id", "stop_sequence"],
+              [["f", "T", "08:10:00", "08:11:00", "P2", "2"], ["f", "T", "08:00:00", "08:01:00", "P1", "1"],
+               ["f", "T", "25:00:00", "", "P3", "3"]])
+    out = io.StringIO()
+    assert E.geometry(str(tmp_path), out) == 4
+    nt = out.getvalue()
+    assert '"LINESTRING(4.0 45.0, 4.1 45.1)"' in nt          # the order of the sequence
+    assert "<http://transport.linkeddata.es/g/metro/shape/S>" in nt   # the feed in the IRI
+    out = io.StringIO()
+    assert E.trip_bounds(str(tmp_path), out) == 2
+    assert '#firstDeparture> "08:01:00"' in out.getvalue() and '#lastArrival> "25:00:00"' in out.getvalue()
+
+
+def test_expected_issues():
+    recs = [{"id": 7, "metadata": {"issues_count": {"DuplicateStops": 3},
+                                   "networks_start_end_dates": {"Le Réseau": {"start_date": "2026-01-01", "end_date": "2026-12-31"}}}}]
+    out = io.StringIO()
+    assert E.issues(recs, out) == 7
+    nt = out.getvalue()
+    assert '<https://transport.data.gouv.fr/resources/7#issues-DuplicateStops> <http://www.w3.org/ns/dqv#value> "3"^^' in nt
+    assert "#network-Le%20Réseau>" in nt and '"Le Réseau"' in nt
+
+
+def test_france_module_mappings():
+    for c in ("lists", "lv-join"):
+        w = W.ALL["gtfs-france-cities-" + c]
+        text = open(w.mapping, encoding="utf-8").read()
+        assert "/madrid/" not in text and "{feed_id}" in text
+        from rdflib import Graph
+        Graph().parse(data=text, format="turtle")
+    lv = open(W.ALL["gtfs-france-cities-lv-join"].mapping, encoding="utf-8").read()
+    assert lv.count('rml:parent "feed_id" ; rml:child "feed_id"') == 2
