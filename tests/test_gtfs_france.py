@@ -316,3 +316,13 @@ def test_unpack_catalog(tmp_path, monkeypatch):
     d = tmp_path / "catalog"
     assert (d / "candidates.csv").exists() and (d / "datasets-2026-11-28.json").exists()
     assert len(list((d / "datasets").iterdir())) == 493
+
+
+def test_redact_url():
+    """An access key of a producer, published in the catalogue, is not copied."""
+    u = "https://app.mecatran.com/utw/ws/gtfsfeed/static/x?apiKey=0123abcd&type=gtfs"
+    assert G.redact_url(u) == "https://app.mecatran.com/utw/ws/gtfsfeed/static/x?apiKey=REDACTED&type=gtfs"
+    assert G.redact_url("https://a/b?Key=abc") == "https://a/b?Key=REDACTED"
+    assert G.redact_url("https://a/GTFS.zip") == "https://a/GTFS.zip"
+    for r in csv.DictReader(open(G.MANIFEST, encoding="utf-8")):
+        assert G.redact_url(r["original_url"]) == r["original_url"], r["feed"]

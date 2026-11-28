@@ -71,7 +71,10 @@ python3 -m gtfs_france.snapshot stats      # stats.csv
 `fetch` downloads every archive from its **permanent URL** (column `source`: `PAN history`): the copy archived by
 transport.data.gouv.fr on the date recorded (`archived_at`), not the producer's current file,
 which changes every few days. A checksum that differs from the manifest stops the script. The
-download limit is 2 GB (`--max-bytes`).
+download limit is 2 GB (`--max-bytes`). The access keys that some producers put in their
+original URLs (`apiKey=`, `key=`…), as the catalogue publishes them, are replaced by `REDACTED`
+in the files of this repository (`redact_url`): the archives are fetched from their permanent
+URL, and the original URL stays on the page of the dataset.
 
 **Lyon (TCL)** is the exception (column `source`: `manual: manual/GTFS_TCL.ZIP`): its producer,
 SYTRAL Mobilités, distributes it from data.grandlyon.com to identified users only (Licence

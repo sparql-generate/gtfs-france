@@ -188,6 +188,16 @@ def last_copy(record, resource_id):
     return copies[-1] if copies else None
 
 
+# The value of an access key in a URL of a producer, as the catalogue publishes it, is not
+# copied into the files of the snapshot: the archives are fetched from their permanent URL.
+SECRET_PARAM = re.compile(r'([?&](?:[Aa]pi_?[Kk]ey|[Kk]ey|secret|sig|token|access_token))=[^&"\s,<>\\]+')
+
+
+def redact_url(url):
+    """The URL with the value of every access-key parameter replaced by REDACTED."""
+    return SECRET_PARAM.sub(r"\1=REDACTED", url or "")
+
+
 def cmd_candidates(a):
     d = os.path.join(DATA, "catalog")
     listing = os.path.join(d, "datasets-%s.json" % a.date)
@@ -207,7 +217,8 @@ def cmd_candidates(a):
                 "dataset_id": x["id"], "resource_id": r["id"], "title": x["title"],
                 "publisher": (x.get("publisher") or {}).get("name", ""),
                 "licence": x["licence"], "page_url": x.get("page_url", ""),
-                "original_url": r.get("original_url", ""), "url": r.get("url", ""),
+                "original_url": redact_url(r.get("original_url", "")),
+                "url": redact_url(r.get("url", "")),
                 "available": r.get("is_available"), "has_shapes": m.get("has_shapes"),
                 "modes": " ".join(m.get("modes") or []), "end_date": m.get("end_date") or "",
                 "trips": s.get("trips_count") or 0, "routes": s.get("routes_count") or 0,
