@@ -254,3 +254,13 @@ def test_catalog_nested(tmp_path, monkeypatch):
     assert [d["id"] for d in data] == ["d1", "copy-1-d1"] and data[1]["resources"][0]["id"] == "copy-1-1"
     text = open(w.job(2, str(tmp_path / "w"))["rml_absolute"], encoding="utf-8").read()
     assert w.data_dir(2) + "/datasets.json" in text and "rml:IterableField" in text
+
+
+def test_raw_codes(tmp_path):
+    w = W.ALL["gtfs-france-cities-raw"]
+    g = w.graph("/data/")
+    from rdflib import Namespace
+    R = Namespace("http://w3id.org/rml/")
+    G2 = Namespace(w.GREL)
+    fes = list(g.subjects(R.function, G2.string_replace))
+    assert len(fes) == 1 and len(list(g.objects(fes[0], R.input))) == 3
