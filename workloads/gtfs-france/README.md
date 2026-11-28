@@ -90,8 +90,11 @@ are not in the rail core (364); ordered by the uncompressed size of their archiv
 
 The cities series, each city in a magnifying circle at its own scale, drawn from the shapes of
 its feed (Lyon has none: the segments between consecutive stops of its trips); the rail core
-(3), drawn from the segments between consecutive stops of its trips; the regional aggregate of
-Auvergne-Rhône-Alpes (9), drawn in place from its shapes.
+(3), which has no shapes: every pair of consecutive stops of its rail trips is routed on the open
+lines of the national rail network (the shapes of the lines of SNCF Réseau), and the width of a
+track is the number of trips that pass on it (stations abroad and the lines of the RATP are not
+in that network: a pair shorter than 30 km in France is drawn straight, the others are left
+out); the regional aggregate of Auvergne-Rhône-Alpes (9), drawn in place from its shapes.
 
 ![The whole territory (10) and the k series, with the overseas feeds in insets](maps/scales-territory.png)
 
@@ -99,8 +102,9 @@ The whole territory (10), every stop of its feeds, and the k series, each feed a
 nearest to the median of its stops, by tier of size; the overseas feeds in the insets.
 
 Both maps are drawn by `scripts/gtfs_france_maps.py` from the normalised feeds, after `build`
-(it needs geopandas, matplotlib and pyproj, which `requirements.txt` does not list; it downloads
-the boundaries into `data/gtfs-france/maps/src/` on first use):
+(it needs geopandas, matplotlib, pyproj and scipy, which `requirements.txt` does not list; it
+downloads the boundaries and the lines of the rail network into `data/gtfs-france/maps/src/` on
+first use):
 
 ```sh
 python3 scripts/gtfs_france_maps.py      # workloads/gtfs-france/maps/scales-{cities,territory}.png
@@ -109,7 +113,8 @@ python3 scripts/gtfs_france_maps.py      # workloads/gtfs-france/maps/scales-{ci
 The maps are produced works of the feeds: they contain information of the feeds of
 transport.data.gouv.fr, snapshot of 2026-11-28, made available under the Open Database License
 (ODbL) or the Licence Ouverte, and of the feeds of Île-de-France Mobilités and of SYTRAL
-Mobilités (TCL), made available under the Licence Mobilités. Boundaries: IGN ADMIN EXPRESS
+Mobilités (TCL), made available under the Licence Mobilités, and of the « Fichier de formes des
+lignes du Réseau Ferré National » of SNCF Réseau, made available under the ODbL. Boundaries: IGN ADMIN EXPRESS
 (Licence Ouverte, via [france-geojson](https://github.com/gregoiredavid/france-geojson)),
 Natural Earth (public domain).
 

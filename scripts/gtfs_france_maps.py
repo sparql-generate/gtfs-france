@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Maps of the scales of GTFS France, drawn from the feeds of the snapshot.
 
-  scales-cities.png     the national view: the regions, the rail core (segments between
-                        consecutive stops of its trips), the regional aggregate of
+  scales-cities.png     the national view: the regions, the rail core (its rail trips laid
+                        on the tracks of SNCF Reseau, width by trips), the regional aggregate of
                         Auvergne-Rhone-Alpes (its shapes, in place), and one magnifying
                         circle per city of the cities series (its shapes, or the segments
                         between consecutive stops of its trips when it has none), each named
@@ -19,9 +19,11 @@ normalised), and boundaries, downloaded on first use into data/gtfs-france/maps/
   departements.geojson, regions.geojson  IGN ADMIN EXPRESS, Licence Ouverte, via
                                          https://github.com/gregoiredavid/france-geojson
   ne_10m_admin_0_countries.zip           Natural Earth, public domain
+  rfn-formes.geojson                     SNCF Reseau, shapes of the lines of the national rail
+                                         network, ODbL
 The lines of every feed are cached in data/gtfs-france/maps/cache/ (delete it to recompute).
 
-Needs geopandas (>= 1.0), matplotlib and pyproj, which requirements.txt does not list; the font
+Needs geopandas (>= 1.0), matplotlib, pyproj and scipy, which requirements.txt does not list; the font
 is Liberation Sans Narrow (matplotlib falls back to its default font without it).
 
 Usage: python3 scripts/gtfs_france_maps.py [--only cities|territory|scales] [--out DIR] [--dpi 300]
@@ -64,6 +66,10 @@ SOURCES_URL = {
         "https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/regions.geojson",
     "ne_10m_admin_0_countries.zip":
         "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip",
+    # SNCF Reseau, « Fichier de formes des lignes du Reseau Ferre National », ODbL
+    "rfn-formes.geojson":
+        "https://ressources.data.sncf.com/api/explore/v2.1/catalog/datasets/"
+        "formes-des-lignes-du-rfn/exports/geojson",
 }
 
 
@@ -239,6 +245,157 @@ def network(feed):
     return lines
 
 
+# ---------------------------------------------------------------- the rail core on the tracks
+
+RFN_OPEN = ("EXPLOITE", "S9A3")      # lines in service, or in works
+DIAG = []                            # the pairs not routed, for inspection
+
+
+def rail_on_tracks(feeds):
+    """The trips of the rail core laid on the tracks of the national rail network.
+
+    Every pair of consecutive stops of a rail trip (route type 2) is routed on the open lines of the Reseau Ferre
+    National (SNCF Reseau) by the shortest path between the track nodes nearest to the two
+    stops; every track segment counts the trips that pass on it. Returns
+    ([(trips, Nx2 array)], routed pairs, pairs, trips of the unrouted pairs, trips). A pair is
+    not routed when a stop is more than 1.5 km from a line in service (a station abroad, a line
+    of the RATP) or when the path is much longer than the straight line; a pair not routed
+    shorter than 30 km in France is drawn straight, the others (abroad) are left out. Cached."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import dijkstra
+    from scipy.spatial import cKDTree
+
+    cpath = os.path.join(CACHE, "rail-%s.pkl" % "-".join(feeds))
+    if os.path.exists(cpath):
+        with open(cpath, "rb") as f:
+            return pickle.load(f)
+    rfn = gpd.read_file(os.path.join(SRC, "rfn-formes.geojson"))
+    rfn = rfn[rfn.mnemo.isin(RFN_OPEN)].to_crs(L93)
+    # the graph: every vertex of the simplified lines; the ends of a line joined to the
+    # nearest vertex of another line within 1 km (junctions)
+    coords, line_of, edges = [], [], []
+    n = 0
+    for li, geom in enumerate(rfn.geometry):
+        xy = np.asarray(shapely.simplify(geom, 20.0).coords)[:, :2]
+        coords.append(xy)
+        line_of.append(np.full(len(xy), li))
+        edges.append(np.column_stack([np.arange(n, n + len(xy) - 1), np.arange(n + 1, n + len(xy))]))
+        n += len(xy)
+    xy = np.vstack(coords)
+    line_of = np.concatenate(line_of)
+    edges = np.vstack(edges)
+    tree = cKDTree(xy)
+    ends = np.concatenate([[0], np.cumsum([len(c) for c in coords])])
+    extra = []
+    for li in range(len(coords)):
+        for v in (ends[li], ends[li + 1] - 1):
+            for w in tree.query_ball_point(xy[v], 1000.0):
+                if line_of[w] != li:
+                    extra.append((v, w))
+    # lines that cross or touch away from their ends
+    extra += [(i, j) for i, j in tree.query_pairs(25.0) if line_of[i] != line_of[j]]
+    if extra:
+        edges = np.vstack([edges, np.array(extra)])
+    w = np.hypot(*(xy[edges[:, 0]] - xy[edges[:, 1]]).T) + 1e-3
+    graph = coo_matrix((np.concatenate([w, w]),
+                        (np.concatenate([edges[:, 0], edges[:, 1]]),
+                         np.concatenate([edges[:, 1], edges[:, 0]]))), shape=(n, n)).tocsr()
+
+    # the pairs of consecutive stops, with their number of trips
+    tr = to_l93()
+    pairs = {}
+    stop_xy = {}
+    total_trips = 0
+    for feed in feeds:
+        st = read_table(feed, "STOP_TIMES", ["trip_id", "stop_id", "stop_sequence"])
+        routes = read_table(feed, "ROUTES", ["route_id", "route_type"])
+        trips = read_table(feed, "TRIPS", ["trip_id", "route_id"])
+        rail = set(routes.route_id[routes.route_type.astype(str) == "2"])
+        st = st[st.trip_id.isin(set(trips.trip_id[trips.route_id.isin(rail)]))]
+        st["seq"] = pd.to_numeric(st.stop_sequence, errors="coerce")
+        st = st.dropna(subset=["seq"]).sort_values(["trip_id", "seq"], kind="stable")
+        nxt = st.shift(-1)
+        same = st.trip_id.values == nxt.trip_id.values
+        a = (feed + "/" + st.stop_id.values[same].astype(str))
+        b = (feed + "/" + nxt.stop_id.values[same].astype(str))
+        swap = a > b
+        df = pd.DataFrame({"a": np.where(swap, b, a), "b": np.where(swap, a, b)})
+        df = df[df.a != df.b]
+        for (u, v), c in df.value_counts().items():
+            pairs[(u, v)] = pairs.get((u, v), 0) + c
+        total_trips += df.shape[0]
+        s = stops_lonlat(feed)
+        x, y = tr.transform(s.lon.values, s.lat.values)
+        stop_xy.update(zip(feed + "/" + s.stop_id.astype(str), zip(x, y)))
+    names = sorted({u for p in pairs for u in p} & set(stop_xy))
+    sxy = np.array([stop_xy[u] for u in names])
+    dist, node = tree.query(sxy)
+    snap = {u: int(k) for u, k, d in zip(names, node, dist) if d <= 1500.0}
+
+    # route, origin by origin
+    by_origin = {}
+    unrouted = 0
+    for (u, v), c in pairs.items():
+        if u in snap and v in snap and snap[u] != snap[v]:
+            by_origin.setdefault(snap[u], []).append(
+                (snap[v], c, np.hypot(*np.subtract(stop_xy[u], stop_xy[v])), u, v))
+        elif not (u in snap and v in snap and snap[u] == snap[v]):
+            unrouted += c
+            DIAG.append(("snap", u, v, c))
+    count = {}
+    origins = sorted(by_origin)
+    routed = 0
+    for i in range(0, len(origins), 64):
+        batch = origins[i:i + 64]
+        limit = max(1.6 * d + 15 * KM for o in batch for _, _, d, _, _ in by_origin[o])
+        dmat, pred = dijkstra(graph, indices=batch, limit=limit, return_predecessors=True)
+        for row, o in enumerate(batch):
+            for t, c, d, u, v in by_origin[o]:
+                if not np.isfinite(dmat[row, t]) or dmat[row, t] > 1.6 * d + 15 * KM:
+                    unrouted += c
+                    DIAG.append(("path", u, v, c, d, dmat[row, t]))
+                    continue
+                routed += 1
+                k = t
+                while k != o:
+                    j = pred[row, k]
+                    e = (min(j, k), max(j, k))
+                    count[e] = count.get(e, 0) + c
+                    k = j
+    segs = [(c, xy[[a, b]]) for (a, b), c in count.items()]
+    # a short pair not routed, both stops in France (the RER on the lines of the RATP, a gap in
+    # the shapes of the lines): a straight segment
+    short = 0
+    for kind, u, v, c, *rest in DIAG:
+        if u in stop_xy and v in stop_xy:
+            p, q = np.asarray(stop_xy[u]), np.asarray(stop_xy[v])
+            if np.hypot(*(p - q)) < 30 * KM and in_france(*to_l93().transform(*np.array([p, q]).T,
+                                                                               direction="INVERSE")).all():
+                segs.append((c, np.array([p, q])))
+                short += c
+    out = (segs, routed, len(pairs), unrouted - short, total_trips)
+    os.makedirs(CACHE, exist_ok=True)
+    with open(cpath, "wb") as f:
+        pickle.dump(out, f)
+    return out
+
+
+RAIL_CLASSES = [(1, 0.2), (50, 0.45), (200, 0.75), (800, 1.1)]   # trips -> line width (pt)
+RAIL_TRACK = "#5b5650"
+
+
+def draw_rail(ax, feeds, scale=1.0, zorder=4):
+    segs, routed, npairs, unrouted, trips = rail_on_tracks(feeds)
+    print("rail core on the tracks: %d of %d pairs of stops routed; %d of %d stop-to-stop "
+          "passages left out" % (routed, npairs, unrouted, trips))
+    for i, (lo, lw) in enumerate(RAIL_CLASSES):
+        hi = RAIL_CLASSES[i + 1][0] if i + 1 < len(RAIL_CLASSES) else float("inf")
+        part = [xy for c, xy in segs if lo <= c < hi]
+        if part:
+            ax.add_collection(LineCollection(part, colors=RAIL_TRACK, linewidths=lw * scale,
+                                             zorder=zorder + i * 0.01, capstyle="round"))
+
+
 def scales():
     with open(os.path.join(WL, "scales.csv"), newline="", encoding="utf-8") as f:
         return {(r["series"], r["scale"]): r for r in csv.DictReader(f)}
@@ -313,9 +470,9 @@ def scalebar(ax, x, y, length_km, label=None, lw=0.8):
             ha="center", va="bottom", fontsize=6, zorder=20)
 
 
-SOURCES = ("Data: GTFS feeds of transport.data.gouv.fr, snapshot of 2026-11-28 (ODbL, Licence Ouverte; "
-           "Île-de-France Mobilités and TCL under the Licence Mobilités). Boundaries: IGN ADMIN EXPRESS, "
-           "Natural Earth. Lambert-93.")
+SOURCES = ("Data: GTFS feeds of transport.data.gouv.fr, snapshot of 2026-11-28\n"
+           "(ODbL, Licence Ouverte; Île-de-France Mobilités and TCL under the Licence Mobilités).\n"
+           "Tracks: SNCF Réseau (ODbL). Boundaries: IGN ADMIN EXPRESS, Natural Earth. Lambert-93.")
 
 # ---------------------------------------------------------------- figure 1: cities
 
@@ -371,12 +528,8 @@ def fig_cities(dpi):
     ax.text(cx - 34 * KM, cy - 113 * KM, "regional aggregate (shapes)", fontsize=5.5,
             style="italic", color=REGION_TEXT, ha="left", va="center", zorder=12, path_effects=HALO)
 
-    # 3 (rail series): the rail core, stop-to-stop
-    rail = []
-    for f in sc[("rail", "3")]["feeds"].split():
-        rail += network(f)
-    rail = [(False, xy) for _, xy in rail]
-    draw_lines(ax, rail, bus_lw=0.2, bus_c=RAIL, zorder=4, alpha=0.45)
+    # 3 (rail series): the rail core, on the tracks
+    draw_rail(ax, sc[("rail", "3")]["feeds"].split())
 
     # 1..8: the cities, magnified
     for k, spec in CITIES.items():
@@ -436,21 +589,28 @@ def fig_cities(dpi):
     lx, ly = -130 * KM, 6250 * KM
     items = [("line", NET_HEAVY, 1.0, "tram, metro, rail (shapes)"),
              ("line", NET_BUS, 0.6, "bus, coach (shapes)"),
-             ("line", RAIL, 0.8, "rail core: SNCF, Transilien, Trenitalia (3),\nsegments between consecutive stops"),
+             ("rail", RAIL_TRACK, 0, "rail core (3), on the tracks of SNCF Réseau;\nwidth: 1-49, 50-199, 200-799, 800+ trips"),
              ("line", ARA_LINE, 0.8, "Auvergne-Rhône-Alpes (9)"),
              ("circle", LOUPE_EDGE, 0.8, "area magnified in the circle")]
     ax.text(lx, ly + 22 * KM, "The cities series, the rail core and the region", fontsize=6.5,
             fontweight="bold", va="bottom", zorder=20)
+    yy, prev = ly + 30 * KM, 0
     for i, (kind, c, lw, text) in enumerate(items):
-        yy = ly - i * 30 * KM
+        cur = text.count("\n")
+        yy -= 30 * KM + 6 * KM * (prev + cur)
+        prev = cur
         if kind == "line":
             ax.plot([lx, lx + 40 * KM], [yy, yy], color=c, lw=lw, zorder=20)
+        elif kind == "rail":
+            for j, (_, w) in enumerate(RAIL_CLASSES):
+                ax.plot([lx + j * 10 * KM, lx + j * 10 * KM + 8 * KM], [yy, yy], color=c, lw=w,
+                        zorder=20, solid_capstyle="butt")
         else:
             ax.add_patch(Circle((lx + 20 * KM, yy), 11 * KM, facecolor="none", edgecolor=c, lw=lw,
                                 zorder=20))
         ax.text(lx + 50 * KM, yy, text, fontsize=5.8, va="center", zorder=20, linespacing=0.95)
     scalebar(ax, lx, 6010 * KM, 200)
-    ax.text(1410 * KM, 5968 * KM, SOURCES.replace(" (ODbL", "\n(ODbL").replace(" Boundaries", "\nBoundaries"),
+    ax.text(1410 * KM, 5968 * KM, SOURCES,
             fontsize=4.8, color="#6b6b6b", ha="right", va="bottom", zorder=20, linespacing=1.0)
     out = os.path.join(OUT, "scales-cities.png")
     fig.savefig(out, dpi=dpi)
@@ -609,7 +769,7 @@ def fig_territory(dpi):
         axi.plot([bx, bx + L], [by, by], color=INK, lw=0.7, zorder=20)
         axi.text(bx + L / 2, by + (yl1 - yl0) * 0.03, "%d km" % (L / KM), fontsize=5, ha="center",
                  va="bottom", zorder=20, path_effects=HALO)
-    ax.text(1262 * KM, 6036 * KM, SOURCES.replace(" (ODbL", "\n(ODbL").replace(" Boundaries", "\nBoundaries"),
+    ax.text(1262 * KM, 6036 * KM, SOURCES.replace("Tracks: SNCF Réseau (ODbL). ", ""),
             fontsize=4.8, color="#6b6b6b", ha="right", va="bottom", zorder=20, linespacing=1.0,
             path_effects=HALO)
     out = os.path.join(OUT, "scales-territory.png")
@@ -682,11 +842,8 @@ def fig_scales(dpi):
     ax.text(700 * KM, 6395 * KM, "9  AUVERGNE-RHÔNE-ALPES", fontsize=7, fontweight="bold",
             color=REGION_TEXT, ha="left", va="center", zorder=12, path_effects=halo)
 
-    # 3: the rail core
-    rail = []
-    for f in sc[("rail", "3")]["feeds"].split():
-        rail += [(False, xy) for _, xy in network(f)]
-    draw_lines(ax, rail, bus_lw=0.18, bus_c=RAIL, zorder=4, alpha=0.5)
+    # 3: the rail core, on the tracks
+    draw_rail(ax, sc[("rail", "3")]["feeds"].split(), scale=0.7)
 
     # k: the 100 smallest feeds, each at its stop nearest to the median of its stops (a ferry
     # feed of two ports would otherwise fall in the sea between them)
@@ -752,7 +909,7 @@ def fig_scales(dpi):
     lx, ly, step = -232 * KM, 6430 * KM, 33 * KM
     items = [("line", NET_HEAVY, 0.9, "tram, metro, rail"),
              ("line", NET_BUS, 0.5, "bus, coach"),
-             ("line", RAIL, 0.7, "3  rail core"),
+             ("line", RAIL_TRACK, 0.7, "3  rail core (width: trips)"),
              ("line", ARA_LINE, 0.7, "9  Auvergne-Rhône-Alpes"),
              ("dot", "#8d8270", 0, "10  a stop of the territory"),
              ("k", K_TIERS[2][1], 0, "k  a feed of k 100")]
@@ -768,7 +925,7 @@ def fig_scales(dpi):
     scalebar(ax, lx, 6045 * KM, 100, lw=0.6)
     ax.texts[-1].set_fontsize(6.5)
     ax.text(x1 - 6 * KM, y0 + 6 * KM,
-            "transport.data.gouv.fr, 2026-11-28; IDFM, TCL: Licence Mobilités. IGN, Natural Earth.",
+            "transport.data.gouv.fr, 2026-11-28; IDFM, TCL: Licence Mobilités. SNCF Réseau, IGN, Natural Earth.",
             fontsize=4.5, color="#6b6b6b", ha="right", va="bottom", zorder=20, path_effects=halo)
     out = os.path.join(OUT, "scales.png")
     fig.savefig(out, dpi=dpi)
