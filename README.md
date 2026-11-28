@@ -24,9 +24,9 @@ and the fingerprint of the outputs are maintained there.
 
 ```sh
 git clone https://github.com/sparql-generate/kgc-bench ../kgc-bench   # engines, suites, pins
-(cd ../kgc-bench && git checkout v0.2.0 && scripts/fetch_engines.sh)
+(cd ../kgc-bench && git checkout v0.2.1 && scripts/fetch_engines.sh)
 python3 -m venv ~/.venvs/gtfs-france && . ~/.venvs/gtfs-france/bin/activate
-pip install -e ".[test]"                    # gtfs_france, and kgc-bench v0.2.0 (the harness)
+pip install -e ".[test]"                    # gtfs_france, and kgc-bench v0.2.1 (the harness)
 export KGC_BENCH_ROOT=$PWD/../kgc-bench    # the checkout whose engines the harness runs
 python3 -m gtfs_france.snapshot all        # catalogue, archives (SHA-256 checked), feeds, scales
 pytest tests
