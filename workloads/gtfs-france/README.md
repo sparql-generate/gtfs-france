@@ -62,14 +62,27 @@ python3 -I scripts/gtfs_france.py select --rule hash --k 100  # manifest.csv
 ### The series and their scales
 
 Workloads `gtfs-france-<series>` (concatenated tables) and `gtfs-france-<series>-feeds` (one
-set of files per feed); the scale is a number in its series.
+set of files per feed); the scale is a number in its series, so that the harness orders the
+scales and does not run an engine above a scale it did not finish. Every scale has also a
+stable name (column `name` of `scales.csv`, link `data/gtfs-france/names/<name>`), as
+GTFS-Madrid-Bench is named after Madrid: a city added later takes a new level, and the names
+already cited do not change.
 
-| Series | Scale | Feeds |
-|---|---|---|
-| `rail` | 3 | the rail core: Réseau SNCF TGV, Intercités et TER (SNCF, ODbL), SNCF Transilien (SNCF, ODbL), Réseau national Trenitalia France (Licence Ouverte 2.0); no shapes |
-| `cities` | 1 to 9 | one network per level, of growing size: Bastia (Via Bastia), Niort (Tanlib), Saint-Étienne (STAS), Toulouse (Tisséo), Rennes (STAR), Lyon (TCL, Licence Mobilités), Nantes (Naolib), Paris (Île-de-France Mobilités, Licence Mobilités), the regional aggregate of Auvergne-Rhône-Alpes |
-| `cities` | 10 | the whole territory (rule T1, 420 feeds) |
-| `k` | 10, 50, 100 | the K smallest regional or urban feeds with shapes, by the uncompressed size of their archive: at K = 100, the volume of Saint-Étienne |
+| Series | Scale | Name | Feeds |
+|---|---|---|---|
+| `rail` | 3 | `gtfs-france-rail` | the rail core: Réseau SNCF TGV, Intercités et TER (SNCF, ODbL), SNCF Transilien (SNCF, ODbL), Réseau national Trenitalia France (Licence Ouverte 2.0); no shapes |
+| `cities` | 1 | `gtfs-bastia` | Bastia (Via Bastia) |
+| `cities` | 2 | `gtfs-niort` | Niort (Tanlib) |
+| `cities` | 3 | `gtfs-saint-etienne` | Saint-Étienne (STAS) |
+| `cities` | 4 | `gtfs-toulouse` | Toulouse (Tisséo) |
+| `cities` | 5 | `gtfs-lille` | Lille (Ilévia) |
+| `cities` | 6 | `gtfs-rennes` | Rennes (STAR) |
+| `cities` | 7 | `gtfs-lyon` | Lyon (TCL, Licence Mobilités) |
+| `cities` | 8 | `gtfs-nantes` | Nantes (Naolib) |
+| `cities` | 9 | `gtfs-paris` | Paris (Île-de-France Mobilités, Licence Mobilités) |
+| `cities` | 10 | `gtfs-auvergne-rhone-alpes` | the regional aggregate of Auvergne-Rhône-Alpes |
+| `cities` | 11 | `gtfs-france-territory` | the whole territory (rule T1, 420 feeds) |
+| `k` | 10, 50, 100 | `gtfs-france-k10`, `-k50`, `-k100` | the K smallest regional or urban feeds with shapes, by the uncompressed size of their archive: at K = 100, the volume of Saint-Étienne |
 
 **The whole territory (T1)**: every GTFS resource of the catalogue of 2026-11-28 (566
 resources of 493 datasets) that is of a public transit dataset, not one of the seven regional

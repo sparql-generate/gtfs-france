@@ -305,6 +305,17 @@ CITIES = [
 ]
 TERRITORY_LEVEL = 11
 K_SERIES = [10, 50, 100]
+# The stable name of every scale (Maxime, 2026-11-28): a city or a region is named, as
+# GTFS-Madrid-Bench is named after Madrid; the levels stay the scales of the harness, and
+# data/gtfs-france/names/<name> is a link to <series>/<scale>. A city added later takes a
+# new level, and the names already cited do not change.
+NAMES = {("rail", 3): "gtfs-france-rail",
+         ("cities", 1): "gtfs-bastia", ("cities", 2): "gtfs-niort",
+         ("cities", 3): "gtfs-saint-etienne", ("cities", 4): "gtfs-toulouse",
+         ("cities", 5): "gtfs-lille", ("cities", 6): "gtfs-rennes", ("cities", 7): "gtfs-lyon",
+         ("cities", 8): "gtfs-nantes", ("cities", 9): "gtfs-paris",
+         ("cities", 10): "gtfs-auvergne-rhone-alpes", ("cities", 11): "gtfs-france-territory",
+         ("k", 10): "gtfs-france-k10", ("k", 50): "gtfs-france-k50", ("k", 100): "gtfs-france-k100"}
 
 
 def order_key(rule, salt):
@@ -400,10 +411,11 @@ def cmd_select(a):
     write_manifest(out)
     with open(SCALES, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["series", "scale", "label", "feeds"])
+        w.writerow(["series", "scale", "name", "label", "feeds"])
         for series, scale, label, rs in scales:
             terr = series == "cities" and scale == TERRITORY_LEVEL
-            w.writerow([series, scale, label, " ".join(feed_name(r, terr) for r in rs)])
+            w.writerow([series, scale, NAMES[(series, scale)], label,
+                        " ".join(feed_name(r, terr) for r in rs)])
 
 
 def manifest_row(r, feed):
@@ -617,6 +629,7 @@ def cmd_build(a):
         if a.series and sc["series"] not in a.series:
             continue
         build_scale(sc["series"], sc["scale"], sc["feeds"])
+        link_name(sc)
 
 
 def write_feeds_csv(d, feeds):
@@ -628,6 +641,16 @@ def write_feeds_csv(d, feeds):
         w.writerow(["feed"] + [t.lower() for t in TABLES])
         for x in feeds:
             w.writerow([x] + [os.path.join(os.path.abspath(d), "%s-%s.csv" % (t, x)) for t in TABLES])
+
+
+def link_name(sc):
+    """data/gtfs-france/names/<name>: a link to <series>/<scale> (NAMES)."""
+    d = os.path.join(DATA, "names")
+    os.makedirs(d, exist_ok=True)
+    link = os.path.join(d, sc["name"])
+    if os.path.lexists(link):
+        os.remove(link)
+    os.symlink(os.path.join("..", sc["series"], sc["scale"]), link)
 
 
 def build_scale(series, scale, feeds):

@@ -289,3 +289,24 @@ def test_expressive_workloads(tmp_path):
     for c, (sg, sa, shex, _) in W.GTFSFranceExpressive.FILES.items():
         for f in (sg, sa, shex):
             assert f is None or os.path.exists(os.path.join(ROOT, "workloads", "gtfs-france-existence", f)), f
+
+
+def test_names_of_the_scales():
+    """Every scale of scales.csv has its stable name (NAMES), each name once; the levels of
+    the cities series and of the territory all have one."""
+    rows = list(csv.DictReader(open(G.SCALES, encoding="utf-8")))
+    names = [r["name"] for r in rows]
+    assert len(set(names)) == len(names)
+    for r in rows:
+        assert G.NAMES[(r["series"], int(r["scale"]))] == r["name"]
+    assert {s for (series, s) in G.NAMES if series == "cities"} == set(range(1, G.TERRITORY_LEVEL + 1))
+    assert G.NAMES[("cities", 7)] == "gtfs-lyon"
+
+
+def test_link_name(tmp_path, monkeypatch):
+    monkeypatch.setattr(G, "DATA", str(tmp_path))
+    (tmp_path / "cities" / "7").mkdir(parents=True)
+    G.link_name({"series": "cities", "scale": "7", "name": "gtfs-lyon"})
+    G.link_name({"series": "cities", "scale": "7", "name": "gtfs-lyon"})   # again: replaced
+    assert os.readlink(tmp_path / "names" / "gtfs-lyon") == os.path.join("..", "cities", "7")
+    assert (tmp_path / "names" / "gtfs-lyon").is_dir()
