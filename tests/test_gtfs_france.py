@@ -239,3 +239,18 @@ def test_fn_subject_on_gtfs_france(tmp_path):
     assert j["sg_query"] is None
     c = open(W.ALL["gtfs-france-cities-fn-subject0"].job(1, str(tmp_path / "b"))["rml_absolute"], encoding="utf-8").read()
     assert "functionExecution" not in c
+
+
+def test_catalog_nested(tmp_path, monkeypatch):
+    cat = tmp_path / "gtfs-france" / "catalog"
+    cat.mkdir(parents=True)
+    import json
+    (cat / "datasets-2026-11-28.json").write_text(json.dumps(
+        [{"id": "d1", "title": "T", "licence": "lov2", "resources": [{"id": 1, "format": "GTFS"}, {"id": 2, "format": "csv"}]}]))
+    monkeypatch.setattr(W, "DATA", str(tmp_path))
+    w = W.GTFSFranceCatalog()
+    assert w.ensure_data(2)
+    data = json.load(open(os.path.join(w.data_dir(2), "datasets.json")))
+    assert [d["id"] for d in data] == ["d1", "copy-1-d1"] and data[1]["resources"][0]["id"] == "copy-1-1"
+    text = open(w.job(2, str(tmp_path / "w"))["rml_absolute"], encoding="utf-8").read()
+    assert w.data_dir(2) + "/datasets.json" in text and "rml:IterableField" in text
