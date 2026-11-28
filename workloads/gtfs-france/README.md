@@ -8,19 +8,21 @@ columns, its official RML mapping) so that the two can be compared.
 | | GTFS-Madrid-Bench | GTFS France |
 |---|---|---|
 | Data | one feed (Madrid metro), scaled by VIG 1.8: every table multiplied by N | N real feeds, as published |
-| Scale | the factor N (1, 5, 10, 50, 100, 500, 1000) | the number of feeds N, the first N of the manifest: 3 (the rail core), 13, 53, 103 |
+| Scale | the factor N (1, 5, 10, 50, 100, 500, 1000) | a set of real feeds, in three series (below) |
 | Identifiers | unique in the data set | unique in their feed only: every IRI carries the feed |
 | Shapes | in every copy (most of the triples) | only in the regional and urban feeds; none in the rail core |
 | Heterogeneity | none (copies) | absent optional files and columns, row orders, sizes from 6 to 159,379 trips |
 
-**Status: provisional.** The selection rule of the regional feeds (below) is not settled; the
-manifest is that of the default rule.
+**Status: provisional.** Lyon (TCL, Licence Mobilités, an account is needed to download it)
+is not in the snapshot yet.
 
 ## Contents of this directory
 
 | File | Content |
 |---|---|
-| `manifest.csv` | the snapshot: one row per feed (feed name, group and rank, dataset and resource ids, title, producer, licence and its SPDX id, page, original URL, **permanent URL of the archived copy**, date of the copy, size, **SHA-256 of the archive**, trips, shapes) |
+| `manifest.csv` | the snapshot: one row per archive (feed name, dataset and resource ids, title, producer, licence and its SPDX id, page, original URL, **permanent URL of the archived copy**, date of the copy, size, **SHA-256 of the archive**, trips, shapes, networks, whether it may be redistributed) |
+| `scales.csv` | the feeds of every scale of every series |
+| `facts.json` | facts of the data that the challenges rest on (`scripts/gtfs_france_facts.py`) |
 | `stats.csv` | rows and bytes of every normalised table of every feed |
 | `README.md` | this file |
 
@@ -48,23 +50,30 @@ python3 -I scripts/gtfs_france.py candidates                  # catalog/candidat
 python3 -I scripts/gtfs_france.py select --rule hash --k 100  # manifest.csv
 ```
 
-### The feeds
+### The series and their scales
 
-- **The rail core** (scale 3): Réseau SNCF TGV, Intercités et TER (SNCF, ODbL), SNCF Transilien
-  (SNCF, ODbL), Réseau national Trenitalia France (Trenitalia France, Licence Ouverte 2.0).
-  None has shapes.
-- **Regional and urban feeds** (scales 13, 53, 103: 10, 50, 100 of them). The candidates are the
-  GTFS resources of the catalogue of 2026-11-28 (566 resources of 493 datasets), minus, in this
-  order: the datasets that are not public transit; the regional aggregates
-  (« Agrégat des réseaux urbains et interurbains de … », which duplicate the urban networks);
-  licences other than ODbL and Licence Ouverte (`notspecified`, the Licence Mobilités);
-  unavailable resources; resources without an archived copy; feeds without shapes; feeds with
-  a rail mode (which duplicate the rail core); feeds whose validity ended before the date;
-  feeds without trips; and, in a dataset with several GTFS resources, all but the one with the
-  most trips. 364 candidates remain. **Rule `hash`** (default): the candidates in the order
-  of SHA-256(`gtfs-france-2026-11-28:<resource id>`), the first K; the scales are nested
-  (the 10 feeds of scale 13 are in scale 53). Rules `largest` and `smallest` order them by
-  trips.
+Workloads `gtfs-france-<series>` (concatenated tables) and `gtfs-france-<series>-feeds` (one
+set of files per feed); the scale is a number in its series.
+
+| Series | Scale | Feeds |
+|---|---|---|
+| `rail` | 3 | the rail core: Réseau SNCF TGV, Intercités et TER (SNCF, ODbL), SNCF Transilien (SNCF, ODbL), Réseau national Trenitalia France (Licence Ouverte 2.0); no shapes |
+| `cities` | 1 to 8 | one network per level, of growing size: Bastia (Via Bastia), Niort (Tanlib), Saint-Étienne (STAS), Toulouse (Tisséo), Rennes (STAR), Nantes (Naolib), Paris (Île-de-France Mobilités, Licence Mobilités), the regional aggregate of Auvergne-Rhône-Alpes |
+| `cities` | 9 | the whole territory (rule T1, 419 feeds) |
+| `k` | 10, 50, 100 | the K smallest regional or urban feeds with shapes, by the uncompressed size of their archive: at K = 100, the volume of Saint-Étienne |
+
+**The whole territory (T1)**: every GTFS resource of the catalogue of 2026-11-28 (566
+resources of 493 datasets) that is of a public transit dataset, not one of the seven regional
+aggregates (« Agrégat des réseaux urbains et interurbains de … », which republish urban
+networks), under the ODbL or the Licence Ouverte (or IDFM, by decision), available, archived,
+valid at the date and with trips; in a dataset with several resources, the one with the most
+trips and the others whose networks are not all in it; then no feed whose networks are all in a
+feed with more trips already taken; the rail core first; IDFM without its rail routes (RER,
+Transilien: the feed `r80921-norail`). The networks published only inside an aggregate are
+missing.
+
+**The k series**: the candidates are the resources above that have shapes, no rail mode, and
+are not in the rail core (364); ordered by the uncompressed size of their archive.
 
 ### Normalisation (untimed, part of the data set)
 
@@ -81,7 +90,7 @@ Every feed is written in the layout of GTFS-Madrid-Bench (`data/gtfs-france/feed
   one agency (GTFS allows it to be omitted then); times (`25:10:00`) and the order of the rows
   kept as published.
 
-Every scale N (`data/gtfs-france/<N>/`) has two layouts of the same rows:
+Every scale (`data/gtfs-france/<series>/<scale>/`) has two layouts of the same rows:
 
 - `TABLE-<feed>.csv` for every feed (symbolic links), listed in `FEEDS.csv`: the input of the
   workload `gtfs-france-feeds`, whose RML mapping is the official one once per feed (13 N
@@ -106,6 +115,12 @@ the licence of each one, and `publisher` and `page_url` its producer and its pag
   under the ODbL; a technical restriction (DRM) requires a parallel unrestricted copy. The
   results of a measurement (times, memory, counts) are a *Produced Work*: they need the
   attribution notice only.
+- **Licence Mobilités** (version of 2021-02-03, IDFM): based on the ODbL; use is allowed
+  (art. 3.1); a redistribution adds a notification of the licensor at every communication
+  (art. 5.10), the publication of a derived database of the same nature on the National
+  Access Point in the original format (art. 5.6 d), and a dated, non-misleading presentation
+  (art. 5.7). The feed of IDFM is therefore **never redistributed** (`redistribute = no`):
+  the manifest gives its URL and its SHA-256, and each user downloads it.
 - **Licence Ouverte 2.0 / Etalab Open Licence 2.0** (`etalab-2.0`; 1.0 for `etalab-1.0`):
   reuse of every kind, with **attribution**: the producer and the date of the last update of the
   data (the column `archived_at`). The Licence Ouverte 2.0 is stated compatible with the ODbL:
@@ -113,6 +128,7 @@ the licence of each one, and `publisher` and `page_url` its producer and its pag
 
 **Redistributing the snapshot** (for instance on Zenodo, to archive the data of a campaign):
 
+- only the feeds with `redistribute = yes` (ODbL and Licence Ouverte);
 - the archives as downloaded, or the normalised data, may be deposited **under ODbL 1.0**
   (Zenodo offers `odbl-1.0`) as one database, with `manifest.csv` as the attribution notice
   (producer, licence, page and date of every feed) and this section;
@@ -126,6 +142,19 @@ the licence of each one, and `publisher` and `page_url` its producer and its pag
 This section records our reading of the two licences, to be checked by the depositor; the
 licence texts are at <https://opendatacommons.org/licenses/odbl/1-0/> and
 <https://www.etalab.gouv.fr/licence-ouverte-open-licence/>.
+
+## The challenges
+
+| Workload | Challenge |
+|---|---|
+| `gtfs-france-<series>-feeds` against `gtfs-france-<series>` | C4: one copy of the mapping per feed |
+| `gtfs-france-<series>-shapes`, control `-shapes0` | C5: the join of the shape points with their shape |
+| `gtfs-france-<series>-lv-join` | C6: a term made of two sources (RML-LV) |
+| `gtfs-france-<series>-lists` | C7: a list gathered over rows (RML-CC) |
+| `gtfs-france-catalog` | C8: nested records (RML-LV), the catalogue itself |
+| `gtfs-france-cities-fn-subject`, controls `-fn-subject0`, `-nojoin` | C9: a function in a subject map |
+| `gtfs-france-cities-raw` | C10: the raw codes of real feeds (RML-FNML) |
+| `scripts/gtfs_france_expected.py` | C1 to C3, which no RML mapping expresses: their expected outputs |
 
 ## Design notes
 
