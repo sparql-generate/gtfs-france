@@ -1,0 +1,91 @@
+[
+ {
+  "date": "2026-11-28T20:38:05",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "1.67",
+   "2.11",
+   "6.92"
+  ],
+  "mem_available_gb": 45.1,
+  "mem_cap": "16G",
+  "busy": [
+   {
+    "pid": 10404,
+    "name": "code",
+    "cpu": 36,
+    "rss_gb": 0.7,
+    "cmd": "/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --"
+   },
+   {
+    "pid": 5682,
+    "name": "java",
+    "cpu": 0,
+    "rss_gb": 1.1,
+    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "16G",
+   "time_s": 600,
+   "time_s_at": [],
+   "xmx": "12288m"
+  },
+  "loadavg_after": [
+   "3.36",
+   "2.94",
+   "6.25"
+  ],
+  "mem_available_gb_after": 43.2,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-28T20:41:47",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "3.36",
+   "2.94",
+   "6.25"
+  ],
+  "mem_available_gb": 43.2,
+  "mem_cap": "16G",
+  "busy": [
+   {
+    "pid": 5682,
+    "name": "java",
+    "cpu": 1,
+    "rss_gb": 1.1,
+    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "16G",
+   "time_s": 600,
+   "time_s_at": [],
+   "xmx": "12288m"
+  },
+  "loadavg_after": [
+   "6.00",
+   "3.59",
+   "6.38"
+  ],
+  "mem_available_gb_after": 44.8,
+  "campaign": ""
+ }
+]

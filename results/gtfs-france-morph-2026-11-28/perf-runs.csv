@@ -1,0 +1,3 @@
+date,campaign,workload,scale,engine,run,status,wall_s,rss_mb,cg_peak_mb,mem_cap,load1,anon_peak_mb,translation_s
+2026-11-28T20:38:05,,gtfs-france-rail,3,morph-kgc,1,ok,27.794,9556.7,10128.3,16G,1.54,9556.7,
+2026-11-28T20:41:47,,gtfs-france-rail,3,morph-kgc,1,oom,23.993,16258.3,16384.0,16G,3.36,16258.3,

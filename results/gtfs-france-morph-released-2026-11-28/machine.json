@@ -1,0 +1,35 @@
+[
+ {
+  "date": "2026-11-28T20:46:42",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "3.98",
+   "3.67",
+   "5.72"
+  ],
+  "mem_available_gb": 44.9,
+  "mem_cap": "16G",
+  "busy": [],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "16G",
+   "time_s": 600,
+   "time_s_at": [],
+   "xmx": "12288m"
+  },
+  "loadavg_after": [
+   "2.37",
+   "3.01",
+   "4.70"
+  ],
+  "mem_available_gb_after": 43.6,
+  "campaign": ""
+ }
+]

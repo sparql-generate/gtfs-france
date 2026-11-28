@@ -1,0 +1,3 @@
+workload,scale,engine,version,status,viable,runs,wall_s,wall_median_s,rss_mb,mem_cap,triples,equivalent,note,date,campaign,digest,time_limit_s,translation_s,translation_min_s,translation_max_s
+gtfs-france-rail,3,morph-kgc,2.10.0,ok,yes,1,28.49,28.49,9492.0,16G,11275586,reference,,2026-11-28T20:46:42,,207df6bf4380eafa704921935484b48722266c5588c3840e0a0fa1503d34f8b7,600,,,
+gtfs-france-rail-feeds,3,morph-kgc,2.10.0,ok,yes,1,29.449,29.449,5383.4,16G,11275586,reference,,2026-11-28T20:46:42,,207df6bf4380eafa704921935484b48722266c5588c3840e0a0fa1503d34f8b7,600,,,
