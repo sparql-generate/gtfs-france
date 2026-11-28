@@ -1,0 +1,155 @@
+"""GTFS France: the snapshot script (scripts/gtfs_france.py) and the workloads gtfs-france
+and gtfs-france-feeds (harness.workloads)."""
+import csv
+import importlib.util
+import io
+import os
+import zipfile
+
+import pytest
+
+from harness import ROOT
+from harness import workloads as W
+
+spec = importlib.util.spec_from_file_location("gtfs_france", os.path.join(ROOT, "scripts", "gtfs_france.py"))
+G = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(G)
+
+
+def read(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.reader(f))
+
+
+def feed_zip(path, files):
+    with zipfile.ZipFile(path, "w") as z:
+        for name, text in files.items():
+            z.writestr(name, text.encode("utf-8"))
+    return path
+
+
+SMALL = {
+    # a BOM, CRLF, a quoted field, columns in another order, an extra column
+    "agency.txt": "﻿agency_name,agency_id,agency_url,agency_timezone,extra\r\n"
+                  "\"Réseau, urbain\",A1,http://a.example,Europe/Paris,x\r\n",
+    "routes.txt": "route_id,route_short_name,route_type\nR1,1,3\n",          # agency_id omitted
+    "trips.txt": "route_id,service_id,trip_id,shape_id\nR1,S1,T1,SH1\n",
+    "stops.txt": "stop_id,stop_name,stop_lat,stop_lon\nP1,Gare,45.4,4.39\n\n",
+    "stop_times.txt": "trip_id,arrival_time,departure_time,stop_id,stop_sequence\n"
+                      "T1,25:10:00,25:10:00,P1,1\n",
+    "calendar_dates.txt": "service_id,date,exception_type\nS1,20261127,1\nS1,20261128,2\n",
+    "shapes.txt": "shape_id,shape_pt_lat,shape_pt_lon,shape_pt_sequence\nSH1,45.4,4.39,2\nSH1,45.5,4.4,1\n",
+}
+
+
+def test_build_feed_madrid_layout(tmp_path):
+    z = feed_zip(str(tmp_path / "f.zip"), {"gtfs/" + k: v for k, v in SMALL.items()})
+    out = str(tmp_path / "feed")
+    G.build_feed("f", z, out)
+    for table, (_, cols) in G.TABLES.items():
+        rows = read(os.path.join(out, table + ".csv"))
+        assert rows[0] == cols, table
+    agency = read(os.path.join(out, "AGENCY.csv"))
+    assert agency[1][:2] == ["A1", "Réseau, urbain"]          # BOM, quoting, column order
+    assert read(os.path.join(out, "ROUTES.csv"))[1][1] == "A1"  # the only agency filled in
+    cd = read(os.path.join(out, "CALENDAR_DATES.csv"))[1:]
+    assert cd == [["S1", "2026-11-27", "1"], ["S1", "2026-11-28", "0"]]
+    assert len(read(os.path.join(out, "STOPS.csv"))) == 2      # blank line dropped
+    assert read(os.path.join(out, "STOP_TIMES.csv"))[1][1] == "25:10:00"
+    assert read(os.path.join(out, "CALENDAR.csv")) == [G.TABLES["CALENDAR"][1]]   # absent file
+    assert "calendar.txt: absent" in open(os.path.join(out, "NOTES.txt")).read()
+    # the order of the rows is kept (shape points out of sequence order)
+    assert [r[3] for r in read(os.path.join(out, "SHAPES.csv"))[1:]] == ["2", "1"]
+
+
+def test_territory_rule():
+    def row(rid, ds, trips, nets, excl=""):
+        return {"resource_id": str(rid), "dataset_id": ds, "trips": str(trips),
+                "networks": "|".join(nets), "territory_excluded": excl}
+    rows = [row(1, "a", 100, ["A", "B"]), row(2, "a", 50, ["A"]),       # inside the larger one
+            row(3, "a", 40, ["C"]),                                       # another network, kept
+            row(4, "b", 30, ["B"]),                                       # inside feed 1
+            row(5, "c", 20, []), row(6, "d", 10, ["D"], "licence x")]
+    assert [r["resource_id"] for r in G.territory(rows)] == ["1", "3", "5"]
+
+
+def test_city_ladder_and_series():
+    assert [lvl for lvl, _, _ in G.CITIES] == list(range(1, 8)) and G.TERRITORY_LEVEL == 8
+    assert G.K_SERIES == sorted(G.K_SERIES)
+
+
+def test_hash_rule_is_stable_and_nested():
+    rows = [{"resource_id": str(i), "trips": str(i % 7)} for i in range(200)]
+    key = G.order_key("hash", "gtfs-france-2026-11-28")
+    a = [r["resource_id"] for r in sorted(rows, key=key)]
+    b = [r["resource_id"] for r in sorted(reversed(rows), key=key)]
+    assert a == b
+    assert a[:10] == [r["resource_id"] for r in sorted(rows[:150] + rows[150:], key=key)][:10]
+    assert [r["resource_id"] for r in sorted(rows, key=G.order_key("hash", "other"))] != a
+
+
+def test_exclusion_rules():
+    ds = {"id": "x", "type": "public-transit"}
+    base = {"title": "Réseau urbain", "licence": "lov2", "available": True, "permanent_url": "u",
+            "has_shapes": True, "modes": "bus", "end_date": "2027-01-01", "trips": 10}
+    assert G.exclusion(base, ds, "2026-11-28") == ""
+    assert G.exclusion(dict(base, title="Agrégat des réseaux"), ds, "2026-11-28").startswith("regional aggregate")
+    assert G.exclusion(dict(base, licence="mobility-licence"), ds, "2026-11-28") == "licence mobility-licence"
+    assert G.exclusion(dict(base, has_shapes=False), ds, "2026-11-28") == "no shapes"
+    assert G.exclusion(dict(base, modes="bus rail"), ds, "2026-11-28").startswith("rail")
+    assert G.exclusion(dict(base, end_date="2026-01-01"), ds, "2026-11-28") == "expired"
+    core = {"id": "6853c089b3ed5781f6adfdf7", "type": "public-transit"}
+    assert G.exclusion(dict(base, has_shapes=False, modes="rail"), core, "2026-11-28") == ""
+
+
+def test_build_scale_layouts(tmp_path, monkeypatch):
+    monkeypatch.setattr(G, "DATA", str(tmp_path))
+    for feed in ["sncf", "r1"]:
+        z = feed_zip(str(tmp_path / (feed + ".zip")), SMALL)
+        G.build_feed(feed, z, str(tmp_path / "feeds" / feed))
+    G.build_scale("rail", 2, ["sncf", "r1"])
+    d = tmp_path / "rail" / "2"
+    assert open(d / "FEEDS.csv").read() == "feed\nsncf\nr1\n"
+    assert os.path.islink(d / "STOPS-r1.csv") and read(d / "STOPS-r1.csv")[1][0] == "P1"
+    concat = read(d / "concat" / "STOPS.csv")
+    assert concat[0][0] == "feed_id" and [r[0] for r in concat[1:]] == ["sncf", "r1"]
+
+
+def test_gtfs_france_mapping():
+    text = W.GTFSFrance.rml()
+    assert "transport.linkeddata.es/madrid/" not in text
+    assert text.count("http://transport.linkeddata.es/{feed_id}/") == 13   # every local IRI
+    assert text.count('rr:child "feed_id"; rr:parent "feed_id"') == 12      # every join
+    assert text.count("a rr:TriplesMap") == W.GTFSFrance.rml(
+        open(W.GTFS.mapping, encoding="utf-8").read()).count("a rr:TriplesMap")
+    from rdflib import Graph
+    g = Graph().parse(data=text, format="turtle")
+    R2 = "http://www.w3.org/ns/r2rml#"
+    from rdflib import URIRef
+    assert len(set(g.subjects(URIRef(R2 + "subjectMap"), None))) == 13
+    for rom in g.subjects(URIRef(R2 + "parentTriplesMap"), None):
+        children = {str(g.value(jc, URIRef(R2 + "child"))) for jc in g.objects(rom, URIRef(R2 + "joinCondition"))}
+        assert "feed_id" in children and len(children) == 2
+
+
+def test_gtfs_france_feeds_mapping(tmp_path, monkeypatch):
+    d = tmp_path / "gtfs-france" / "k" / "2"
+    d.mkdir(parents=True)
+    (d / "FEEDS.csv").write_text("feed\nsncf\nr42\n")
+    monkeypatch.setattr(W, "DATA", str(tmp_path))
+    w = W.GTFSFranceFeeds("k")
+    assert w.feeds(2) == ["sncf", "r42"]
+    job = w.job(2, str(tmp_path / "work"))
+    text = open(job["rml_relative"], encoding="utf-8").read()
+    assert text.count("a rr:TriplesMap") == 2 * open(W.GTFS.mapping, encoding="utf-8").read().count("a rr:TriplesMap")
+    assert '"STOPS-r42.csv"' in text and "http://transport.linkeddata.es/r42/metro/stops/" in text
+    assert "/madrid/" not in text
+    # the IRIs of gtfs-france for the same feed
+    assert W.GTFSFrance.rml().count("http://transport.linkeddata.es/{feed_id}/metro/stops/") == \
+        text.count("http://transport.linkeddata.es/r42/metro/stops/")
+
+
+def test_registered():
+    for series in ("rail", "cities", "k"):
+        assert {"gtfs-france-" + series, "gtfs-france-%s-feeds" % series} <= set(W.ALL)
+    assert W.ALL["gtfs-france-cities"].data_dir(8).endswith("gtfs-france/cities/8/concat")
