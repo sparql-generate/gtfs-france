@@ -207,6 +207,80 @@ def in_france(lon, lat):
     return shapely.contains_xy(_FRANCE, x, y)
 
 
+# ---------------------------------------------------------------- the line traces of the operators
+
+# Feeds without shapes.txt whose networks the maps draw from the line traces that their
+# operators publish (the maps only: the data of the benchmark are not changed).
+MEL_WFS = "https://data.lillemetropole.fr/geoserver/wfs"
+OPERATOR_TRACES = {
+    # Lille, Ilevia: Metropole Europeenne de Lille, Licence Ouverte 2.0. Bus lines (record
+    # 0a4bc518-fe9c-4fd5-9500-65ca63588b23), tram lines, metro lines (layer of the PLUi,
+    # record ce3f12ab-89d0-4edc-a79d-963207cb53c1).
+    "r81995": [(MEL_WFS, "dsp_ilevia:ilevia_traceslignes", False),
+               (MEL_WFS, "mel_mobilite_et_transport:tramway_lignes", True),
+               (MEL_WFS, "mel_plu:od_metro_tram", True)],
+}
+# Lyon, TCL: SYTRAL Mobilites on data.grandlyon.com, Licence Ouverte 2.0 (« Lignes de bus du
+# reseau TCL (v2) », « Lignes de tramway du reseau TCL (v2) »). The metro and the funiculars are
+# in another dataset (« Lignes de metro et funiculaire du reseau TCL (v2) ») whose licence is
+# not confirmed: they are drawn from the segments between consecutive stops of the feed.
+LYON_WFS = "https://data.grandlyon.com/geoserver/sytral/ows"
+OPERATOR_TRACES["tcl"] = [(LYON_WFS, "sytral:tcl_sytral.tcllignebus_2_0_0", False),
+                          (LYON_WFS, "sytral:tcl_sytral.tcllignetram_2_0_0", True)]
+FROM_FEED = {"tcl": ("1", "7")}     # route types drawn from the feed with the traces
+
+
+def wfs_file(layer):
+    return layer.replace(":", "_") + ".json"
+
+
+def fetch_operator_traces():
+    """Download the line traces of OPERATOR_TRACES (GetFeature, GeoJSON) into SRC."""
+    import urllib.parse
+    import urllib.request
+    for layers in OPERATOR_TRACES.values():
+        for url, layer, _ in layers:
+            path = os.path.join(SRC, wfs_file(layer))
+            if os.path.exists(path):
+                continue
+            q = urllib.parse.urlencode({"service": "WFS", "version": "2.0.0", "request": "GetFeature",
+                                        "typeNames": layer, "outputFormat": "application/json",
+                                        "srsName": "EPSG:4326"})
+            print("fetching", url + "?" + q)
+            with urllib.request.urlopen(url + "?" + q, timeout=300) as r, open(path + ".part", "wb") as f:
+                f.write(r.read())
+            os.replace(path + ".part", path)
+
+
+def traces_lines(files):
+    """[(heavy, Nx2 array)] in Lambert-93 from GeoJSON files [(path, heavy)]."""
+    lines, seen = [], set()
+    for path, heavy in files:
+        g = gpd.read_file(path).to_crs(L93)
+        for geom in g.geometry.explode(index_parts=False):
+            if geom is None or geom.is_empty:
+                continue
+            xy = np.asarray(shapely.simplify(geom, 5.0).coords)[:, :2]
+            key = tuple(np.round(xy, -1).ravel())
+            if len(xy) < 2 or key in seen:
+                continue
+            seen.add(key)
+            lines.append((heavy, xy))
+    return lines
+
+
+def city_lines(feed):
+    """The lines of a city: the line traces of its operator when the maps use them, else the
+    shapes of its feed (or its stop-to-stop segments). Returns (lines, from traces)."""
+    if feed in OPERATOR_TRACES:
+        lines = traces_lines([(os.path.join(SRC, wfs_file(l)), h) for _, l, h in OPERATOR_TRACES[feed]])
+        if feed in FROM_FEED:
+            pairs, stop_xy, _ = stop_pairs([feed], FROM_FEED[feed])
+            lines += [(True, np.array([stop_xy[u], stop_xy[v]])) for u, v in pairs]
+        return lines, True
+    return network(feed), False
+
+
 def network(feed):
     """The lines of a feed in Lambert-93, as [(heavy, Nx2 array)], deduplicated.
 
@@ -539,6 +613,22 @@ def scales():
         return {(r["series"], r["scale"]): r for r in csv.DictReader(f)}
 
 
+def region_scale(sc):
+    """The scale of the cities series that is the regional aggregate: (number, row)."""
+    return next((k[1], r) for k, r in sc.items() if k[0] == "cities" and "regional" in r["label"])
+
+
+def territory_scale(sc):
+    """The scale of the cities series that is the whole territory: (number, row)."""
+    return next((k[1], r) for k, r in sc.items() if k[0] == "cities" and "territory" in r["label"])
+
+
+def city_scales(sc):
+    """The cities of the cities series, {feed: (number, row)}."""
+    skip = {region_scale(sc)[0], territory_scale(sc)[0]}
+    return {r["feeds"]: (k[1], r) for k, r in sc.items() if k[0] == "cities" and k[1] not in skip}
+
+
 # ---------------------------------------------------------------- boundaries
 
 
@@ -610,6 +700,7 @@ def scalebar(ax, x, y, length_km, label=None, lw=0.8):
 
 SOURCES = ("Data: GTFS feeds of transport.data.gouv.fr, snapshot of 2026-11-28\n"
            "(ODbL, Licence Ouverte; Île-de-France Mobilités and TCL under the Licence Mobilités).\n"
+           "Lines of Lille and Lyon: Métropole Européenne de Lille, SYTRAL Mobilités (Licence Ouverte 2.0).\n"
            "Tracks: Train Nomade (from OpenStreetMap), SNCF Réseau (ODbL). Boundaries: IGN ADMIN EXPRESS, "
            "Natural Earth. Lambert-93.")
 
@@ -649,14 +740,15 @@ def size_line(feed):
 # Cities of the cities series: centre (lon, lat) of the magnified view, radius of the view
 # (km), centre of the circle on the map (Lambert-93, km), side of the label.
 CITIES = {
-    "1": dict(centre=(9.4475, 42.6970), radius=7, at=(1090, 6105), label="left"),
-    "2": dict(centre=(-0.4590, 46.3230), radius=10, at=(210, 6440), label="below"),
-    "3": dict(centre=(4.3870, 45.4400), radius=12, at=(1150, 6430), label="below"),
-    "4": dict(centre=(1.4440, 43.6040), radius=15, at=(470, 6050), label="right"),
-    "5": dict(centre=(-1.6780, 48.1110), radius=14, at=(10, 6860), label="above"),
-    "6": dict(centre=(4.8400, 45.7600), radius=12, at=(1150, 6610), label="above"),
-    "7": dict(centre=(-1.5540, 47.2180), radius=14, at=(80, 6655), label="left"),
-    "8": dict(centre=(2.3480, 48.8560), radius=30, at=(560, 7210), label="left"),
+    "r83962": dict(centre=(9.4475, 42.6970), radius=7, at=(1090, 6155), label="left"),      # Bastia
+    "r82352": dict(centre=(-0.4590, 46.3230), radius=10, at=(210, 6440), label="below"),    # Niort
+    "r81023": dict(centre=(4.3870, 45.4400), radius=12, at=(1150, 6430), label="below"),    # Saint-Étienne
+    "r81678": dict(centre=(1.4440, 43.6040), radius=15, at=(455, 6125), label="right"),     # Toulouse
+    "r81995": dict(centre=(3.0635, 50.6366), radius=14, at=(880, 7240), label="right"),     # Lille
+    "r83281": dict(centre=(-1.6780, 48.1110), radius=14, at=(10, 6860), label="above"),     # Rennes
+    "tcl": dict(centre=(4.8400, 45.7600), radius=12, at=(1150, 6610), label="above"),       # Lyon
+    "r84101": dict(centre=(-1.5540, 47.2180), radius=14, at=(80, 6655), label="left"),      # Nantes
+    "r80921": dict(centre=(2.3480, 48.8560), radius=30, at=(560, 7210), label="left"),      # Paris
 }
 LOUPE_R = 72 * KM      # radius of a magnifying circle on the map
 PARIS_R = 100 * KM
@@ -686,12 +778,12 @@ def fig_cities(dpi, coaches=False):
     ara = reg[reg.code == "84"]
     ara.plot(ax=ax, color=ARA_FILL, edgecolor=REGION_EDGE, linewidth=0.6, zorder=2.2)
     ara_lines = [(h, np.asarray(shapely.simplify(shapely.LineString(xy), 150.0).coords))
-                 for h, xy in network(sc[("cities", "9")]["feeds"])]
+                 for h, xy in network(region_scale(sc)[1]["feeds"])]
     draw_lines(ax, ara_lines, heavy_lw=0.25, bus_lw=0.15, heavy_c=ARA_LINE, bus_c=ARA_LINE,
                zorder=3, alpha=0.8)
     cx, cy = ara.geometry.iloc[0].representative_point().coords[0]
     cx, cy = 690 * KM, cy - 10 * KM
-    ax.text(cx - 40 * KM, cy - 95 * KM, "9", fontsize=9, fontweight="bold", color=LOUPE_EDGE,
+    ax.text(cx - 40 * KM, cy - 95 * KM, region_scale(sc)[0], fontsize=9, fontweight="bold", color=LOUPE_EDGE,
             ha="right", va="center", zorder=12, path_effects=HALO)
     ax.text(cx - 34 * KM, cy - 95 * KM, spaced("AUVERGNE-RHÔNE-ALPES"), fontsize=6, color=REGION_TEXT,
             ha="left", va="center", zorder=12, path_effects=HALO)
@@ -704,12 +796,12 @@ def fig_cities(dpi, coaches=False):
         draw_coaches(ax, sc[("rail", "3")]["feeds"].split())
 
     # 1..8: the cities, magnified
-    for k, spec in CITIES.items():
-        row = sc[("cities", k)]
+    for feed, spec in CITIES.items():
+        k, row = city_scales(sc)[feed]
         lon, lat = spec["centre"]
         x, y = tr.transform(lon, lat)
         R = spec["radius"] * KM
-        r = PARIS_R if k == "8" else LOUPE_R
+        r = PARIS_R if feed == "r80921" else LOUPE_R
         px, py = spec["at"][0] * KM, spec["at"][1] * KM
         s = r / R
 
@@ -732,8 +824,8 @@ def fig_cities(dpi, coaches=False):
             for coll in gs.plot(ax=ax, color=LOUPE_LAND, edgecolor="#e2d6bd", linewidth=0.3,
                                 zorder=9.1).collections[-1:]:
                 coll.set_clip_path(disk)
-        dense = k in ("6", "8")
-        draw_lines(ax, network(row["feeds"]), transform=T, heavy_lw=0.45 if dense else 0.55,
+        dense = feed in ("tcl", "r80921")
+        draw_lines(ax, city_lines(row["feeds"])[0], transform=T, heavy_lw=0.45 if dense else 0.55,
                    bus_lw=0.1 if dense else 0.22, zorder=10, clip=disk)
         ax.add_patch(Circle((px, py), r, facecolor="none", edgecolor=LOUPE_EDGE, lw=1.0, zorder=11))
 
@@ -763,7 +855,7 @@ def fig_cities(dpi, coaches=False):
     items = [("line", NET_HEAVY, 1.0, "tram, metro, rail (shapes)"),
              ("line", NET_BUS, 0.6, "bus, coach (shapes)"),
              ("rail", RAIL_TRACK, 0, "rail core (3), trains on the tracks;\nwidth: 1-49, 50-199, 200-799, 800+ trips"),
-             ("line", ARA_LINE, 0.8, "Auvergne-Rhône-Alpes (9)"),
+             ("line", ARA_LINE, 0.8, "Auvergne-Rhône-Alpes (%s)" % region_scale(sc)[0]),
              ("circle", LOUPE_EDGE, 0.8, "area magnified in the circle")]
     if coaches:
         items.insert(3, ("rail", COACH, 0, "coaches of the rail core, on the roads"))
@@ -830,7 +922,7 @@ def where(lon, lat):
 def fig_territory(dpi):
     dep, reg, world = boundaries()
     sc = scales()
-    terr = sc[("cities", "10")]["feeds"].split()
+    terr = territory_scale(sc)[1]["feeds"].split()
     k100 = sc[("k", "100")]["feeds"].split()
     rank = {f: i for i, f in enumerate(k100)}
     cache = os.path.join(CACHE, "stops-territory-k.pkl")
@@ -887,7 +979,7 @@ def fig_territory(dpi):
 
     # legend
     lx, ly = -25 * KM, 6215 * KM
-    ax.text(lx, ly + 20 * KM, "The territory (10) and the k series", fontsize=6.5, fontweight="bold",
+    ax.text(lx, ly + 20 * KM, "The territory (%s) and the k series" % territory_scale(sc)[0], fontsize=6.5, fontweight="bold",
             va="bottom", zorder=20, path_effects=HALO)
     ax.scatter([lx + 10 * KM], [ly - 5 * KM], s=1.5, c="#3d3a35", alpha=0.6, linewidths=0, zorder=20)
     ax.text(lx + 30 * KM, ly - 5 * KM, "a stop of the %d feeds of the territory" % len(terr),
@@ -961,19 +1053,20 @@ def fig_territory(dpi):
 # 1-8 magnified, 3 and 9 in place, 10 as the stops behind, k as points.
 # Per city: centre of the circle on the map (Lambert-93, km), side of its label.
 LNCS_AT = {
-    "5": ((-160, 6985), "right"),
-    "7": ((-160, 6790), "right"),
-    "2": ((-160, 6510), "right"),
-    "4": ((420, 6118), "right"),
-    "8": ((1360, 7030), "left"),
-    "6": ((1370, 6800), "left"),
-    "3": ((1370, 6590), "left"),
-    "1": ((1370, 6250), "left"),
+    "r83281": ((-160, 6985), "right"),    # Rennes
+    "r84101": ((-160, 6790), "right"),    # Nantes
+    "r82352": ((-160, 6510), "right"),    # Niort
+    "r81678": ((420, 6118), "right"),     # Toulouse
+    "r81995": ((1375, 6990), "left", 70),       # Lille
+    "r80921": ((1365, 6790), "left", 85),       # Paris
+    "tcl": ((1375, 6585), "left", 70),          # Lyon
+    "r81023": ((1375, 6395), "left", 70),       # Saint-Étienne
+    "r83962": ((1375, 6150), "left-down", 70),  # Bastia
 }
 
 
 def territory_stops(sc):
-    terr = sc[("cities", "10")]["feeds"].split()
+    terr = territory_scale(sc)[1]["feeds"].split()
     k100 = sc[("k", "100")]["feeds"].split()
     cache = os.path.join(CACHE, "stops-territory-k.pkl")
     if os.path.exists(cache):
@@ -998,7 +1091,7 @@ def fig_scales(dpi):
     ax = fig.add_axes([0, 0, 1, 1])
     draw_base(ax, reg, world, extent, labels=False)
     for name, (x, y) in {"UNITED KINGDOM": (330, 7110), "GERMANY": (1180, 7120),
-                         "SPAIN": (215, 6045), "ITALY": (1230, 6400)}.items():
+                         "SPAIN": (270, 6095), "ITALY": (1185, 6465)}.items():
         ax.text(x * KM, y * KM, spaced(name), ha="center", va="center", fontsize=5.5,
                 color=NEIGHBOUR_TEXT, zorder=3)
     halo = [pe.withStroke(linewidth=1.8, foreground="white")]
@@ -1013,10 +1106,10 @@ def fig_scales(dpi):
     ara = reg[reg.code == "84"]
     ara.plot(ax=ax, color=ARA_FILL, edgecolor=REGION_EDGE, linewidth=0.4, zorder=2.2)
     ara_lines = [(h, np.asarray(shapely.simplify(shapely.LineString(xy), 300.0).coords))
-                 for h, xy in network(sc[("cities", "9")]["feeds"])]
+                 for h, xy in network(region_scale(sc)[1]["feeds"])]
     draw_lines(ax, ara_lines, heavy_lw=0.18, bus_lw=0.12, heavy_c=ARA_LINE, bus_c=ARA_LINE,
                zorder=3, alpha=0.7)
-    ax.text(700 * KM, 6395 * KM, "9  AUVERGNE-RHÔNE-ALPES", fontsize=7, fontweight="bold",
+    ax.text(598 * KM, 6432 * KM, "%s  AUVERGNE-RHÔNE-ALPES" % region_scale(sc)[0], fontsize=7, fontweight="bold",
             color=REGION_TEXT, ha="left", va="center", zorder=12, path_effects=halo)
 
     # 3: the rail core, on the tracks
@@ -1034,13 +1127,13 @@ def fig_scales(dpi):
 
     # 1-8: the cities, magnified
     r = 80 * KM
-    for k, ((ax_, ay_), side) in LNCS_AT.items():
-        spec = CITIES[k]
-        row = sc[("cities", k)]
+    for feed, ((ax_, ay_), side, *size_) in LNCS_AT.items():
+        spec = CITIES[feed]
+        k, row = city_scales(sc)[feed]
         lon, lat = spec["centre"]
         x, y = tr.transform(lon, lat)
         R = spec["radius"] * KM
-        rr = 92 * KM if k == "8" else r
+        rr = size_[0] * KM if size_ else r
         px, py = ax_ * KM, ay_ * KM
         s = rr / R
 
@@ -1060,8 +1153,8 @@ def fig_scales(dpi):
             gpd.GeoSeries([g]).plot(ax=ax, color=LOUPE_LAND, edgecolor="#e2d6bd", linewidth=0.2,
                                     zorder=9.1)
             ax.collections[-1].set_clip_path(disk)
-        dense = k in ("6", "8")
-        draw_lines(ax, network(row["feeds"]), transform=T, heavy_lw=0.35 if dense else 0.45,
+        dense = feed in ("tcl", "r80921")
+        draw_lines(ax, city_lines(row["feeds"])[0], transform=T, heavy_lw=0.35 if dense else 0.45,
                    bus_lw=0.06 if dense else 0.15, zorder=10, clip=disk)
         ax.add_patch(Circle((px, py), rr, facecolor="none", edgecolor=LOUPE_EDGE, lw=0.8, zorder=11))
 
@@ -1071,12 +1164,14 @@ def fig_scales(dpi):
         size = "%s / %s" % (sig2(st_), sig2(sh_) if sh_ else "–")
         # the label beside the circle, on the side of the circle away from the leader
         gap, line = 6 * KM, 33 * KM
-        up = y < py                       # the leader leaves the circle downwards
-        ty = py + 0.8 * rr if up else py - 0.95 * rr + 2 * line
+        up = y < py and side != "left-down"   # the leader leaves the circle downwards
+        ty = py + 0.2 * rr + 2 * line if up else py - 0.2 * rr
         if side == "right":
             tx, ha = px + rr * 0.92 + gap, "left"
-        else:
+        elif side in ("left", "left-down"):
             tx, ha = px - rr * 0.92 - gap, "right"
+        else:                             # below the circle, right-aligned on it
+            tx, ty, ha = px + rr, py - rr - gap - line / 2, "right"
         ax.text(tx, ty, "%s  %s" % (k, city.upper()), fontsize=8, fontweight="bold",
                 color=LOUPE_EDGE, ha=ha, va="center", zorder=12, path_effects=halo)
         ax.text(tx, ty - line, sub, fontsize=7, color=INK, ha=ha, va="center",
@@ -1089,8 +1184,8 @@ def fig_scales(dpi):
     items = [("line", NET_HEAVY, 0.9, "tram, metro, rail"),
              ("line", NET_BUS, 0.5, "bus, coach"),
              ("line", RAIL_TRACK, 0.7, "3  rail core (width: trips)"),
-             ("line", ARA_LINE, 0.7, "9  Auvergne-Rhône-Alpes"),
-             ("dot", "#8d8270", 0, "10  a stop of the territory"),
+             ("line", ARA_LINE, 0.7, "%s  Auvergne-Rhône-Alpes" % region_scale(sc)[0]),
+             ("dot", "#8d8270", 0, "%s  a stop of the territory" % territory_scale(sc)[0]),
              ("k", K_TIERS[2][1], 0, "k  a feed of k 100"),
              ("text", None, 0, "N / N  stop times / shape points")]
     for i, (kind, c, lw, text) in enumerate(items):
@@ -1107,10 +1202,10 @@ def fig_scales(dpi):
         ax.text(lx + 46 * KM, yy, text, fontsize=7, va="center", zorder=20, path_effects=halo)
     scalebar(ax, lx, 6045 * KM, 100, lw=0.6)
     ax.texts[-1].set_fontsize(6.5)
-    ax.text(x1 - 6 * KM, y0 + 6 * KM,
+    ax.text(-115 * KM, y0 + 6 * KM,
             "transport.data.gouv.fr, 2026-11-28; IDFM, TCL: Licence Mobilités.\n"
-            "Train Nomade, OSM, SNCF Réseau, IGN, Natural Earth.",
-            fontsize=4.5, color="#6b6b6b", ha="right", va="bottom", zorder=20, path_effects=halo)
+            "Train Nomade, OSM, SNCF Réseau, MEL, SYTRAL, IGN, Natural Earth.",
+            fontsize=4.5, color="#6b6b6b", ha="left", va="bottom", zorder=20, path_effects=halo)
     out = os.path.join(OUT, "scales.png")
     fig.savefig(out, dpi=dpi)
     plt.close(fig)
@@ -1128,6 +1223,7 @@ def main():
     OUT = a.out
     os.makedirs(OUT, exist_ok=True)
     fetch_sources()
+    fetch_operator_traces()
     if a.only in (None, "cities"):
         fig_cities(a.dpi)
     if a.only in (None, "territory"):

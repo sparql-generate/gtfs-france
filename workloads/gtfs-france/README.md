@@ -86,11 +86,25 @@ are not in the rail core (364); ordered by the uncompressed size of their archiv
 
 ### Maps
 
-![The cities series (1 to 8) in magnifying circles, the rail core (3) and the regional aggregate of Auvergne-Rhône-Alpes (9)](maps/scales-cities.png)
+![The cities series (1 to 9) in magnifying circles, the rail core (3) and the regional aggregate of Auvergne-Rhône-Alpes (10)](maps/scales-cities.png)
 
 The cities series, each city in a magnifying circle at its own scale, drawn from the shapes of
-its feed (Lyon has none: the segments between consecutive stops of its trips), with its rows of
-stop times and of shape points; the regional aggregate of Auvergne-Rhône-Alpes (9), drawn in
+its feed, with its rows of stop times and of shape points. Lille and Lyon have no shapes: for
+the maps only (the data of the benchmark are not changed), their circles hold the line traces
+that their operators publish, Licence Ouverte 2.0, fetched on 2026-11-28 by WFS `GetFeature`
+(GeoJSON):
+
+| City | Layer | Source | SHA-256 |
+|---|---|---|---|
+| Lille | `dsp_ilevia:ilevia_traceslignes` (bus) | Métropole Européenne de Lille, <https://data.lillemetropole.fr/geoserver/wfs>, record `0a4bc518-fe9c-4fd5-9500-65ca63588b23` | `2596323459ba953784333695a849bc772a485df6a11b0d6822de8c6c01e9b8f6` |
+| Lille | `mel_mobilite_et_transport:tramway_lignes` (tram) | idem | `113488463dd4bce09508c797ce3be45ed821681e9b7395817bd96c1a07f08f71` |
+| Lille | `mel_plu:od_metro_tram` (metro and tram of the PLUi) | idem, record `ce3f12ab-89d0-4edc-a79d-963207cb53c1` | `155b4e8ff773203d59e0a358a8807ccd182f938adf8c66bc551708ce1120b9c1` |
+| Lyon | `sytral:tcl_sytral.tcllignebus_2_0_0` (bus) | SYTRAL Mobilités, <https://data.grandlyon.com/geoserver/sytral/ows>, [Lignes de bus du réseau TCL (v2)](https://data.grandlyon.com/portail/fr/jeux-de-donnees/lignes-bus-reseau-transports-commun-lyonnais-v2/info) | `88b95a1f293c5e2f7dc5d5141d38f5406c5e78e11f46e82d56881c11ac26df60` |
+| Lyon | `sytral:tcl_sytral.tcllignetram_2_0_0` (tram) | idem, [Lignes de tramway du réseau TCL (v2)](https://data.grandlyon.com/portail/fr/jeux-de-donnees/lignes-tramway-reseau-transports-commun-lyonnais-v2/info) | `2c9dd817f2ab6b1dfc3f156207ca633182189bf470c29401aa38b77f2d682fc9` |
+
+The metro and the funiculars of Lyon are in another dataset (« Lignes de métro et funiculaire
+du réseau TCL (v2) ») whose licence is not confirmed: they are drawn from the segments between
+consecutive stops of the feed. Then, the regional aggregate of Auvergne-Rhône-Alpes (10), drawn in
 place from its shapes; and the rail core (3), which has no shapes. Its rail trips are laid on
 the tracks, pair of consecutive stations by pair, and the width of a track is the number of
 trips that pass on it (1-49, 50-199, 200-799, 800 and more):
@@ -111,9 +125,9 @@ The same map with the coaches of the rail core (SNCF and Transilien, route type 
 passages between consecutive stops), routed by the shortest path on the roads of ROUTE 500
 (IGN, 2021, its last edition).
 
-![The whole territory (10) and the k series, with the overseas feeds in insets](maps/scales-territory.png)
+![The whole territory (11) and the k series, with the overseas feeds in insets](maps/scales-territory.png)
 
-The whole territory (10), every stop of its feeds, and the k series, each feed at its stop
+The whole territory (11), every stop of its feeds, and the k series, each feed at its stop
 nearest to the median of its stops, by tier of size; the overseas feeds in the insets. The stops
 outside metropolitan France and the insets are not drawn (1,977 of 321,004, and the stops at
 (0, 0)): stops of coaches and ferries abroad, and coordinates as published that are not those
@@ -123,7 +137,7 @@ and r81023, (1, 1) in r83787, and a latitude and longitude swapped in r83020.
 The maps are drawn by `scripts/gtfs_france_maps.py` from the normalised feeds, after `build`
 (it needs geopandas, matplotlib, pyproj and scipy, and py7zr for the coach map, which
 `requirements.txt` does not list; it downloads the boundaries, the lines of the rail network,
-the traces of Train Nomade and ROUTE 500 into `data/gtfs-france/maps/src/` on first use):
+the traces of Train Nomade, the line traces of Lille and Lyon and ROUTE 500 into `data/gtfs-france/maps/src/` on first use):
 
 ```sh
 python3 scripts/gtfs_france_maps.py      # workloads/gtfs-france/maps/scales-{cities,cities-coaches,territory}.png
@@ -135,7 +149,8 @@ The traces of Train Nomade are recomputed every month: the maps use the copy of 
 The maps are produced works of the feeds: they contain information of the feeds of
 transport.data.gouv.fr, snapshot of 2026-11-28, made available under the Open Database License
 (ODbL) or the Licence Ouverte, and of the feeds of Île-de-France Mobilités and of SYTRAL
-Mobilités (TCL), made available under the Licence Mobilités; of the « Fichier de formes des
+Mobilités (TCL), made available under the Licence Mobilités; of the line traces of the
+Métropole Européenne de Lille and of SYTRAL Mobilités (Licence Ouverte 2.0); of the « Fichier de formes des
 lignes du Réseau Ferré National » of SNCF Réseau (ODbL); and of the traces of Train Nomade
 (https://trainnomade.fr), after © the contributors of OpenStreetMap and the timetables of SNCF
 Voyageurs (ODbL). Roads: IGN ROUTE 500 (Licence Ouverte). Boundaries: IGN ADMIN EXPRESS

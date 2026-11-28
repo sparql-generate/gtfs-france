@@ -129,3 +129,19 @@ def test_coaches_on_roads(feeds, tmp_path, monkeypatch):
     assert (total, passages) == (1, {"roads": 1, "straight": 0})
     top = max((max(a[1], b[1]) + 1) * M.GRID for (a, b) in acc)
     assert abs(top - pts[1][1]) < 2 * M.GRID
+
+
+def test_traces_lines(tmp_path):
+    """The line traces of an operator: both directions of a line drawn once, MultiLineStrings
+    split, the mode kept."""
+    import json
+    coords = [[4.80, 45.70], [4.85, 45.75], [4.90, 45.70]]
+    f = {"type": "FeatureCollection", "features": [
+        {"type": "Feature", "properties": {"sens": "Aller"},
+         "geometry": {"type": "LineString", "coordinates": coords}},
+        {"type": "Feature", "properties": {"sens": "Aller"},
+         "geometry": {"type": "MultiLineString", "coordinates": [coords, [[4.8, 45.6], [4.9, 45.6]]]}}]}
+    path = tmp_path / "t.json"
+    path.write_text(json.dumps(f))
+    lines = M.traces_lines([(str(path), True)])
+    assert len(lines) == 2 and all(h for h, _ in lines)
