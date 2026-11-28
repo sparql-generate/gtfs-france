@@ -124,6 +124,26 @@ def catalogue_facts(feeds):
             "networks": len(networks)}
 
 
+def aggregate_only_networks():
+    """The networks named by a regional aggregate and by no feed of the territory (scale 9
+    of the cities): missing from the territory. By name: an upper bound, the names of a
+    network differing between feeds."""
+    cand = list(csv.DictReader(open(os.path.join(G.DATA, "catalog", "candidates.csv"), encoding="utf-8")))
+    terr = next(r for r in csv.DictReader(open(G.SCALES, encoding="utf-8"))
+                if r["series"] == "cities" and int(r["scale"]) == G.TERRITORY_LEVEL)["feeds"].split()
+    terr = {G.archive_of(f) for f in terr}
+    names = set()
+    for r in cand:
+        if G.feed_name(r) in terr:
+            names.update(filter(None, r["networks"].split("|")))
+    out = {}
+    for r in cand:
+        if r["aggregate"] == "True":
+            only = sorted(n for n in filter(None, r["networks"].split("|")) if n not in names)
+            out[r["title"]] = only
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--feeds", nargs="*", help="default: every feed built")
@@ -140,6 +160,7 @@ def main():
         out["stop_times"][f] = stop_times_facts(os.path.join(d, "STOP_TIMES.csv"))
     out["schema"] = schema_facts(feeds)
     out["catalogue"] = catalogue_facts(feeds)
+    out["aggregate_only_networks"] = aggregate_only_networks()
     sh = out["shapes"].values()
     out["summary"] = {
         "feeds": len(out["stop_times"]),
@@ -154,6 +175,7 @@ def main():
         "trips": sum(x["trips"] for x in out["stop_times"].values()),
         "unordered_trips": sum(x["unordered_trips"] for x in out["stop_times"].values()),
         "feeds_with_unordered_trips": sum(1 for x in out["stop_times"].values() if x["unordered_trips"]),
+        "aggregate_only_networks": sum(len(v) for v in out["aggregate_only_networks"].values()),
     }
     path = os.path.join(G.WL, "facts.json")
     with open(path, "w", encoding="utf-8") as f:
