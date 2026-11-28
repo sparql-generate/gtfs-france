@@ -68,6 +68,23 @@ LICENCES = {"odc-odbl": "ODbL-1.0", "lov2": "etalab-2.0", "fr-lo": "etalab-1.0"}
 # data.grandlyon.com): not downloaded.
 MOBILITY = {80921: "Île-de-France Mobilités"}
 MOBILITY_SPDX = "LicenceRef-Licence-Mobilites-2021"
+# Archives that are not on the Access Point's history: downloaded by hand from the producer's
+# platform, which needs an account (Licence Mobilités, art. 4.1). The file is copied into
+# data/gtfs-france/manual/ and checked by its SHA-256; it is never redistributed.
+MANUAL = {
+    "tcl": {   # Lyon: downloaded by Maxime Lefrançois from his data.grandlyon.com account
+        "file": "manual/GTFS_TCL.ZIP",
+        "dataset_id": "5de42c4d8b4c417a10e62ec9", "resource_id": "",
+        "title": "Réseau urbain TCL", "publisher": "SYTRAL Mobilités",
+        "licence": "mobility-licence",
+        "page_url": "https://data.grandlyon.com/portail/fr/jeux-de-donnees/horaires-theoriques-reseau-transports-commun-lyonnais/telechargements",
+        "original_url": "https://download.data.grandlyon.com/files/rdata/tcl_sytral.tcltheorique/GTFS_TCL.ZIP",
+        "archived_at": "2026-11-27 (modified), downloaded on 2026-11-28 from the account of Maxime Lefrançois",
+        "filesize": "27031777",
+        "sha256": "1daec6cf35049c9dddbb35fd12782c61ff053b214ee3c45a7bcd3bb4f0e21ca7",
+        "trips": "171753", "has_shapes": "False", "networks": "TCL SYTRAL",
+    },
+}
 # A feed derived from an archive at build time: name -> (feed of the archive, filter).
 # IDFM without its rail routes (RER, Transilien), which the rail core also has.
 DERIVED = {"r80921-norail": ("r80921", "norail")}
@@ -107,7 +124,7 @@ DATES = {"start_date", "end_date", "date", "feed_start_date", "feed_end_date"}
 MANIFEST_FIELDS = ["feed", "dataset_id", "resource_id", "title", "publisher",
                    "licence", "licence_spdx", "page_url", "original_url", "permanent_url",
                    "archived_at", "filesize", "sha256", "trips", "has_shapes", "networks",
-                   "redistribute"]
+                   "redistribute", "source"]
 
 
 def get(url, dest=None, tries=4):
@@ -280,12 +297,12 @@ CITIES = [
     (3, "Saint-Étienne (STAS)", 81023),
     (4, "Toulouse (Tisséo)", 81678),
     (5, "Rennes (STAR)", 83281),
-    (6, "Nantes (Naolib)", 84101),
-    (7, "Paris (Île-de-France Mobilités)", 80921),
-    (8, "Auvergne-Rhône-Alpes (regional aggregate)", 78904),
+    (6, "Lyon (TCL)", "tcl"),
+    (7, "Nantes (Naolib)", 84101),
+    (8, "Paris (Île-de-France Mobilités)", 80921),
+    (9, "Auvergne-Rhône-Alpes (regional aggregate)", 78904),
 ]
-# TODO Maxime: Lyon (TCL, 118,262 trips), between Rennes and Nantes, once its access is settled
-TERRITORY_LEVEL = 9
+TERRITORY_LEVEL = 10
 K_SERIES = [10, 50, 100]
 
 
@@ -337,6 +354,8 @@ def territory(rows):
 
 
 def feed_name(r, territory=False):
+    if r.get("feed") in MANUAL:
+        return r["feed"]
     name = CORE.get(r["dataset_id"]) or "r%s" % r["resource_id"]
     if territory:   # a feed of the territory that duplicates the rail core: its derived form
         name = next((d for d, (src, _) in DERIVED.items() if src == name), name)
@@ -354,9 +373,12 @@ def cmd_select(a):
     core = sorted((r for r in rows if r["dataset_id"] in CORE and not r["excluded"]),
                   key=lambda r: list(CORE).index(r["dataset_id"]))
     scales.append(("rail", 3, "the rail core", core))
+    manual = {f: dict(m, feed=f, uncompressed="0") for f, m in MANUAL.items()}
     for level, label, rid in CITIES:
-        scales.append(("cities", level, label, [by_id[rid]]))
-    scales.append(("cities", TERRITORY_LEVEL, "the whole territory (T1)", territory(rows)))
+        scales.append(("cities", level, label, [manual[rid] if rid in manual else by_id[rid]]))
+    terr = territory(rows)
+    terr += [m for m in manual.values()]   # by decision, as IDFM
+    scales.append(("cities", TERRITORY_LEVEL, "the whole territory (T1)", terr))
     small = sorted((r for r in rows if r["dataset_id"] not in CORE and not r["excluded"]),
                    key=order_key("smallest-size", ""))
     for k in K_SERIES:
@@ -384,7 +406,12 @@ def cmd_select(a):
 
 
 def manifest_row(r, feed):
-    return {"feed": feed, "dataset_id": r["dataset_id"],
+    if feed in MANUAL:
+        m = MANUAL[feed]
+        return {k: m.get(k, "") for k in MANIFEST_FIELDS if k not in ("feed", "licence_spdx", "redistribute", "permanent_url")} | {
+            "feed": feed, "licence_spdx": MOBILITY_SPDX, "redistribute": "no",
+            "permanent_url": "", "source": "manual: %s" % m["file"]}
+    return {"source": "PAN history","feed": feed, "dataset_id": r["dataset_id"],
             "resource_id": r["resource_id"], "title": r["title"], "publisher": r["publisher"],
             "licence": r["licence"],
             "licence_spdx": LICENCES.get(r["licence"]) or (MOBILITY_SPDX if r["licence"] == "mobility-licence" else ""),
@@ -433,6 +460,12 @@ def cmd_fetch(a):
     total = 0
     for r in rows:
         dest = os.path.join(zips, r["feed"] + ".zip")
+        if r["feed"] in MANUAL and not os.path.exists(dest):
+            src = os.path.join(DATA, MANUAL[r["feed"]]["file"])
+            if not os.path.exists(src):
+                print("%s: not downloaded (%s), see the manifest" % (r["feed"], r["page_url"]))
+                continue
+            shutil.copyfile(src, dest)
         if not os.path.exists(dest):
             total += int(r["filesize"] or 0)
             if total > a.max_bytes:

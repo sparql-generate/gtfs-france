@@ -13,8 +13,7 @@ columns, its official RML mapping) so that the two can be compared.
 | Shapes | in every copy (most of the triples) | only in the regional and urban feeds; none in the rail core |
 | Heterogeneity | none (copies) | absent optional files and columns, row orders, sizes from 6 to 159,379 trips |
 
-**Status: provisional.** Lyon (TCL, Licence Mobilités, an account is needed to download it)
-is not in the snapshot yet.
+**Status: provisional.**
 
 ## Contents of this directory
 
@@ -37,10 +36,19 @@ python3 -I scripts/gtfs_france.py build      # normalised feeds and scales 3, 13
 python3 -I scripts/gtfs_france.py stats      # stats.csv
 ```
 
-`fetch` downloads every archive from its **permanent URL**: the copy archived by
+`fetch` downloads every archive from its **permanent URL** (column `source`: `PAN history`): the copy archived by
 transport.data.gouv.fr on the date recorded (`archived_at`), not the producer's current file,
 which changes every few days. A checksum that differs from the manifest stops the script. The
 download limit is 2 GB (`--max-bytes`).
+
+**Lyon (TCL)** is the exception (column `source`: `manual: manual/GTFS_TCL.ZIP`): its producer,
+SYTRAL Mobilités, distributes it from data.grandlyon.com to identified users only (Licence
+Mobilités, art. 4.1). The archive of the snapshot (« Fichier source » `GTFS_TCL.ZIP`, modified
+on 2026-11-27, 27,031,777 bytes) was downloaded from an account of the platform, from
+<https://data.grandlyon.com/portail/fr/jeux-de-donnees/horaires-theoriques-reseau-transports-commun-lyonnais/telechargements>.
+To rebuild the snapshot, download it from your own account, put it at
+`data/gtfs-france/manual/GTFS_TCL.ZIP`, and run `fetch`, which checks its SHA-256. A newer file
+has another checksum: it is another snapshot.
 
 The manifest itself was made by two more steps, which depend on the date:
 
@@ -58,8 +66,8 @@ set of files per feed); the scale is a number in its series.
 | Series | Scale | Feeds |
 |---|---|---|
 | `rail` | 3 | the rail core: Réseau SNCF TGV, Intercités et TER (SNCF, ODbL), SNCF Transilien (SNCF, ODbL), Réseau national Trenitalia France (Licence Ouverte 2.0); no shapes |
-| `cities` | 1 to 8 | one network per level, of growing size: Bastia (Via Bastia), Niort (Tanlib), Saint-Étienne (STAS), Toulouse (Tisséo), Rennes (STAR), Nantes (Naolib), Paris (Île-de-France Mobilités, Licence Mobilités), the regional aggregate of Auvergne-Rhône-Alpes |
-| `cities` | 9 | the whole territory (rule T1, 419 feeds) |
+| `cities` | 1 to 9 | one network per level, of growing size: Bastia (Via Bastia), Niort (Tanlib), Saint-Étienne (STAS), Toulouse (Tisséo), Rennes (STAR), Lyon (TCL, Licence Mobilités), Nantes (Naolib), Paris (Île-de-France Mobilités, Licence Mobilités), the regional aggregate of Auvergne-Rhône-Alpes |
+| `cities` | 10 | the whole territory (rule T1, 420 feeds) |
 | `k` | 10, 50, 100 | the K smallest regional or urban feeds with shapes, by the uncompressed size of their archive: at K = 100, the volume of Saint-Étienne |
 
 **The whole territory (T1)**: every GTFS resource of the catalogue of 2026-11-28 (566
@@ -115,12 +123,14 @@ the licence of each one, and `publisher` and `page_url` its producer and its pag
   under the ODbL; a technical restriction (DRM) requires a parallel unrestricted copy. The
   results of a measurement (times, memory, counts) are a *Produced Work*: they need the
   attribution notice only.
-- **Licence Mobilités** (version of 2021-02-03, IDFM): based on the ODbL; use is allowed
+- **Licence Mobilités** (version of 2021-02-03; IDFM and TCL;
+  <https://data.grandlyon.com/portail/fr/assets/licences/Licence_mobilit%C3%A9s_V_02_2021.pdf>,
+  English: <https://data.grandlyon.com/portail/fr/assets/licences/Licence_mobilites_V_02_2021_EN.pdf>): based on the ODbL; use is allowed
   (art. 3.1); a redistribution adds a notification of the licensor at every communication
   (art. 5.10), the publication of a derived database of the same nature on the National
   Access Point in the original format (art. 5.6 d), and a dated, non-misleading presentation
-  (art. 5.7). The feed of IDFM is therefore **never redistributed** (`redistribute = no`):
-  the manifest gives its URL and its SHA-256, and each user downloads it.
+  (art. 5.7). The feeds of IDFM and TCL are therefore **never redistributed** (`redistribute = no`):
+  the manifest gives their URL and their SHA-256, and each user downloads them.
 - **Licence Ouverte 2.0 / Etalab Open Licence 2.0** (`etalab-2.0`; 1.0 for `etalab-1.0`):
   reuse of every kind, with **attribution**: the producer and the date of the last update of the
   data (the column `archived_at`). The Licence Ouverte 2.0 is stated compatible with the ODbL:

@@ -89,7 +89,7 @@ def test_territory_rule():
 
 
 def test_city_ladder_and_series():
-    assert [lvl for lvl, _, _ in G.CITIES] == list(range(1, 9)) and G.TERRITORY_LEVEL == 9
+    assert [lvl for lvl, _, _ in G.CITIES] == list(range(1, 10)) and G.TERRITORY_LEVEL == 10
     assert G.K_SERIES == sorted(G.K_SERIES)
 
 
@@ -167,7 +167,7 @@ def test_gtfs_france_feeds_mapping(tmp_path, monkeypatch):
 def test_registered():
     for series in ("rail", "cities", "k"):
         assert {"gtfs-france-" + series, "gtfs-france-%s-feeds" % series} <= set(W.ALL)
-    assert W.ALL["gtfs-france-cities"].data_dir(8).endswith("gtfs-france/cities/8/concat")
+    assert W.ALL["gtfs-france-cities"].data_dir(10).endswith("gtfs-france/cities/10/concat")
 
 
 spec_e = importlib.util.spec_from_file_location("gtfs_france_expected", os.path.join(ROOT, "scripts", "gtfs_france_expected.py"))
