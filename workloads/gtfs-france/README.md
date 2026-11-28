@@ -89,12 +89,27 @@ are not in the rail core (364); ordered by the uncompressed size of their archiv
 ![The cities series (1 to 8) in magnifying circles, the rail core (3) and the regional aggregate of Auvergne-Rhône-Alpes (9)](maps/scales-cities.png)
 
 The cities series, each city in a magnifying circle at its own scale, drawn from the shapes of
-its feed (Lyon has none: the segments between consecutive stops of its trips); the rail core
-(3), which has no shapes: every pair of consecutive stops of its rail trips is routed on the open
-lines of the national rail network (the shapes of the lines of SNCF Réseau), and the width of a
-track is the number of trips that pass on it (stations abroad and the lines of the RATP are not
-in that network: a pair shorter than 30 km in France is drawn straight, the others are left
-out); the regional aggregate of Auvergne-Rhône-Alpes (9), drawn in place from its shapes.
+its feed (Lyon has none: the segments between consecutive stops of its trips), with its rows of
+stop times and of shape points; the regional aggregate of Auvergne-Rhône-Alpes (9), drawn in
+place from its shapes; and the rail core (3), which has no shapes. Its rail trips are laid on
+the tracks, pair of consecutive stations by pair, and the width of a track is the number of
+trips that pass on it (1-49, 50-199, 200-799, 800 and more):
+
+- a pair takes the trace of [Train Nomade](https://transport.data.gouv.fr/datasets/traces-ferroviaires-entre-deux-arrets-en-france-geometrie-longueur-vitesse-ponts-tunnels)
+  between the two stations (fastest path on the tracks of OpenStreetMap, in France and to the
+  neighbouring countries; stations matched by their UIC code, or within 800 m): 42 % of the
+  1,005,901 passages between consecutive stops;
+- otherwise it is routed by the shortest path on the open lines of the national rail network
+  (shapes of the lines of SNCF Réseau): 47 %;
+- otherwise it is drawn straight when shorter than 30 km (the RER on the lines of the RATP): 11 %;
+- the 0.2 % left are long links without a path (between two stations abroad, a few long links
+  in France), left out.
+
+![The same map with the coaches of the rail core on the roads](maps/scales-cities-coaches.png)
+
+The same map with the coaches of the rail core (SNCF and Transilien, route type 3: 58,051
+passages between consecutive stops), routed by the shortest path on the roads of ROUTE 500
+(IGN, 2021, its last edition).
 
 ![The whole territory (10) and the k series, with the overseas feeds in insets](maps/scales-territory.png)
 
@@ -105,20 +120,25 @@ outside metropolitan France and the insets are not drawn (1,977 of 321,004, and 
 of the stop, such as a default value of an editing tool (27.1409683, −3.4045606) in r80463
 and r81023, (1, 1) in r83787, and a latitude and longitude swapped in r83020.
 
-Both maps are drawn by `scripts/gtfs_france_maps.py` from the normalised feeds, after `build`
-(it needs geopandas, matplotlib, pyproj and scipy, which `requirements.txt` does not list; it
-downloads the boundaries and the lines of the rail network into `data/gtfs-france/maps/src/` on
-first use):
+The maps are drawn by `scripts/gtfs_france_maps.py` from the normalised feeds, after `build`
+(it needs geopandas, matplotlib, pyproj and scipy, and py7zr for the coach map, which
+`requirements.txt` does not list; it downloads the boundaries, the lines of the rail network,
+the traces of Train Nomade and ROUTE 500 into `data/gtfs-france/maps/src/` on first use):
 
 ```sh
-python3 scripts/gtfs_france_maps.py      # workloads/gtfs-france/maps/scales-{cities,territory}.png
+python3 scripts/gtfs_france_maps.py      # workloads/gtfs-france/maps/scales-{cities,cities-coaches,territory}.png
 ```
+
+The traces of Train Nomade are recomputed every month: the maps use the copy of 2026-11-02
+(SHA-256 `430ad1686a489d524632dc373f557d9e4653d92a77aee84cbefea6864bf0e4f9`).
 
 The maps are produced works of the feeds: they contain information of the feeds of
 transport.data.gouv.fr, snapshot of 2026-11-28, made available under the Open Database License
 (ODbL) or the Licence Ouverte, and of the feeds of Île-de-France Mobilités and of SYTRAL
-Mobilités (TCL), made available under the Licence Mobilités, and of the « Fichier de formes des
-lignes du Réseau Ferré National » of SNCF Réseau, made available under the ODbL. Boundaries: IGN ADMIN EXPRESS
+Mobilités (TCL), made available under the Licence Mobilités; of the « Fichier de formes des
+lignes du Réseau Ferré National » of SNCF Réseau (ODbL); and of the traces of Train Nomade
+(https://trainnomade.fr), after © the contributors of OpenStreetMap and the timetables of SNCF
+Voyageurs (ODbL). Roads: IGN ROUTE 500 (Licence Ouverte). Boundaries: IGN ADMIN EXPRESS
 (Licence Ouverte, via [france-geojson](https://github.com/gregoiredavid/france-geojson)),
 Natural Earth (public domain).
 

@@ -70,7 +70,35 @@ SOURCES_URL = {
     "rfn-formes.geojson":
         "https://ressources.data.sncf.com/api/explore/v2.1/catalog/datasets/"
         "formes-des-lignes-du-rfn/exports/geojson",
+    # Train Nomade, « Traces ferroviaires entre deux arrets en France », ODbL (monthly: the
+    # copy used is the first one downloaded)
+    "trainnomade-traces.geojson": "https://api.trainnomade.fr/donnees/v1/traces-ferroviaires.geojson",
 }
+# IGN, ROUTE 500 (last edition, 2021-11-03), Licence Ouverte: the coach map only (--only coaches)
+ROUTE500_URL = ("https://data.geopf.fr/telechargement/download/ROUTE500/"
+                "ROUTE500_3-0__SHP_LAMB93_FXX_2021-11-03/ROUTE500_3-0__SHP_LAMB93_FXX_2021-11-03.7z")
+
+
+def fetch_route500():
+    """Download ROUTE 500 and extract its road sections (needs py7zr)."""
+    import shutil
+    import urllib.request
+    import py7zr
+    out = os.path.join(SRC, "route500")
+    if os.path.exists(os.path.join(out, "TRONCON_ROUTE.shp")):
+        return
+    arc = os.path.join(SRC, "route500.7z")
+    if not os.path.exists(arc):
+        print("fetching", ROUTE500_URL)
+        with urllib.request.urlopen(ROUTE500_URL, timeout=600) as r, open(arc + ".part", "wb") as f:
+            shutil.copyfileobj(r, f)
+        os.replace(arc + ".part", arc)
+    with py7zr.SevenZipFile(arc) as z:
+        names = [n for n in z.getnames() if "/RESEAU_ROUTIER/TRONCON_ROUTE." in n]
+        z.extract(path=os.path.join(out, "tmp"), targets=names)
+    for n in names:
+        shutil.move(os.path.join(out, "tmp", n), os.path.join(out, os.path.basename(n)))
+    shutil.rmtree(os.path.join(out, "tmp"))
 
 
 def fetch_sources():
@@ -247,133 +275,232 @@ def network(feed):
 
 # ---------------------------------------------------------------- the rail core on the tracks
 
-RFN_OPEN = ("EXPLOITE", "S9A3")      # lines in service, or in works
-DIAG = []                            # the pairs not routed, for inspection
+RFN_OPEN = ("EXPLOITE", "S9A3")      # lines of SNCF Reseau in service, or in works
+DIAG = []                            # the pairs drawn straight, for inspection
+GRID = 300.0                         # m: the cells on which the trips of every path add up
 
 
-def rail_on_tracks(feeds):
-    """The trips of the rail core laid on the tracks of the national rail network.
-
-    Every pair of consecutive stops of a rail trip (route type 2) is routed on the open lines of the Reseau Ferre
-    National (SNCF Reseau) by the shortest path between the track nodes nearest to the two
-    stops; every track segment counts the trips that pass on it. Returns
-    ([(trips, Nx2 array)], routed pairs, pairs, trips of the unrouted pairs, trips). A pair is
-    not routed when a stop is more than 1.5 km from a line in service (a station abroad, a line
-    of the RATP) or when the path is much longer than the straight line; a pair not routed
-    shorter than 30 km in France is drawn straight, the others (abroad) are left out. Cached."""
-    from scipy.sparse import coo_matrix
-    from scipy.sparse.csgraph import dijkstra
-    from scipy.spatial import cKDTree
-
-    cpath = os.path.join(CACHE, "rail-%s.pkl" % "-".join(feeds))
-    if os.path.exists(cpath):
-        with open(cpath, "rb") as f:
-            return pickle.load(f)
-    rfn = gpd.read_file(os.path.join(SRC, "rfn-formes.geojson"))
-    rfn = rfn[rfn.mnemo.isin(RFN_OPEN)].to_crs(L93)
-    # the graph: every vertex of the simplified lines; the ends of a line joined to the
-    # nearest vertex of another line within 1 km (junctions)
-    coords, line_of, edges = [], [], []
-    n = 0
-    for li, geom in enumerate(rfn.geometry):
-        xy = np.asarray(shapely.simplify(geom, 20.0).coords)[:, :2]
-        coords.append(xy)
-        line_of.append(np.full(len(xy), li))
-        edges.append(np.column_stack([np.arange(n, n + len(xy) - 1), np.arange(n + 1, n + len(xy))]))
-        n += len(xy)
-    xy = np.vstack(coords)
-    line_of = np.concatenate(line_of)
-    edges = np.vstack(edges)
-    tree = cKDTree(xy)
-    ends = np.concatenate([[0], np.cumsum([len(c) for c in coords])])
-    extra = []
-    for li in range(len(coords)):
-        for v in (ends[li], ends[li + 1] - 1):
-            for w in tree.query_ball_point(xy[v], 1000.0):
-                if line_of[w] != li:
-                    extra.append((v, w))
-    # lines that cross or touch away from their ends
-    extra += [(i, j) for i, j in tree.query_pairs(25.0) if line_of[i] != line_of[j]]
-    if extra:
-        edges = np.vstack([edges, np.array(extra)])
-    w = np.hypot(*(xy[edges[:, 0]] - xy[edges[:, 1]]).T) + 1e-3
-    graph = coo_matrix((np.concatenate([w, w]),
-                        (np.concatenate([edges[:, 0], edges[:, 1]]),
-                         np.concatenate([edges[:, 1], edges[:, 0]]))), shape=(n, n)).tocsr()
-
-    # the pairs of consecutive stops, with their number of trips
+def stop_pairs(feeds, route_types):
+    """The pairs of consecutive stops of the trips of the given route types, unordered, with
+    their number of trips; the stops in Lambert-93; the number of passages."""
     tr = to_l93()
-    pairs = {}
-    stop_xy = {}
-    total_trips = 0
+    pairs, stop_xy, total = {}, {}, 0
     for feed in feeds:
         st = read_table(feed, "STOP_TIMES", ["trip_id", "stop_id", "stop_sequence"])
         routes = read_table(feed, "ROUTES", ["route_id", "route_type"])
         trips = read_table(feed, "TRIPS", ["trip_id", "route_id"])
-        rail = set(routes.route_id[routes.route_type.astype(str) == "2"])
-        st = st[st.trip_id.isin(set(trips.trip_id[trips.route_id.isin(rail)]))]
+        keep = set(routes.route_id[routes.route_type.astype(str).isin(route_types)])
+        st = st[st.trip_id.isin(set(trips.trip_id[trips.route_id.isin(keep)]))].copy()
         st["seq"] = pd.to_numeric(st.stop_sequence, errors="coerce")
         st = st.dropna(subset=["seq"]).sort_values(["trip_id", "seq"], kind="stable")
         nxt = st.shift(-1)
         same = st.trip_id.values == nxt.trip_id.values
-        a = (feed + "/" + st.stop_id.values[same].astype(str))
-        b = (feed + "/" + nxt.stop_id.values[same].astype(str))
+        a = feed + "/" + st.stop_id.values[same].astype(str)
+        b = feed + "/" + nxt.stop_id.values[same].astype(str)
         swap = a > b
         df = pd.DataFrame({"a": np.where(swap, b, a), "b": np.where(swap, a, b)})
         df = df[df.a != df.b]
         for (u, v), c in df.value_counts().items():
             pairs[(u, v)] = pairs.get((u, v), 0) + c
-        total_trips += df.shape[0]
+        total += df.shape[0]
         s = stops_lonlat(feed)
         x, y = tr.transform(s.lon.values, s.lat.values)
         stop_xy.update(zip(feed + "/" + s.stop_id.astype(str), zip(x, y)))
-    names = sorted({u for p in pairs for u in p} & set(stop_xy))
-    sxy = np.array([stop_xy[u] for u in names])
-    dist, node = tree.query(sxy)
-    snap = {u: int(k) for u, k, d in zip(names, node, dist) if d <= 1500.0}
+    pairs = {k: c for k, c in pairs.items() if k[0] in stop_xy and k[1] in stop_xy}
+    return pairs, stop_xy, total
 
-    # route, origin by origin
-    by_origin = {}
-    unrouted = 0
-    for (u, v), c in pairs.items():
-        if u in snap and v in snap and snap[u] != snap[v]:
-            by_origin.setdefault(snap[u], []).append(
-                (snap[v], c, np.hypot(*np.subtract(stop_xy[u], stop_xy[v])), u, v))
-        elif not (u in snap and v in snap and snap[u] == snap[v]):
-            unrouted += c
-            DIAG.append(("snap", u, v, c))
-    count = {}
+
+def accumulate(acc, xy, c):
+    """Add c trips to the cells (GRID) that the path xy crosses, cell to cell."""
+    if len(xy) < 2:
+        return
+    p = np.asarray(shapely.segmentize(shapely.LineString(xy), GRID / 2).coords)
+    cells = np.floor(p / GRID).astype(np.int64)
+    keep = np.ones(len(cells), bool)
+    keep[1:] = np.any(cells[1:] != cells[:-1], axis=1)
+    cells = cells[keep]
+    for a, b in zip(map(tuple, cells[:-1]), map(tuple, cells[1:])):
+        e = (a, b) if a <= b else (b, a)
+        acc[e] = acc.get(e, 0) + c
+
+
+def build_graph(lines, tolerance, stitch_ends=0.0, stitch_cross=0.0):
+    """A graph of the vertices of lines (Lambert-93), simplified to tolerance; vertices
+    closer than 1 m are one node; the ends of a line are joined to the nearest node of another
+    line within stitch_ends, and nodes of two lines within stitch_cross are joined."""
+    from scipy.sparse import coo_matrix
+    from scipy.spatial import cKDTree
+    coords, line_of, starts = [], [], []
+    n = 0
+    for li, geom in enumerate(lines):
+        xy = np.asarray(shapely.simplify(geom, tolerance).coords)[:, :2]
+        if len(xy) < 2:
+            continue
+        coords.append(xy)
+        line_of.append(np.full(len(xy), li))
+        starts.append(n)
+        n += len(xy)
+    raw = np.vstack(coords)
+    line_of = np.concatenate(line_of)
+    key, node = np.unique(np.round(raw).astype(np.int64), axis=0, return_inverse=True)
+    node = node.ravel()
+    xy = key.astype(float)
+    first = np.array(starts)
+    last = np.concatenate([first[1:], [n]]) - 1
+    inner = np.ones(n, bool)
+    inner[last] = False
+    edges = [np.column_stack([node[:-1][inner[:-1]], node[1:][inner[:-1]]])]
+    tree = cKDTree(xy)
+    extra = []
+    if stitch_ends:
+        for v in np.concatenate([first, last]):
+            for w in tree.query_ball_point(raw[v], stitch_ends):
+                extra.append((node[v], w))
+    if stitch_cross:
+        extra += list(tree.query_pairs(stitch_cross))
+    if extra:
+        edges.append(np.array(extra))
+    edges = np.vstack(edges)
+    edges = edges[edges[:, 0] != edges[:, 1]]
+    w = np.hypot(*(xy[edges[:, 0]] - xy[edges[:, 1]]).T) + 1e-3
+    graph = coo_matrix((np.concatenate([w, w]),
+                        (np.concatenate([edges[:, 0], edges[:, 1]]),
+                         np.concatenate([edges[:, 1], edges[:, 0]]))),
+                       shape=(len(xy), len(xy))).tocsr()
+    return xy, graph, tree
+
+
+def route(graph_xy, graph, tree, todo, snap_max, acc):
+    """Route the pairs todo [(p, q, c)] (Lambert-93) by the shortest path between the nodes
+    nearest to their stops; add their trips to acc. Returns the pairs not routed: a stop more
+    than snap_max from the graph, or a path longer than 1.6 times the straight line + 15 km."""
+    from scipy.sparse.csgraph import dijkstra
+    if not todo:
+        return []
+    ends = np.array([p for p, _, _ in todo] + [q for _, q, _ in todo])
+    dist, near = tree.query(ends)
+    m = len(todo)
+    by_origin, failed = {}, []
+    for k, (p, q, c) in enumerate(todo):
+        if dist[k] > snap_max or dist[m + k] > snap_max:
+            failed.append((p, q, c))
+        elif near[k] == near[m + k]:
+            accumulate(acc, np.array([p, q]), c)
+        else:
+            by_origin.setdefault(near[k], []).append((near[m + k], p, q, c))
     origins = sorted(by_origin)
-    routed = 0
-    for i in range(0, len(origins), 64):
-        batch = origins[i:i + 64]
-        limit = max(1.6 * d + 15 * KM for o in batch for _, _, d, _, _ in by_origin[o])
+    batch_size = max(1, int(4e7 // len(graph_xy)))
+    for i in range(0, len(origins), batch_size):
+        batch = origins[i:i + batch_size]
+        limit = max(1.6 * np.hypot(*np.subtract(p, q)) + 15 * KM
+                    for o in batch for _, p, q, _ in by_origin[o])
         dmat, pred = dijkstra(graph, indices=batch, limit=limit, return_predecessors=True)
         for row, o in enumerate(batch):
-            for t, c, d, u, v in by_origin[o]:
+            for t, p, q, c in by_origin[o]:
+                d = np.hypot(*np.subtract(p, q))
                 if not np.isfinite(dmat[row, t]) or dmat[row, t] > 1.6 * d + 15 * KM:
-                    unrouted += c
-                    DIAG.append(("path", u, v, c, d, dmat[row, t]))
+                    failed.append((p, q, c))
                     continue
-                routed += 1
-                k = t
-                while k != o:
-                    j = pred[row, k]
-                    e = (min(j, k), max(j, k))
-                    count[e] = count.get(e, 0) + c
-                    k = j
-    segs = [(c, xy[[a, b]]) for (a, b), c in count.items()]
-    # a short pair not routed, both stops in France (the RER on the lines of the RATP, a gap in
-    # the shapes of the lines): a straight segment
-    short = 0
-    for kind, u, v, c, *rest in DIAG:
-        if u in stop_xy and v in stop_xy:
-            p, q = np.asarray(stop_xy[u]), np.asarray(stop_xy[v])
-            if np.hypot(*(p - q)) < 30 * KM and in_france(*to_l93().transform(*np.array([p, q]).T,
-                                                                               direction="INVERSE")).all():
-                segs.append((c, np.array([p, q])))
-                short += c
-    out = (segs, routed, len(pairs), unrouted - short, total_trips)
+                path = [t]
+                while path[-1] != o:
+                    path.append(pred[row, path[-1]])
+                accumulate(acc, np.vstack([q, graph_xy[path], p]), c)
+    return failed
+
+
+def trainnomade():
+    """The traces of Train Nomade: {(uic, uic): Lambert-93 path}, and the stations
+    {uic: Lambert-93 point} (the ends of the traces)."""
+    tn = gpd.read_file(os.path.join(SRC, "trainnomade-traces.geojson")).to_crs(L93)
+    traces, stations = {}, {}
+    for a, b, g in zip(tn.code_uic_a.astype(str), tn.code_uic_b.astype(str), tn.geometry):
+        xy = np.asarray(g.coords)[:, :2]
+        traces[(a, b)] = xy
+        traces[(b, a)] = xy[::-1]
+        stations.setdefault(a, xy[0])
+        stations.setdefault(b, xy[-1])
+    return traces, stations
+
+
+def rail_on_tracks(feeds):
+    """The rail trips (route type 2) of the feeds on the tracks: {cell edge: trips}, and the
+    passages by source.
+
+    A pair of consecutive stations takes the trace of Train Nomade between them (fastest path
+    on the tracks of OpenStreetMap, France and the lines to the neighbouring countries); a pair
+    without a trace (Transilien, Trenitalia between stations that the SNCF trains do not link
+    in that order) is routed on the open lines of SNCF Reseau; a pair still without a path is
+    drawn straight when shorter than 30 km (the RER on the lines of the RATP), and left out
+    otherwise (a long straight line would cross the map: links between two stations abroad,
+    a few long links). The trips of every path are added up on a grid of GRID m. Cached."""
+    import re
+    cpath = os.path.join(CACHE, "rail-%s.pkl" % "-".join(feeds))
+    if os.path.exists(cpath):
+        with open(cpath, "rb") as f:
+            return pickle.load(f)
+    pairs, stop_xy, total = stop_pairs(feeds, ("2",))
+    traces, stations = trainnomade()
+    from scipy.spatial import cKDTree
+    codes = sorted(stations)
+    stree = cKDTree(np.array([stations[c] for c in codes]))
+
+    def uic(stop):
+        m = re.search(r"(\d{8})$", stop)
+        if m and m.group(1) in stations:
+            return m.group(1)
+        d, k = stree.query(stop_xy[stop])
+        return codes[k] if d <= 800 else None
+
+    acc, todo = {}, []
+    passages = {"trace": 0, "tracks": 0, "straight": 0, "left out": 0}
+    for (u, v), c in pairs.items():
+        a, b = uic(u), uic(v)
+        if a and b and (a, b) in traces:
+            accumulate(acc, traces[(a, b)], c)
+            passages["trace"] += c
+        else:
+            todo.append((np.asarray(stop_xy[u]), np.asarray(stop_xy[v]), c))
+    rfn = gpd.read_file(os.path.join(SRC, "rfn-formes.geojson"))
+    rfn = rfn[rfn.mnemo.isin(RFN_OPEN)].to_crs(L93)
+    gxy, graph, tree = build_graph(rfn.geometry, 20.0, stitch_ends=1000.0, stitch_cross=25.0)
+    failed = route(gxy, graph, tree, todo, 1500.0, acc)
+    passages["tracks"] = sum(c for _, _, c in todo) - sum(c for _, _, c in failed)
+    for p, q, c in failed:
+        DIAG.append((p, q, c))
+        if np.hypot(*np.subtract(p, q)) < 30 * KM:
+            accumulate(acc, np.array([p, q]), c)
+            passages["straight"] += c
+        else:
+            passages["left out"] += c
+    out = (acc, passages, total)
+    os.makedirs(CACHE, exist_ok=True)
+    with open(cpath, "wb") as f:
+        pickle.dump(out, f)
+    return out
+
+
+ROUTE500_SHP = "route500/TRONCON_ROUTE.shp"
+
+
+def coaches_on_roads(feeds):
+    """The coach trips (route type 3) of the feeds on the roads of ROUTE 500 (IGN): every
+    pair of consecutive stops routed by the shortest path; a pair without one is drawn
+    straight. {cell edge: trips}, passages by source, passages. Cached."""
+    cpath = os.path.join(CACHE, "coach-%s.pkl" % "-".join(feeds))
+    if os.path.exists(cpath):
+        with open(cpath, "rb") as f:
+            return pickle.load(f)
+    pairs, stop_xy, total = stop_pairs(feeds, ("3", "200", "202", "204", "700"))
+    roads = gpd.read_file(os.path.join(SRC, ROUTE500_SHP), encoding="latin1", columns=["ETAT"])
+    gxy, graph, tree = build_graph(roads.geometry, 50.0)
+    acc = {}
+    todo = [(np.asarray(stop_xy[u]), np.asarray(stop_xy[v]), c) for (u, v), c in pairs.items()]
+    failed = route(gxy, graph, tree, todo, 3000.0, acc)
+    straight = 0
+    for p, q, c in failed:
+        accumulate(acc, np.array([p, q]), c)
+        straight += c
+    out = (acc, {"roads": total - straight, "straight": straight}, total)
     os.makedirs(CACHE, exist_ok=True)
     with open(cpath, "wb") as f:
         pickle.dump(out, f)
@@ -382,18 +509,29 @@ def rail_on_tracks(feeds):
 
 RAIL_CLASSES = [(1, 0.2), (50, 0.45), (200, 0.75), (800, 1.1)]   # trips -> line width (pt)
 RAIL_TRACK = "#5b5650"
+COACH = "#2f6f8f"
+
+
+def draw_flows(ax, acc, color, scale=1.0, zorder=4):
+    for i, (lo, lw) in enumerate(RAIL_CLASSES):
+        hi = RAIL_CLASSES[i + 1][0] if i + 1 < len(RAIL_CLASSES) else float("inf")
+        part = [((np.array(a) + 0.5) * GRID, (np.array(b) + 0.5) * GRID)
+                for (a, b), c in acc.items() if lo <= c < hi]
+        if part:
+            ax.add_collection(LineCollection(part, colors=color, linewidths=lw * scale,
+                                             zorder=zorder + i * 0.01, capstyle="round"))
 
 
 def draw_rail(ax, feeds, scale=1.0, zorder=4):
-    segs, routed, npairs, unrouted, trips = rail_on_tracks(feeds)
-    print("rail core on the tracks: %d of %d pairs of stops routed; %d of %d stop-to-stop "
-          "passages left out" % (routed, npairs, unrouted, trips))
-    for i, (lo, lw) in enumerate(RAIL_CLASSES):
-        hi = RAIL_CLASSES[i + 1][0] if i + 1 < len(RAIL_CLASSES) else float("inf")
-        part = [xy for c, xy in segs if lo <= c < hi]
-        if part:
-            ax.add_collection(LineCollection(part, colors=RAIL_TRACK, linewidths=lw * scale,
-                                             zorder=zorder + i * 0.01, capstyle="round"))
+    acc, passages, total = rail_on_tracks(feeds)
+    print("rail core, %d passages between consecutive stops: %s" % (total, passages))
+    draw_flows(ax, acc, RAIL_TRACK, scale, zorder)
+
+
+def draw_coaches(ax, feeds, scale=1.0, zorder=4.5):
+    acc, passages, total = coaches_on_roads(feeds)
+    print("coaches of the rail core, %d passages between consecutive stops: %s" % (total, passages))
+    draw_flows(ax, acc, COACH, scale, zorder)
 
 
 def scales():
@@ -472,14 +610,46 @@ def scalebar(ax, x, y, length_km, label=None, lw=0.8):
 
 SOURCES = ("Data: GTFS feeds of transport.data.gouv.fr, snapshot of 2026-11-28\n"
            "(ODbL, Licence Ouverte; Île-de-France Mobilités and TCL under the Licence Mobilités).\n"
-           "Tracks: SNCF Réseau (ODbL). Boundaries: IGN ADMIN EXPRESS, Natural Earth. Lambert-93.")
+           "Tracks: Train Nomade (from OpenStreetMap), SNCF Réseau (ODbL). Boundaries: IGN ADMIN EXPRESS, "
+           "Natural Earth. Lambert-93.")
+
+
+def sig2(n):
+    """A count with two significant digits: 20507 -> 21k, 614707 -> 610k, 3999886 -> 4.0M."""
+    for unit, div in (("M", 1e6), ("k", 1e3), ("", 1)):
+        if float("%.2g" % n) >= div:
+            v = float("%.2g" % (n / div))
+            return ("%.1f" % v if v < 10 else "%d" % v) + unit if unit else "%d" % n
+    return "0"
+
+
+_ROWS = None
+
+
+def table_rows(feed, table):
+    """Rows of a table of a feed: stats.csv, or the archive of a feed not normalised."""
+    global _ROWS
+    if _ROWS is None:
+        st = pd.read_csv(os.path.join(WL, "stats.csv"))
+        _ROWS = {(f, t): int(r) for f, t, r in zip(st.feed, st.table, st.rows)}
+    if (feed, table) not in _ROWS:
+        with zipfile.ZipFile(os.path.join(ZIPS, feed + ".zip")) as z:
+            members = {os.path.basename(m).lower(): m for m in z.namelist()}
+            m = members.get(table.lower() + ".txt")
+            _ROWS[(feed, table)] = 0 if m is None else max(0, sum(1 for _ in z.open(m)) - 1)
+    return _ROWS[(feed, table)]
+
+
+def size_line(feed):
+    st, sh = table_rows(feed, "STOP_TIMES"), table_rows(feed, "SHAPES")
+    return "%s stop times · %s" % (sig2(st), "%s shape points" % sig2(sh) if sh else "no shapes")
 
 # ---------------------------------------------------------------- figure 1: cities
 
 # Cities of the cities series: centre (lon, lat) of the magnified view, radius of the view
 # (km), centre of the circle on the map (Lambert-93, km), side of the label.
 CITIES = {
-    "1": dict(centre=(9.4475, 42.6970), radius=7, at=(1060, 6110), label="left"),
+    "1": dict(centre=(9.4475, 42.6970), radius=7, at=(1090, 6105), label="left"),
     "2": dict(centre=(-0.4590, 46.3230), radius=10, at=(210, 6440), label="below"),
     "3": dict(centre=(4.3870, 45.4400), radius=12, at=(1150, 6430), label="below"),
     "4": dict(centre=(1.4440, 43.6040), radius=15, at=(470, 6050), label="right"),
@@ -501,11 +671,11 @@ def short_label(row):
     return label, ""
 
 
-def fig_cities(dpi):
+def fig_cities(dpi, coaches=False):
     dep, reg, world = boundaries()
     sc = scales()
     tr = to_l93()
-    extent = (-150 * KM, 1420 * KM, 5960 * KM, 7360 * KM)
+    extent = (-300 * KM, 1420 * KM, 5960 * KM, 7360 * KM)
     w = 6.3
     h = w * (extent[3] - extent[2]) / (extent[1] - extent[0])
     fig = plt.figure(figsize=(w, h))
@@ -530,6 +700,8 @@ def fig_cities(dpi):
 
     # 3 (rail series): the rail core, on the tracks
     draw_rail(ax, sc[("rail", "3")]["feeds"].split())
+    if coaches:
+        draw_coaches(ax, sc[("rail", "3")]["feeds"].split())
 
     # 1..8: the cities, magnified
     for k, spec in CITIES.items():
@@ -567,15 +739,14 @@ def fig_cities(dpi):
 
         city, net = short_label(row)
         sub = "%s · Ø %d km" % (net, 2 * spec["radius"])
-        if k == "6":
-            sub += " · no shapes"
+        size = size_line(row["feeds"])
         pos = spec["label"]
         gap = 14 * KM
         line = 25 * KM            # from the name to the line below it
         if pos == "below":
             tx, ty, ha = px, py - r - gap - 6 * KM, "center"
         elif pos == "above":
-            tx, ty, ha = px, py + r + gap + line + 2 * KM, "center"
+            tx, ty, ha = px, py + r + gap + 1.8 * line + 2 * KM, "center"
         elif pos == "left":
             tx, ty, ha = px - r - gap, py + 8 * KM, "right"
         else:
@@ -584,14 +755,19 @@ def fig_cities(dpi):
                 color=LOUPE_EDGE, ha=ha, va="center", zorder=12, path_effects=HALO)
         ax.text(tx, ty - line, sub, fontsize=5.8, color=INK, ha=ha, va="center",
                 zorder=12, path_effects=HALO)
+        ax.text(tx, ty - 1.8 * line, size, fontsize=5.8, color=INK, ha=ha, va="center",
+                zorder=12, path_effects=HALO)
 
     # legend
-    lx, ly = -130 * KM, 6250 * KM
+    lx, ly = -280 * KM, 6215 * KM
     items = [("line", NET_HEAVY, 1.0, "tram, metro, rail (shapes)"),
              ("line", NET_BUS, 0.6, "bus, coach (shapes)"),
-             ("rail", RAIL_TRACK, 0, "rail core (3), on the tracks of SNCF Réseau;\nwidth: 1-49, 50-199, 200-799, 800+ trips"),
+             ("rail", RAIL_TRACK, 0, "rail core (3), trains on the tracks;\nwidth: 1-49, 50-199, 200-799, 800+ trips"),
              ("line", ARA_LINE, 0.8, "Auvergne-Rhône-Alpes (9)"),
              ("circle", LOUPE_EDGE, 0.8, "area magnified in the circle")]
+    if coaches:
+        items.insert(3, ("rail", COACH, 0, "coaches of the rail core, on the roads"))
+        ly += 30 * KM
     ax.text(lx, ly + 22 * KM, "The cities series, the rail core and the region", fontsize=6.5,
             fontweight="bold", va="bottom", zorder=20)
     yy, prev = ly + 30 * KM, 0
@@ -610,9 +786,10 @@ def fig_cities(dpi):
                                 zorder=20))
         ax.text(lx + 50 * KM, yy, text, fontsize=5.8, va="center", zorder=20, linespacing=0.95)
     scalebar(ax, lx, 6010 * KM, 200)
-    ax.text(1410 * KM, 5968 * KM, SOURCES,
+    sources = SOURCES + ("\nRoads: IGN ROUTE 500, 2021 (Licence Ouverte)." if coaches else "")
+    ax.text(1410 * KM, 5968 * KM, sources,
             fontsize=4.8, color="#6b6b6b", ha="right", va="bottom", zorder=20, linespacing=1.0)
-    out = os.path.join(OUT, "scales-cities.png")
+    out = os.path.join(OUT, "scales-cities-coaches.png" if coaches else "scales-cities.png")
     fig.savefig(out, dpi=dpi)
     plt.close(fig)
     print("wrote", out)
@@ -769,7 +946,7 @@ def fig_territory(dpi):
         axi.plot([bx, bx + L], [by, by], color=INK, lw=0.7, zorder=20)
         axi.text(bx + L / 2, by + (yl1 - yl0) * 0.03, "%d km" % (L / KM), fontsize=5, ha="center",
                  va="bottom", zorder=20, path_effects=HALO)
-    ax.text(1262 * KM, 6036 * KM, SOURCES.replace("Tracks: SNCF Réseau (ODbL). ", ""),
+    ax.text(1262 * KM, 6036 * KM, SOURCES.replace("Tracks: Train Nomade (from OpenStreetMap), SNCF Réseau (ODbL). ", ""),
             fontsize=4.8, color="#6b6b6b", ha="right", va="bottom", zorder=20, linespacing=1.0,
             path_effects=HALO)
     out = os.path.join(OUT, "scales-territory.png")
@@ -786,7 +963,7 @@ def fig_territory(dpi):
 LNCS_AT = {
     "5": ((-160, 6985), "right"),
     "7": ((-160, 6790), "right"),
-    "2": ((-160, 6595), "right"),
+    "2": ((-160, 6510), "right"),
     "4": ((420, 6118), "right"),
     "8": ((1360, 7030), "left"),
     "6": ((1370, 6800), "left"),
@@ -821,7 +998,7 @@ def fig_scales(dpi):
     ax = fig.add_axes([0, 0, 1, 1])
     draw_base(ax, reg, world, extent, labels=False)
     for name, (x, y) in {"UNITED KINGDOM": (330, 7110), "GERMANY": (1180, 7120),
-                         "SPAIN": (190, 6150), "ITALY": (1230, 6400)}.items():
+                         "SPAIN": (215, 6045), "ITALY": (1230, 6400)}.items():
         ax.text(x * KM, y * KM, spaced(name), ha="center", va="center", fontsize=5.5,
                 color=NEIGHBOUR_TEXT, zorder=3)
     halo = [pe.withStroke(linewidth=1.8, foreground="white")]
@@ -890,12 +1067,12 @@ def fig_scales(dpi):
 
         city, net = short_label(row)
         sub = "%s · Ø %d km" % (net, 2 * spec["radius"])
-        if k == "6":
-            sub = "%s · Ø %d km, no shapes" % (net, 2 * spec["radius"])
+        st_, sh_ = table_rows(row["feeds"], "STOP_TIMES"), table_rows(row["feeds"], "SHAPES")
+        size = "%s / %s" % (sig2(st_), sig2(sh_) if sh_ else "–")
         # the label beside the circle, on the side of the circle away from the leader
-        gap, line = 6 * KM, 30 * KM
+        gap, line = 6 * KM, 33 * KM
         up = y < py                       # the leader leaves the circle downwards
-        ty = py + 0.62 * rr if up else py - 0.62 * rr + line
+        ty = py + 0.8 * rr if up else py - 0.95 * rr + 2 * line
         if side == "right":
             tx, ha = px + rr * 0.92 + gap, "left"
         else:
@@ -904,28 +1081,35 @@ def fig_scales(dpi):
                 color=LOUPE_EDGE, ha=ha, va="center", zorder=12, path_effects=halo)
         ax.text(tx, ty - line, sub, fontsize=7, color=INK, ha=ha, va="center",
                 zorder=12, path_effects=halo)
+        ax.text(tx, ty - 2 * line, size, fontsize=7, color=INK, ha=ha, va="center",
+                zorder=12, path_effects=halo)
 
     # legend, bottom left
-    lx, ly, step = -232 * KM, 6430 * KM, 33 * KM
+    lx, ly, step = -232 * KM, 6360 * KM, 34 * KM
     items = [("line", NET_HEAVY, 0.9, "tram, metro, rail"),
              ("line", NET_BUS, 0.5, "bus, coach"),
              ("line", RAIL_TRACK, 0.7, "3  rail core (width: trips)"),
              ("line", ARA_LINE, 0.7, "9  Auvergne-Rhône-Alpes"),
              ("dot", "#8d8270", 0, "10  a stop of the territory"),
-             ("k", K_TIERS[2][1], 0, "k  a feed of k 100")]
+             ("k", K_TIERS[2][1], 0, "k  a feed of k 100"),
+             ("text", None, 0, "N / N  stop times / shape points")]
     for i, (kind, c, lw, text) in enumerate(items):
         yy = ly - i * step
         if kind == "line":
             ax.plot([lx, lx + 36 * KM], [yy, yy], color=c, lw=lw, zorder=20)
         elif kind == "dot":
             ax.scatter([lx + 18 * KM], [yy], s=1.5, c=c, linewidths=0, zorder=20)
-        else:
+        elif kind == "k":
             ax.scatter([lx + 18 * KM], [yy], s=5, c=c, edgecolors=INK, linewidths=0.3, zorder=20)
+        else:
+            ax.text(lx, yy, text, fontsize=7, va="center", zorder=20, path_effects=halo)
+            continue
         ax.text(lx + 46 * KM, yy, text, fontsize=7, va="center", zorder=20, path_effects=halo)
     scalebar(ax, lx, 6045 * KM, 100, lw=0.6)
     ax.texts[-1].set_fontsize(6.5)
     ax.text(x1 - 6 * KM, y0 + 6 * KM,
-            "transport.data.gouv.fr, 2026-11-28; IDFM, TCL: Licence Mobilités. SNCF Réseau, IGN, Natural Earth.",
+            "transport.data.gouv.fr, 2026-11-28; IDFM, TCL: Licence Mobilités.\n"
+            "Train Nomade, OSM, SNCF Réseau, IGN, Natural Earth.",
             fontsize=4.5, color="#6b6b6b", ha="right", va="bottom", zorder=20, path_effects=halo)
     out = os.path.join(OUT, "scales.png")
     fig.savefig(out, dpi=dpi)
@@ -937,7 +1121,7 @@ def fig_scales(dpi):
 def main():
     global OUT
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    p.add_argument("--only", choices=["cities", "territory", "scales"])
+    p.add_argument("--only", choices=["cities", "territory", "scales", "coaches"])
     p.add_argument("--out", default=OUT, help="directory of the PNG files (default: %(default)s)")
     p.add_argument("--dpi", type=int, default=300)
     a = p.parse_args()
@@ -950,6 +1134,9 @@ def main():
         fig_territory(a.dpi)
     if a.only == "scales":
         fig_scales(a.dpi)
+    if a.only in (None, "coaches"):
+        fetch_route500()
+        fig_cities(a.dpi, coaches=True)
 
 
 if __name__ == "__main__":

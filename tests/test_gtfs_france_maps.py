@@ -64,7 +64,8 @@ def test_stop_to_stop_without_shapes(feeds):
 
 
 def test_rail_on_tracks(feeds, tmp_path, monkeypatch):
-    """A rail trip between two stations is drawn along the open line, not straight; a coach
+    """A rail trip between two stations takes the trace of Train Nomade when there is one, the
+    open lines of SNCF Reseau otherwise, never a straight line when a path exists; a coach
     trip of the same feed is left out."""
     pytest.importorskip("scipy")
     import json
@@ -72,23 +73,59 @@ def test_rail_on_tracks(feeds, tmp_path, monkeypatch):
     src.mkdir()
     monkeypatch.setattr(M, "SRC", str(src))
     monkeypatch.setattr(M, "DIAG", [])
-    # an open line with a bend through (45.5, 4.5), and a closed straight line
-    rfn = {"type": "FeatureCollection", "features": [
-        {"type": "Feature", "properties": {"mnemo": "EXPLOITE"},
-         "geometry": {"type": "LineString", "coordinates": [[4.0, 45.0], [4.5, 45.5], [5.0, 45.0]]}},
-        {"type": "Feature", "properties": {"mnemo": "FERME"},
-         "geometry": {"type": "LineString", "coordinates": [[4.0, 45.0], [5.0, 45.0]]}}]}
-    (src / "rfn-formes.geojson").write_text(json.dumps(rfn))
+
+    def line(coords, **props):
+        return {"type": "Feature", "properties": props,
+                "geometry": {"type": "LineString", "coordinates": coords}}
+
+    # Train Nomade: a to b through a bend at (45.5, 4.5); SNCF Reseau: b to c through a bend
+    # at (45.5, 5.5), and a closed straight line from b to c
+    (src / "trainnomade-traces.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": [
+        line([[4.0, 45.0], [4.5, 45.5], [5.0, 45.0]], code_uic_a="87000001", code_uic_b="87000002")]}))
+    (src / "rfn-formes.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": [
+        line([[5.0, 45.0], [5.5, 45.5], [6.0, 45.0]], mnemo="EXPLOITE"),
+        line([[5.0, 45.0], [6.0, 45.0]], mnemo="FERME")]}))
     d = feeds / "r"
     d.mkdir(parents=True)
     write(d, "ROUTES", "route_id,route_type\nT,2\nC,3\n")
     write(d, "TRIPS", "trip_id,route_id,shape_id\nt1,T,\nt2,T,\nc1,C,\n")
-    write(d, "STOPS", "stop_id,stop_lat,stop_lon,location_type\na,45.0,4.0,0\nb,45.0,5.0,0\n")
+    write(d, "STOPS", "stop_id,stop_lat,stop_lon,location_type\n"
+                      "StopPoint:OCETER-87000001,45.0,4.0,0\nStopPoint:OCETER-87000002,45.0,5.0,0\n"
+                      "c,45.0,6.0,0\n")
     write(d, "STOP_TIMES", "trip_id,stop_id,stop_sequence\n"
-                           "t1,a,1\nt1,b,2\nt2,b,1\nt2,a,2\nc1,a,1\nc1,b,2\n")
-    segs, routed, npairs, unrouted, trips = M.rail_on_tracks(["r"])
-    assert (routed, npairs, unrouted, trips) == (1, 1, 0, 2)
-    assert {c for c, _ in segs} == {2}
-    top = max(xy[:, 1].max() for _, xy in segs)
-    x, y = M.to_l93().transform(4.5, 45.5)
-    assert abs(top - y) < 100       # the path goes through the bend
+                           "t1,StopPoint:OCETER-87000001,1\nt1,StopPoint:OCETER-87000002,2\nt1,c,3\n"
+                           "t2,c,1\nt2,StopPoint:OCETER-87000002,2\n"
+                           "c1,StopPoint:OCETER-87000001,1\nc1,c,2\n")
+    acc, passages, total = M.rail_on_tracks(["r"])
+    assert total == 3
+    assert passages == {"trace": 1, "tracks": 2, "straight": 0, "left out": 0}
+    tops = [(max(a[1], b[1]) + 1) * M.GRID for (a, b) in acc]
+    for lon in (4.5, 5.5):          # both paths go through their bend
+        x, y = M.to_l93().transform(lon, 45.5)
+        assert any(abs(t - y) < 2 * M.GRID for t in tops)
+    assert max(acc.values()) == 2   # the two trips between b and c on the same cells
+
+
+def test_coaches_on_roads(feeds, tmp_path, monkeypatch):
+    """A coach trip follows the roads; a rail trip of the same feed is left out."""
+    pytest.importorskip("scipy")
+    import geopandas as gpd
+    from shapely.geometry import LineString
+    src = tmp_path / "src"
+    (src / "route500").mkdir(parents=True)
+    monkeypatch.setattr(M, "SRC", str(src))
+    tr = M.to_l93()
+    pts = [tr.transform(lon, lat) for lon, lat in ((4.0, 45.0), (4.5, 45.5), (5.0, 45.0))]
+    gpd.GeoDataFrame({"ETAT": ["x", "x"]},
+                     geometry=[LineString(pts[:2]), LineString(pts[1:])], crs=M.L93) \
+        .to_file(src / "route500" / "TRONCON_ROUTE.shp", encoding="latin1")
+    d = feeds / "c"
+    d.mkdir(parents=True)
+    write(d, "ROUTES", "route_id,route_type\nB,3\nT,2\n")
+    write(d, "TRIPS", "trip_id,route_id,shape_id\nb1,B,\nt1,T,\n")
+    write(d, "STOPS", "stop_id,stop_lat,stop_lon,location_type\na,45.0,4.0,0\nb,45.0,5.0,0\n")
+    write(d, "STOP_TIMES", "trip_id,stop_id,stop_sequence\nb1,a,1\nb1,b,2\nt1,a,1\nt1,b,2\n")
+    acc, passages, total = M.coaches_on_roads(["c"])
+    assert (total, passages) == (1, {"roads": 1, "straight": 0})
+    top = max((max(a[1], b[1]) + 1) * M.GRID for (a, b) in acc)
+    assert abs(top - pts[1][1]) < 2 * M.GRID
