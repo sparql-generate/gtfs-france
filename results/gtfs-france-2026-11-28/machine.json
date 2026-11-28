@@ -1,0 +1,352 @@
+[
+ {
+  "date": "2026-11-28T13:03:49",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "2.36",
+   "2.19",
+   "2.79"
+  ],
+  "mem_available_gb": 48.9,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 673098,
+    "name": "java",
+    "cpu": 102,
+    "rss_gb": 0.7,
+    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -Xmx2g -jar /mnt/nvme0/dev/github.co"
+   },
+   {
+    "pid": 5682,
+    "name": "java",
+    "cpu": 0,
+    "rss_gb": 1.9,
+    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 180,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "6.01",
+   "5.88",
+   "4.77"
+  ],
+  "mem_available_gb_after": 48.3,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-28T13:17:02",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "6.01",
+   "5.88",
+   "4.77"
+  ],
+  "mem_available_gb": 48.2,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 724488,
+    "name": "java",
+    "cpu": 161,
+    "rss_gb": 0.5,
+    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -Xmx4g -jar /mnt/nvme0/dev/github.co"
+   },
+   {
+    "pid": 5682,
+    "name": "java",
+    "cpu": 0,
+    "rss_gb": 1.9,
+    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 180,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "3.09",
+   "4.31",
+   "4.70"
+  ],
+  "mem_available_gb_after": 48.9,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-28T13:30:25",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "3.09",
+   "4.31",
+   "4.70"
+  ],
+  "mem_available_gb": 48.9,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 5682,
+    "name": "java",
+    "cpu": 0,
+    "rss_gb": 1.9,
+    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 180,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "4.00",
+   "4.16",
+   "4.40"
+  ],
+  "mem_available_gb_after": 47.3,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-28T13:53:09",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "4.00",
+   "4.16",
+   "4.40"
+  ],
+  "mem_available_gb": 47.4,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 851059,
+    "name": "java",
+    "cpu": 119,
+    "rss_gb": 0.6,
+    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -Xmx4g -jar /mnt/nvme0/dev/github.co"
+   },
+   {
+    "pid": 5682,
+    "name": "java",
+    "cpu": 0,
+    "rss_gb": 1.9,
+    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 180,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "11.41",
+   "9.16",
+   "7.39"
+  ],
+  "mem_available_gb_after": 44.8,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-28T14:17:06",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "11.41",
+   "9.16",
+   "7.39"
+  ],
+  "mem_available_gb": 45.1,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 984346,
+    "name": "java",
+    "cpu": 391,
+    "rss_gb": 0.1,
+    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /mnt/nvme0/dev/github.com/sparq"
+   },
+   {
+    "pid": 10007,
+    "name": "code",
+    "cpu": 42,
+    "rss_gb": 0.4,
+    "cmd": "/usr/share/code/code --type=renderer --crashpad-handler-pid=9937 --enable-crash-"
+   },
+   {
+    "pid": 5682,
+    "name": "java",
+    "cpu": 0,
+    "rss_gb": 1.9,
+    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 180,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "9.39",
+   "8.37",
+   "7.82"
+  ],
+  "mem_available_gb_after": 45.4,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-28T14:38:29",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "9.39",
+   "8.37",
+   "7.82"
+  ],
+  "mem_available_gb": 45.6,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 2998,
+    "name": "hurukai",
+    "cpu": 105,
+    "rss_gb": 0.1,
+    "cmd": "/opt/hurukai-agent/bin/hurukai --hierarchical-root-dir=/opt/hurukai-agent/"
+   },
+   {
+    "pid": 11179,
+    "name": "code",
+    "cpu": 29,
+    "rss_gb": 0.4,
+    "cmd": "/usr/share/code/code --type=renderer --crashpad-handler-pid=9937 --enable-crash-"
+   },
+   {
+    "pid": 5682,
+    "name": "java",
+    "cpu": 0,
+    "rss_gb": 1.9,
+    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+   },
+   {
+    "pid": 11707,
+    "name": "code",
+    "cpu": 0,
+    "rss_gb": 1.0,
+    "cmd": "/usr/share/code/code --type=renderer --crashpad-handler-pid=9937 --enable-crash-"
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 180,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "4.05",
+   "4.74",
+   "5.23"
+  ],
+  "mem_available_gb_after": 43.1,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-28T15:15:37",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "4.05",
+   "4.74",
+   "5.23"
+  ],
+  "mem_available_gb": 43.1,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 1264839,
+    "name": "python",
+    "cpu": 101,
+    "rss_gb": 4.1,
+    "cmd": "/home/lefrancois/.venvs/pysg/bin/python -m sparql_generate.cli -d /tmp/claude-10"
+   },
+   {
+    "pid": 5682,
+    "name": "java",
+    "cpu": 0,
+    "rss_gb": 1.9,
+    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 180,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "3.02",
+   "4.81",
+   "6.34"
+  ],
+  "mem_available_gb_after": 46.8,
+  "campaign": ""
+ }
+]
