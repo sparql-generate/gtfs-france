@@ -1,0 +1,22 @@
+# C2 in SPARQL Anything: the first departure and the last arrival of every trip (the stop time
+# of lowest and of highest stop_sequence), on the concatenated tables.
+PREFIX xyz: <http://sparql.xyz/facade-x/data/>
+PREFIX ex:  <http://example.org/gtfs-france#>
+CONSTRUCT { ?trip ex:firstDeparture ?first ; ex:lastArrival ?last . }
+WHERE {
+  { SELECT ?feed ?tid (MIN(?dep) AS ?d) (MAX(?arr) AS ?a)
+    WHERE {
+      SERVICE <x-sparql-anything:location=%DATA%/STOP_TIMES.csv,csv.headers=true> {
+        ?r xyz:feed_id ?feed ; xyz:trip_id ?tid ; xyz:arrival_time ?arrival ;
+           xyz:departure_time ?departure ; xyz:stop_sequence ?s .
+      }
+      FILTER(REGEX(?s, "^[0-9]+$"))
+      BIND(SUBSTR(CONCAT("0000000000", ?s), STRLEN(?s) + 1) AS ?key)
+      BIND(CONCAT(?key, "|", ?departure) AS ?dep)
+      BIND(CONCAT(?key, "|", ?arrival) AS ?arr)
+    } GROUP BY ?feed ?tid }
+  BIND(IRI(CONCAT("http://transport.linkeddata.es/", ENCODE_FOR_URI(?feed), "/metro/trips/", ENCODE_FOR_URI(?tid))) AS ?trip)
+  BIND(STRAFTER(?d, "|") AS ?f0) BIND(STRAFTER(?a, "|") AS ?l0)
+  BIND(IF(STRLEN(?f0) > 0, ?f0, ?unbound) AS ?first)
+  BIND(IF(STRLEN(?l0) > 0, ?l0, ?unbound) AS ?last)
+}

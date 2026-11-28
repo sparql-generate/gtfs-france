@@ -7,6 +7,8 @@ data/gtfs-france/<series>/<scale>/expected/.
                order of shape_pt_sequence (GTFS does not order the rows of shapes.txt)
   trip-bounds  (C2) per trip, the departure time of its stop time of lowest stop_sequence
                and the arrival time of the one of highest stop_sequence
+  stops        (C1) the stops of every feed of FEEDS.csv, read from STOPS-<feed>.csv: a part
+               of the output of gtfs-france-<series>-feeds (the stops with a name, their name)
   issues       (C3) per resource of the catalogue, one DQV quality measurement per member
                of issues_count (the member name is the issue type), and per member of
                networks_start_end_dates (the member name is the network) its period; the
@@ -114,6 +116,20 @@ def trip_bounds(concat, out):
     return n
 
 
+def stops(d, out):
+    n = 0
+    feeds = [l.strip() for l in open(os.path.join(d, "FEEDS.csv"), encoding="utf-8")][1:]
+    for feed in feeds:
+        for r in rows(os.path.join(d, "STOPS-%s.csv" % feed)):
+            if not r["stop_name"]:
+                continue
+            s = "<%s%s/metro/stops/%s>" % (BASE, iri_safe(feed), iri_safe(r["stop_id"]))
+            out.write("%s <%s> <http://vocab.gtfs.org/terms#Stop> .\n%s <http://xmlns.com/foaf/0.1/name> %s .\n"
+                      % (s, RDF_TYPE, s, lit(r["stop_name"])))
+            n += 2
+    return n
+
+
 def catalogue_records(feeds):
     """The records of the resources of the feeds, from the catalogue's dataset records."""
     wanted = {G.archive_of(f) for f in feeds}
@@ -152,7 +168,7 @@ def issues(records, out):
 
 
 def main():
-    if len(sys.argv) != 4 or sys.argv[1] not in ("geometry", "trip-bounds", "issues"):
+    if len(sys.argv) != 4 or sys.argv[1] not in ("geometry", "trip-bounds", "issues", "stops"):
         raise SystemExit(__doc__)
     challenge, series, scale = sys.argv[1:]
     d = os.path.join(G.DATA, series, scale)
@@ -163,6 +179,8 @@ def main():
             n = geometry(os.path.join(d, "concat"), out)
         elif challenge == "trip-bounds":
             n = trip_bounds(os.path.join(d, "concat"), out)
+        elif challenge == "stops":
+            n = stops(d, out)
         else:
             feeds = [l.strip() for l in open(os.path.join(d, "FEEDS.csv"), encoding="utf-8")][1:]
             recs = catalogue_records(feeds)

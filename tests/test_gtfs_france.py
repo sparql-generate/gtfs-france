@@ -275,3 +275,15 @@ def test_ntnormalise():
         ["1.5E2", "4.39E0", "4.54E1", "1.0E-7", "-2.0E0", "x"]
     assert W.ALL["gtfs-france-cities"].normalise and W.ALL["gtfs-france-cities-shapes0"].normalise
     assert not getattr(W.ALL["gtfs"], "normalise", False)
+
+
+def test_expressive_workloads(tmp_path):
+    w = W.ALL["gtfs-france-k-issues"]
+    j = w.job(10, str(tmp_path))
+    assert j["rml_absolute"] is None and j["sg_query"].endswith("c3-issues.rqg")
+    assert j["sa_query"].endswith("c3-issues.sa.sparql") and j["shexml_mapping"].endswith("c3-issues.shexml")
+    assert W.ALL["gtfs-france-k-geometry"].data_dir(10).endswith("k/10/concat")
+    assert W.ALL["gtfs-france-k-stops"].data_dir(10).endswith("k/10")
+    for c, (sg, sa, shex, _) in W.GTFSFranceExpressive.FILES.items():
+        for f in (sg, sa, shex):
+            assert f is None or os.path.exists(os.path.join(ROOT, "workloads", "gtfs-france-existence", f)), f

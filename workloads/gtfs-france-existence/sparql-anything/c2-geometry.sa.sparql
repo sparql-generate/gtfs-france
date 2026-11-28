@@ -1,0 +1,28 @@
+# C2 in SPARQL Anything (Facade-X): the geometry of every shape, a LINESTRING of its points in
+# the order of shape_pt_sequence, on the concatenated tables (%DATA%: their directory). The
+# order of GROUP_CONCAT follows the ordered sub-select, as Jena evaluates it (SPARQL 1.1 leaves
+# the order of a group unspecified). Expected output: scripts/gtfs_france_expected.py geometry.
+PREFIX xyz: <http://sparql.xyz/facade-x/data/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+CONSTRUCT {
+  ?shape geo:hasGeometry ?geometry .
+  ?geometry geo:asWKT ?wkt .
+}
+WHERE {
+  { SELECT ?feed ?sid (GROUP_CONCAT(?pt; separator=", ") AS ?line)
+    WHERE {
+      { SELECT ?feed ?sid ?pt WHERE {
+          SERVICE <x-sparql-anything:location=%DATA%/SHAPES.csv,csv.headers=true> {
+            ?r xyz:feed_id ?feed ; xyz:shape_id ?sid ; xyz:shape_pt_lat ?lat ;
+               xyz:shape_pt_lon ?lon ; xyz:shape_pt_sequence ?seq .
+          }
+          FILTER(STRLEN(?lat) > 0 && STRLEN(?lon) > 0)
+          BIND(CONCAT(?lon, " ", ?lat) AS ?pt)
+        } ORDER BY ?feed ?sid xsd:double(?seq) }
+    } GROUP BY ?feed ?sid }
+  BIND(CONCAT("http://transport.linkeddata.es/", ENCODE_FOR_URI(?feed), "/metro/shape/", ENCODE_FOR_URI(?sid)) AS ?s)
+  BIND(IRI(?s) AS ?shape)
+  BIND(IRI(CONCAT(?s, "/geometry")) AS ?geometry)
+  BIND(STRDT(CONCAT("LINESTRING(", ?line, ")"), geo:wktLiteral) AS ?wkt)
+}

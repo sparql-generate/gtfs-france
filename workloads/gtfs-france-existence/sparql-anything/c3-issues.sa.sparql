@@ -1,0 +1,33 @@
+# C3 in SPARQL Anything: one DQV quality measurement per member of issues_count (the member
+# name, a key of the JSON object, is the issue type) and the period of every member of
+# networks_start_end_dates, from CATALOG.json. In Facade-X a member of a JSON object is a
+# property xyz:<name>: the name is recovered from the IRI of the property.
+PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
+PREFIX fx:   <http://sparql.xyz/facade-x/ns/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dqv:  <http://www.w3.org/ns/dqv#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX ex:   <http://example.org/gtfs-france#>
+CONSTRUCT {
+  ?m a dqv:QualityMeasurement ; dqv:computedOn ?res ; dqv:isMeasurementOf ?type ; dqv:value ?n .
+  ?net ex:networkName ?name ; ex:startDate ?start ; ex:endDate ?end .
+}
+WHERE {
+  SERVICE <x-sparql-anything:location=%DATA%/CATALOG.json> {
+    ?rec xyz:id ?id ; xyz:metadata ?md .
+    OPTIONAL { ?md xyz:issues_count ?ic . ?ic ?p ?count . FILTER(STRSTARTS(STR(?p), STR(xyz:))) }
+    OPTIONAL { ?md xyz:networks_start_end_dates ?nd . ?nd ?q ?period .
+               FILTER(STRSTARTS(STR(?q), STR(xyz:)))
+               OPTIONAL { ?period xyz:start_date ?s0 } OPTIONAL { ?period xyz:end_date ?e0 } }
+  }
+  BIND(CONCAT("https://transport.data.gouv.fr/resources/", STR(?id)) AS ?r)
+  BIND(IRI(?r) AS ?res)
+  BIND(STRAFTER(STR(?p), STR(xyz:)) AS ?issue)
+  BIND(IRI(CONCAT(?r, "#issues-", ?issue)) AS ?m)
+  BIND(IRI(CONCAT("https://transport.data.gouv.fr/validator#", ?issue)) AS ?type)
+  BIND(STRDT(STR(?count), xsd:integer) AS ?n)
+  BIND(fx:String.replace(STRAFTER(STR(?q), STR(xyz:)), "%20", " ") AS ?name0)
+  BIND(?name0 AS ?name)
+  BIND(IRI(CONCAT(?r, "#network-", ENCODE_FOR_URI(?name))) AS ?net)
+  BIND(STRDT(?s0, xsd:date) AS ?start) BIND(STRDT(?e0, xsd:date) AS ?end)
+}

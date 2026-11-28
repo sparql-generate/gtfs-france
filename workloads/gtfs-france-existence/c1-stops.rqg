@@ -1,0 +1,15 @@
+# C1, hand-written SPARQL-Generate: the stops of every feed listed in FEEDS.csv, each read from
+# the file whose name is made of the feed (STOPS-<feed>.csv); the size of the query does not
+# depend on the number of feeds. Expected output: scripts/gtfs_france_expected.py stops.
+BASE <http://transport.linkeddata.es/>
+PREFIX iter: <http://w3id.org/sparql-generate/iter/>
+PREFIX gtfs: <http://vocab.gtfs.org/terms#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+GENERATE {
+  GENERATE {
+    <{?feed}/metro/stops/{?stop_id}> a gtfs:Stop ; foaf:name ?name .
+  }
+  ITERATOR iter:CSV(<STOPS-{?feed}.csv>, "stop_id", "stop_name") AS ?stop_id ?stop_name
+  WHERE { FILTER(STRLEN(?stop_name) > 0) BIND(?stop_name AS ?name) } .
+}
+ITERATOR iter:CSV(<FEEDS.csv>, "feed") AS ?feed

@@ -1,0 +1,11 @@
+PREFIX ex: <http://example.org/gtfs-france#>
+PREFIX dqv: <http://www.w3.org/ns/dqv#>
+PREFIX res: <https://transport.data.gouv.fr/resources/>
+SOURCE catalog <file://%DATA%/CATALOG.json>
+ITERATOR issues_it <jsonpath: $[*].metadata.issues_count> {
+    FIELD names <keys()>
+}
+EXPRESSION issues <catalog.issues_it>
+ex:Issue ex:[issues.names] {
+    ex:issueType [issues.names] ;
+}

@@ -1,0 +1,23 @@
+# C1 in SPARQL Anything: the stops of every feed listed in FEEDS.csv, each read from the file
+# whose name is made of the feed (STOPS-<feed>.csv), in one query whose size does not depend
+# on the number of feeds: an inner SERVICE whose location is bound inside the outer SERVICE
+# (Facade-X configuration by a variable). Only the stops (a part of the mapping of C1) are
+# generated here: enough to decide whether the location can be a value.
+PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
+PREFIX fx:   <http://sparql.xyz/facade-x/ns/>
+PREFIX fxe:  <http://sparql.xyz/facade-x/ns/>
+PREFIX gtfs: <http://vocab.gtfs.org/terms#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+CONSTRUCT { ?stop a gtfs:Stop ; foaf:name ?name . }
+WHERE {
+  SERVICE <x-sparql-anything:location=%DATA%/FEEDS.csv,csv.headers=true> {
+    ?row xyz:feed ?feed .
+    BIND(CONCAT("%DATA%/STOPS-", ?feed, ".csv") AS ?file)
+    SERVICE <x-sparql-anything:> {
+      fx:properties fx:location ?file ; fx:csv.headers "true" .
+      ?r xyz:stop_id ?sid ; xyz:stop_name ?name .
+    }
+  }
+  FILTER(STRLEN(?name) > 0)
+  BIND(IRI(CONCAT("http://transport.linkeddata.es/", ENCODE_FOR_URI(?feed), "/metro/stops/", ENCODE_FOR_URI(?sid))) AS ?stop)
+}
