@@ -23,6 +23,7 @@ columns, its official RML mapping) so that the two can be compared.
 | `scales.csv` | the feeds of every scale of every series |
 | `facts.json` | facts of the data that the challenges rest on (`scripts/gtfs_france_facts.py`) |
 | `stats.csv` | rows and bytes of every normalised table of every feed |
+| `maps/` | maps of the scales (`scripts/gtfs_france_maps.py`) |
 | `README.md` | this file |
 
 The data are **not** in git (`data/` is ignored). `scripts/gtfs_france.py` rebuilds them under
@@ -82,6 +83,35 @@ missing.
 
 **The k series**: the candidates are the resources above that have shapes, no rail mode, and
 are not in the rail core (364); ordered by the uncompressed size of their archive.
+
+### Maps
+
+![The cities series (1 to 8) in magnifying circles, the rail core (3) and the regional aggregate of Auvergne-Rhône-Alpes (9)](maps/scales-cities.png)
+
+The cities series, each city in a magnifying circle at its own scale, drawn from the shapes of
+its feed (Lyon has none: the segments between consecutive stops of its trips); the rail core
+(3), drawn from the segments between consecutive stops of its trips; the regional aggregate of
+Auvergne-Rhône-Alpes (9), drawn in place from its shapes.
+
+![The whole territory (10) and the k series, with the overseas feeds in insets](maps/scales-territory.png)
+
+The whole territory (10), every stop of its feeds, and the k series, each feed at its stop
+nearest to the median of its stops, by tier of size; the overseas feeds in the insets.
+
+Both maps are drawn by `scripts/gtfs_france_maps.py` from the normalised feeds, after `build`
+(it needs geopandas, matplotlib and pyproj, which `requirements.txt` does not list; it downloads
+the boundaries into `data/gtfs-france/maps/src/` on first use):
+
+```sh
+python3 scripts/gtfs_france_maps.py      # workloads/gtfs-france/maps/scales-{cities,territory}.png
+```
+
+The maps are produced works of the feeds: they contain information of the feeds of
+transport.data.gouv.fr, snapshot of 2026-11-28, made available under the Open Database License
+(ODbL) or the Licence Ouverte, and of the feeds of Île-de-France Mobilités and of SYTRAL
+Mobilités (TCL), made available under the Licence Mobilités. Boundaries: IGN ADMIN EXPRESS
+(Licence Ouverte, via [france-geojson](https://github.com/gregoiredavid/france-geojson)),
+Natural Earth (public domain).
 
 ### Normalisation (untimed, part of the data set)
 
