@@ -1,5 +1,4 @@
-"""GTFS France maps (scripts/gtfs_france_maps.py): the lines read from a feed."""
-import importlib.util
+"""GTFS France maps (gtfs_france/maps.py): the lines read from a feed."""
 import os
 
 import pytest
@@ -7,12 +6,7 @@ import pytest
 pytest.importorskip("geopandas")
 pytest.importorskip("matplotlib")
 
-from harness import ROOT
-
-spec = importlib.util.spec_from_file_location("gtfs_france_maps",
-                                              os.path.join(ROOT, "scripts", "gtfs_france_maps.py"))
-M = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(M)
+from gtfs_france import maps as M  # noqa: E402
 
 
 def write(d, name, text):

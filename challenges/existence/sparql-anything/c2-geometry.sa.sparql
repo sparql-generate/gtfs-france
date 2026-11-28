@@ -1,7 +1,7 @@
 # C2 in SPARQL Anything (Facade-X): the geometry of every shape, a LINESTRING of its points in
 # the order of shape_pt_sequence, on the concatenated tables (%DATA%: their directory). The
 # order of GROUP_CONCAT follows the ordered sub-select, as Jena evaluates it (SPARQL 1.1 leaves
-# the order of a group unspecified). Expected output: scripts/gtfs_france_expected.py geometry.
+# the order of a group unspecified). Expected output: gtfs_france/expected.py geometry.
 PREFIX xyz: <http://sparql.xyz/facade-x/data/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>

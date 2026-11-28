@@ -1,7 +1,7 @@
 # C3 (existence, not measured): one DQV quality measurement per member of issues_count of
 # every resource of the catalogue (the member name is the issue type), and the period of
 # every member of networks_start_end_dates (the member name is the network). Input:
-# CATALOG.json of the scale (scripts/gtfs_france_expected.py issues).
+# CATALOG.json of the scale (gtfs_france/expected.py issues).
 BASE <http://transport.linkeddata.es/>
 PREFIX iter: <http://w3id.org/sparql-generate/iter/>
 PREFIX fun:  <http://w3id.org/sparql-generate/fn/>

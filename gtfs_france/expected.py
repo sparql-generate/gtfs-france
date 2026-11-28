@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """GTFS France: the expected outputs of the challenges that no RML mapping expresses,
 computed by a reference program (plain Python, no mapping engine), as N-Triples, under
-data/gtfs-france/<series>/<scale>/expected/.
+data/<series>/<scale>/expected/.
 
   geometry     (C2) per shape, its geometry: a GeoSPARQL LINESTRING of its points in the
                order of shape_pt_sequence (GTFS does not order the rows of shapes.txt)
@@ -19,16 +19,15 @@ The IRIs are those of the mapping of GTFS France (http://transport.linkeddata.es
 built as RML builds an IRI from a template (the IRI-safe form of every value).
 (C1, a source whose location is a value, has the output of gtfs-france-<series>-feeds.)
 
-Usage: python3 -I scripts/gtfs_france_expected.py <challenge> <series> <scale>
+Usage: python3 -m gtfs_france.expected <challenge> <series> <scale>
+       python3 -m gtfs_france.expected fingerprints   (expected/fingerprints.csv)
 """
 import csv
 import json
 import os
 import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-import gtfs_france as G  # noqa: E402
+from gtfs_france import snapshot as G
 
 csv.field_size_limit(1 << 30)
 BASE = "http://transport.linkeddata.es/"
@@ -167,7 +166,36 @@ def issues(records, out):
     return n
 
 
+def fingerprints(out_path):
+    """expected/fingerprints.csv: per scale and challenge, the number of triples and the
+    normalised fingerprint of the expected output (harness.rdfcompare.digest of kgc-bench,
+    normalise=True), for every expected output present under the data; the outputs
+    themselves are not versioned. Returns the rows."""
+    from harness import rdfcompare
+    rows = []
+    for series in ("rail", "cities", "k"):
+        d = os.path.join(G.DATA, series)
+        if not os.path.isdir(d):
+            continue
+        for scale in sorted(os.listdir(d), key=lambda x: (len(x), x)):
+            e = os.path.join(d, scale, "expected")
+            for name in sorted(os.listdir(e)) if os.path.isdir(e) else []:
+                if name.endswith(".nt"):
+                    r = rdfcompare.digest(os.path.join(e, name), normalise=True)
+                    rows.append([series, scale, name[:-3], r["quads"], r["sha256"]])
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["series", "scale", "challenge", "triples", "sha256"])
+        w.writerows(rows)
+    return rows
+
+
 def main():
+    if sys.argv[1:2] == ["fingerprints"]:
+        rows = fingerprints(os.path.join(G.ROOT, "expected", "fingerprints.csv"))
+        print("%d fingerprints in expected/fingerprints.csv" % len(rows))
+        return
     if len(sys.argv) != 4 or sys.argv[1] not in ("geometry", "trip-bounds", "issues", "stops"):
         raise SystemExit(__doc__)
     challenge, series, scale = sys.argv[1:]

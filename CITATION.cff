@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use GTFS France, please cite it as below."
+title: "GTFS France: Real Transport Feeds and Ten Challenges for Knowledge Graph Construction with RML"
+type: software
+authors:
+  - family-names: "Lefrançois"
+    given-names: "Maxime"
+    affiliation: "Mines Saint-Étienne, Univ Clermont Auvergne, INP Clermont Auvergne, CNRS, UMR 6158 LIMOS"
+    orcid: "https://orcid.org/0000-0001-9814-8991"
+repository-code: "https://github.com/sparql-generate/gtfs-france"
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-11-28
+keywords:
+  - GTFS
+  - RML
+  - knowledge graph construction
+  - benchmark
+  - open transport data

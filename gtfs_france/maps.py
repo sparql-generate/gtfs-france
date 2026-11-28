@@ -13,20 +13,20 @@
                         magnified, the rail core and Auvergne-Rhone-Alpes in place, the stops
                         of the territory behind, the feeds of k 100 as points.
 
-Inputs (read only): workloads/gtfs-france/scales.csv, the normalised feeds
-data/gtfs-france/feeds/<feed>/ (or the archive data/gtfs-france/zips/<feed>.zip of a feed not
-normalised), and boundaries, downloaded on first use into data/gtfs-france/maps/src/:
+Inputs (read only): snapshot/scales.csv, the normalised feeds
+data/feeds/<feed>/ (or the archive data/zips/<feed>.zip of a feed not
+normalised), and boundaries, downloaded on first use into data/maps/src/:
   departements.geojson, regions.geojson  IGN ADMIN EXPRESS, Licence Ouverte, via
                                          https://github.com/gregoiredavid/france-geojson
   ne_10m_admin_0_countries.zip           Natural Earth, public domain
   rfn-formes.geojson                     SNCF Reseau, shapes of the lines of the national rail
                                          network, ODbL
-The lines of every feed are cached in data/gtfs-france/maps/cache/ (delete it to recompute).
+The lines of every feed are cached in data/maps/cache/ (delete it to recompute).
 
 Needs geopandas (>= 1.0), matplotlib, pyproj and scipy, which requirements.txt does not list; the font
 is Liberation Sans Narrow (matplotlib falls back to its default font without it).
 
-Usage: python3 scripts/gtfs_france_maps.py [--only cities|territory|scales] [--out DIR] [--dpi 300]
+Usage: python3 -m gtfs_france.maps [--only cities|territory|scales] [--out DIR] [--dpi 300]
 """
 
 import argparse
@@ -52,13 +52,14 @@ import matplotlib.patheffects as pe
 from matplotlib.collections import LineCollection
 from matplotlib.patches import Circle, Rectangle
 
-BENCH = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FEEDS = os.path.join(BENCH, "data/gtfs-france/feeds")
-ZIPS = os.path.join(BENCH, "data/gtfs-france/zips")
-WL = os.path.join(BENCH, "workloads/gtfs-france")
-SRC = os.path.join(BENCH, "data/gtfs-france/maps/src")
-CACHE = os.path.join(BENCH, "data/gtfs-france/maps/cache")
-OUT = os.path.join(WL, "maps")
+from gtfs_france import snapshot as _S  # noqa: E402
+BENCH = _S.ROOT
+FEEDS = os.path.join(_S.DATA, "feeds")
+ZIPS = os.path.join(_S.DATA, "zips")
+WL = _S.WL
+SRC = os.path.join(_S.DATA, "maps/src")
+CACHE = os.path.join(_S.DATA, "maps/cache")
+OUT = os.path.join(BENCH, "maps")
 SOURCES_URL = {
     "departements.geojson":
         "https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/departements.geojson",

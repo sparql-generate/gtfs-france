@@ -3,12 +3,15 @@
 (transport.data.gouv.fr), laid out as GTFS-Madrid-Bench.
 
 The data are not versioned in git. This script rebuilds them from the committed manifest
-(workloads/gtfs-france/manifest.csv), which records, for every feed, the permanent URL of the
+(snapshot/manifest.csv), which records, for every feed, the permanent URL of the
 archived copy kept by transport.data.gouv.fr, the original URL, the date of the copy, the
 SHA-256 of the archive, its licence and its producer.
 
-Steps (each one reads the output of the previous one; data under data/gtfs-france/):
+Steps (each one reads the output of the previous one; data under data/):
 
+  unpack-catalog  the catalogue of 2026-11-28 as it was recorded (snapshot/catalog/: the
+              catalogue, the records of its datasets, the candidates) into data/catalog/,
+              in place of the steps catalog and candidates, whose answers change every day
   catalog     the catalogue of the National Access Point (/api/datasets) and, for every
               dataset with a GTFS resource, its record with the history of its resources
   candidates  one row per GTFS resource: licence, statistics, last archived copy, and the
@@ -28,7 +31,8 @@ Steps (each one reads the output of the previous one; data under data/gtfs-franc
               tables concatenated with a column feed_id (concat/)
   stats       rows and bytes per table and feed (stats.csv), and per scale
 
-Usage: python3 -I scripts/gtfs_france.py <step> [options]; `all` runs fetch, build, stats.
+Usage: python3 -m gtfs_france.snapshot <step> [options]; `all` runs unpack-catalog, fetch,
+build, stats.
 """
 import argparse
 import csv
@@ -45,13 +49,15 @@ import urllib.request
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# the checkout of GTFS France; GTFS_FRANCE_DATA: the directory of the data (archives,
+# normalised feeds, scales), about 25 GB once built, on a larger file system if need be
 ROOT = os.path.dirname(HERE)
-DATA = os.path.join(ROOT, "data", "gtfs-france")
-WL = os.path.join(ROOT, "workloads", "gtfs-france")
+DATA = os.path.abspath(os.environ.get("GTFS_FRANCE_DATA") or os.path.join(ROOT, "data"))
+WL = os.path.join(ROOT, "snapshot")
 MANIFEST = os.path.join(WL, "manifest.csv")
 SCALES = os.path.join(WL, "scales.csv")
 API = "https://transport.data.gouv.fr/api/datasets"
-UA = "kgc-bench (research benchmark of knowledge graph construction)"
+UA = "gtfs-france (research benchmark of knowledge graph construction)"
 csv.field_size_limit(1 << 30)
 
 # The rail core: three national rail feeds (dataset ids of transport.data.gouv.fr)
@@ -70,7 +76,7 @@ MOBILITY = {80921: "Île-de-France Mobilités"}
 MOBILITY_SPDX = "LicenceRef-Licence-Mobilites-2021"
 # Archives that are not on the Access Point's history: downloaded by hand from the producer's
 # platform, which needs an account (Licence Mobilités, art. 4.1). The file is copied into
-# data/gtfs-france/manual/ and checked by its SHA-256; it is never redistributed.
+# data/manual/ and checked by its SHA-256; it is never redistributed.
 MANUAL = {
     "tcl": {   # Lyon: downloaded by Maxime Lefrançois from his data.grandlyon.com account
         "file": "manual/GTFS_TCL.ZIP",
@@ -307,7 +313,7 @@ TERRITORY_LEVEL = 11
 K_SERIES = [10, 50, 100]
 # The stable name of every scale (Maxime, 2026-11-28): a city or a region is named, as
 # GTFS-Madrid-Bench is named after Madrid; the levels stay the scales of the harness, and
-# data/gtfs-france/names/<name> is a link to <series>/<scale>. A city added later takes a
+# data/names/<name> is a link to <series>/<scale>. A city added later takes a
 # new level, and the names already cited do not change.
 NAMES = {("rail", 3): "gtfs-france-rail",
          ("cities", 1): "gtfs-bastia", ("cities", 2): "gtfs-niort",
@@ -644,7 +650,7 @@ def write_feeds_csv(d, feeds):
 
 
 def link_name(sc):
-    """data/gtfs-france/names/<name>: a link to <series>/<scale> (NAMES)."""
+    """data/names/<name>: a link to <series>/<scale> (NAMES)."""
     d = os.path.join(DATA, "names")
     os.makedirs(d, exist_ok=True)
     link = os.path.join(d, sc["name"])
@@ -717,9 +723,25 @@ def cmd_stats(a):
                                                   " ".join("%s=%d" % kv for kv in sorted(per.items()))))
 
 
+def cmd_unpack_catalog(a):
+    """snapshot/catalog/ into data/catalog/ (the catalogue, its records, the candidates)."""
+    import tarfile
+    src = os.path.join(WL, "catalog")
+    d = os.path.join(DATA, "catalog")
+    os.makedirs(d, exist_ok=True)
+    for name in ("datasets-%s.json" % a.date, "candidates.csv"):
+        if not os.path.exists(os.path.join(d, name)):
+            shutil.copyfile(os.path.join(src, name), os.path.join(d, name))
+    if not os.path.isdir(os.path.join(d, "datasets")):
+        with tarfile.open(os.path.join(src, "datasets-%s.tar.xz" % a.date)) as t:
+            t.extractall(d, filter="data")
+    print("catalogue of %s in %s" % (a.date, d))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("step", choices=["catalog", "candidates", "select", "fetch", "build", "stats", "all"])
+    p.add_argument("step", choices=["unpack-catalog", "catalog", "candidates", "select", "fetch",
+                                    "build", "stats", "all"])
     p.add_argument("--date", default="2026-11-28", help="date of the catalogue snapshot")
     p.add_argument("--pause", type=float, default=0.3, help="seconds between two requests")
     p.add_argument("--dry-run", action="store_true", help="select: print, do not write")
@@ -728,10 +750,10 @@ def main():
     p.add_argument("--force", action="store_true", help="build: rebuild the feeds")
     a = p.parse_args()
     if a.step == "all":
-        for step in (cmd_fetch, cmd_build, cmd_stats):
+        for step in (cmd_unpack_catalog, cmd_fetch, cmd_build, cmd_stats):
             step(a)
     else:
-        globals()["cmd_" + a.step](a)
+        globals()["cmd_" + a.step.replace("-", "_")](a)
 
 
 if __name__ == "__main__":

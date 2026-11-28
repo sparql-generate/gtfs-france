@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """GTFS France: a DCAT and VoID description of the snapshot, from the manifest, the scales
-and the statistics (workloads/gtfs-france/{manifest,scales,stats}.csv), written to
-workloads/gtfs-france/gtfs-france.dcat.ttl.
+and the statistics (snapshot/{manifest,scales,stats}.csv), written to
+snapshot/gtfs-france.dcat.ttl.
 
 - the snapshot is a dcat:Dataset, with one dcat:Distribution per archive: its permanent URL
   (dcat:downloadURL) or, for an archive downloaded from an account, its page (dcat:accessURL),
@@ -11,15 +11,13 @@ workloads/gtfs-france/gtfs-france.dcat.ttl.
   it holds (dct:hasPart) and its rows per table (void:Dataset, void:entities: the rows of the
   normalised tables).
 
-Usage: python3 -I scripts/gtfs_france_dcat.py
+Usage: python3 -m gtfs_france.dcat
 """
 import csv
 import os
 import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-import gtfs_france as G  # noqa: E402
+from gtfs_france import snapshot as G
 
 BASE = "https://w3id.org/kgc-bench/gtfs-france/2026-11-28/"   # TODO: register the w3id
 LICENCES = {

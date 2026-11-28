@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """GTFS France: the facts of the data that the challenges rest on, measured on the
-normalised feeds (data/gtfs-france/feeds/) and on the archives and the catalogue
-(data/gtfs-france/zips/, catalog/). Writes workloads/gtfs-france/facts.json.
+normalised feeds (data/feeds/) and on the archives and the catalogue
+(data/zips/, catalog/). Writes snapshot/facts.json.
 
   shapes      per feed: shapes, points, points of the longest shape, the shapes whose rows
               are not in the order of shape_pt_sequence (an RDF list or a WKT line in the
@@ -15,7 +15,7 @@ normalised feeds (data/gtfs-france/feeds/) and on the archives and the catalogue
   catalogue   the JSON objects of the catalogue whose keys are data: issues_count (keys:
               issue types), networks_start_end_dates and feed_start_dates (keys: networks)
 
-Usage: python3 -I scripts/gtfs_france_facts.py [--feeds f1 f2 ...]
+Usage: python3 -m gtfs_france.facts [--feeds f1 f2 ...]
 """
 import argparse
 import csv
@@ -25,9 +25,7 @@ import os
 import sys
 import zipfile
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-import gtfs_france as G  # noqa: E402
+from gtfs_france import snapshot as G
 
 csv.field_size_limit(1 << 30)
 

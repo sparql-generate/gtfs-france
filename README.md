@@ -13,28 +13,59 @@ columns, its official RML mapping) so that the two can be compared.
 | Shapes | in every copy (most of the triples) | only in the regional and urban feeds; none in the rail core |
 | Heterogeneity | none (copies) | absent optional files and columns, row orders, sizes from 6 to 159,379 trips |
 
-**Status: provisional.**
+**Status: provisional** (snapshot of 2026-11-28; the figures of the paper come from the
+campaign of the dedicated server).
 
-## Contents of this directory
+## Quick start
 
-| File | Content |
+GTFS France runs in the harness of [kgc-bench](https://github.com/sparql-generate/kgc-bench),
+a dependency pinned to a tag, not a copy: the engines, the patches proposed to their authors
+and the fingerprint of the outputs are maintained there.
+
+```sh
+git clone https://github.com/sparql-generate/kgc-bench ../kgc-bench   # engines, suites, pins
+(cd ../kgc-bench && git checkout v0.2.0 && scripts/fetch_engines.sh)
+python3 -m venv ~/.venvs/gtfs-france && . ~/.venvs/gtfs-france/bin/activate
+pip install -e ".[test]"                    # gtfs_france, and kgc-bench v0.2.0 (the harness)
+export KGC_BENCH_ROOT=$PWD/../kgc-bench    # the checkout whose engines the harness runs
+python3 -m gtfs_france.snapshot all        # catalogue, archives (SHA-256 checked), feeds, scales
+pytest tests
+# the RML engines with the patches proposed to their authors, as measured, are built into
+# ../kgc-bench/engines/ by scripts/patches/build.sh of the tag patched-engines-2026-11-28
+scripts/runs.sh "gtfs-france-cities" "1 2" "morph-kgc sg-java-translated"
+```
+
+The workloads of GTFS France register with the harness by the entry point
+`kgc_bench.workloads` of `pyproject.toml` (`gtfs_france.workloads`); `GTFS_FRANCE_DATA` puts
+the data (about 25 GB once built) on another file system.
+
+## Contents of this repository
+
+| Path | Content |
 |---|---|
-| `manifest.csv` | the snapshot: one row per archive (feed name, dataset and resource ids, title, producer, licence and its SPDX id, page, original URL, **permanent URL of the archived copy**, date of the copy, size, **SHA-256 of the archive**, trips, shapes, networks, whether it may be redistributed) |
-| `scales.csv` | the feeds of every scale of every series |
-| `facts.json` | facts of the data that the challenges rest on (`scripts/gtfs_france_facts.py`) |
-| `stats.csv` | rows and bytes of every normalised table of every feed |
-| `maps/` | maps of the scales (`scripts/gtfs_france_maps.py`) |
-| `README.md` | this file |
+| `snapshot/manifest.csv` | the snapshot: one row per archive (feed name, dataset and resource ids, title, producer, licence and its SPDX id, page, original URL, **permanent URL of the archived copy**, date of the copy, size, **SHA-256 of the archive**, trips, shapes, networks, whether it may be redistributed, source) |
+| `snapshot/scales.csv` | the feeds of every scale of every series, and the stable name of the scale |
+| `snapshot/stats.csv`, `snapshot/facts.json` | rows and bytes of every normalised table; facts of the data that the challenges rest on (`gtfs_france/facts.py`) |
+| `snapshot/gtfs-france.dcat.ttl` | a DCAT and VoID description of the snapshot (`gtfs_france/dcat.py`) |
+| `snapshot/catalog/` | the catalogue of the Access Point on 2026-11-28, the records of its datasets, the candidates, from which the selection is recomputed |
+| `gtfs_france/` | the package: `snapshot.py` (catalogue, selection, verified download, normalisation, scales), `facts.py`, `expected.py` (the expected outputs of C1 to C3), `dcat.py`, `maps.py`, `workloads.py` (the workloads, registered with kgc-bench) |
+| `challenges/` | per challenge, its mappings and queries: `lists/` (RML-CC), `lv-join/`, `catalog/` (RML-LV), `existence/` (C1 to C3: SPARQL-Generate written by hand, SPARQL Anything, ShExML) |
+| `results/` | the `perf.csv` of the runs of GTFS France |
+| `maps/` | maps of the scales (`gtfs_france/maps.py`) |
+| `scripts/runs.sh` | the engines one at a time, with their patches (`scripts/patched_runs.sh` of kgc-bench) |
+| `tests/` | tests of the package |
 
-The data are **not** in git (`data/` is ignored). `scripts/gtfs_france.py` rebuilds them under
-`data/gtfs-france/`.
+The data are **not** in git (`data/` is ignored). `python3 -m gtfs_france.snapshot` rebuilds
+them under `data/`. The base mapping is that of GTFS-Madrid-Bench (Apache-2.0), read from the
+copy that kgc-bench downloads at a pinned commit, not copied here.
 
 ## Rebuilding the snapshot
 
 ```sh
-python3 -I scripts/gtfs_france.py fetch      # archives of the manifest, SHA-256 checked
-python3 -I scripts/gtfs_france.py build      # normalised feeds and scales 3, 13, 53, 103
-python3 -I scripts/gtfs_france.py stats      # stats.csv
+python3 -m gtfs_france.snapshot unpack-catalog  # the catalogue of 2026-11-28, as recorded
+python3 -m gtfs_france.snapshot fetch      # archives of the manifest, SHA-256 checked
+python3 -m gtfs_france.snapshot build      # normalised feeds and the scales
+python3 -m gtfs_france.snapshot stats      # stats.csv
 ```
 
 `fetch` downloads every archive from its **permanent URL** (column `source`: `PAN history`): the copy archived by
@@ -48,15 +79,15 @@ Mobilités, art. 4.1). The archive of the snapshot (« Fichier source » `GTFS_T
 on 2026-11-27, 27,031,777 bytes) was downloaded from an account of the platform, from
 <https://data.grandlyon.com/portail/fr/jeux-de-donnees/horaires-theoriques-reseau-transports-commun-lyonnais/telechargements>.
 To rebuild the snapshot, download it from your own account, put it at
-`data/gtfs-france/manual/GTFS_TCL.ZIP`, and run `fetch`, which checks its SHA-256. A newer file
+`data/manual/GTFS_TCL.ZIP`, and run `fetch`, which checks its SHA-256. A newer file
 has another checksum: it is another snapshot.
 
 The manifest itself was made by two more steps, which depend on the date:
 
 ```sh
-python3 -I scripts/gtfs_france.py catalog --date 2026-11-28   # /api/datasets and one record per dataset
-python3 -I scripts/gtfs_france.py candidates                  # catalog/candidates.csv, with the exclusions
-python3 -I scripts/gtfs_france.py select --rule hash --k 100  # manifest.csv
+python3 -m gtfs_france.snapshot catalog --date 2026-11-28   # /api/datasets and one record per dataset
+python3 -m gtfs_france.snapshot candidates                  # catalog/candidates.csv, with the exclusions
+python3 -m gtfs_france.snapshot select --rule hash --k 100  # manifest.csv
 ```
 
 ### The series and their scales
@@ -64,7 +95,7 @@ python3 -I scripts/gtfs_france.py select --rule hash --k 100  # manifest.csv
 Workloads `gtfs-france-<series>` (concatenated tables) and `gtfs-france-<series>-feeds` (one
 set of files per feed); the scale is a number in its series, so that the harness orders the
 scales and does not run an engine above a scale it did not finish. Every scale has also a
-stable name (column `name` of `scales.csv`, link `data/gtfs-france/names/<name>`), as
+stable name (column `name` of `scales.csv`, link `data/names/<name>`), as
 GTFS-Madrid-Bench is named after Madrid: a city added later takes a new level, and the names
 already cited do not change.
 
@@ -146,13 +177,13 @@ outside metropolitan France and the insets are not drawn (1,977 of 321,004, and 
 of the stop, such as a default value of an editing tool (27.1409683, −3.4045606) in r80463
 and r81023, (1, 1) in r83787, and a latitude and longitude swapped in r83020.
 
-The maps are drawn by `scripts/gtfs_france_maps.py` from the normalised feeds, after `build`
+The maps are drawn by `gtfs_france/maps.py` from the normalised feeds, after `build`
 (it needs geopandas, matplotlib, pyproj and scipy, and py7zr for the coach map, which
 `requirements.txt` does not list; it downloads the boundaries, the lines of the rail network,
-the traces of Train Nomade, the line traces of Lille and Lyon and ROUTE 500 into `data/gtfs-france/maps/src/` on first use):
+the traces of Train Nomade, the line traces of Lille and Lyon and ROUTE 500 into `data/maps/src/` on first use):
 
 ```sh
-python3 scripts/gtfs_france_maps.py      # workloads/gtfs-france/maps/scales-{cities,cities-coaches,territory}.png
+python3 -m gtfs_france.maps      # maps/scales-{cities,cities-coaches,territory}.png
 ```
 
 The traces of Train Nomade are recomputed every month: the maps use the copy of 2026-11-02
@@ -171,7 +202,7 @@ Natural Earth (public domain).
 
 ### Normalisation (untimed, part of the data set)
 
-Every feed is written in the layout of GTFS-Madrid-Bench (`data/gtfs-france/feeds/<feed>/`):
+Every feed is written in the layout of GTFS-Madrid-Bench (`data/feeds/<feed>/`):
 
 - the ten tables `AGENCY.csv` … `TRIPS.csv`, with the columns of GTFS-Madrid-Bench in its
   order; a column that the feed does not have is empty, a column that GTFS-Madrid-Bench does
@@ -184,7 +215,7 @@ Every feed is written in the layout of GTFS-Madrid-Bench (`data/gtfs-france/feed
   one agency (GTFS allows it to be omitted then); times (`25:10:00`) and the order of the rows
   kept as published.
 
-Every scale (`data/gtfs-france/<series>/<scale>/`) has two layouts of the same rows:
+Every scale (`data/<series>/<scale>/`) has two layouts of the same rows:
 
 - `TABLE-<feed>.csv` for every feed (symbolic links), listed in `FEEDS.csv`: the input of the
   workload `gtfs-france-feeds`, whose RML mapping is the official one once per feed (13 N
@@ -198,46 +229,11 @@ The two give the same triples; the harness checks it by fingerprint.
 
 ## Licences and redistribution
 
-The feeds keep their licences; the `licence` and `licence_spdx` columns of the manifest give
-the licence of each one, and `publisher` and `page_url` its producer and its page.
-
-- **ODbL 1.0** (Open Database License, `ODbL-1.0`): use, copy, distribution and adaptation are
-  allowed with **attribution** (the producer and the licence, with a link to it, in any notice
-  of the database or of a work produced from it) and **share-alike**: a database derived from
-  an ODbL database (here: the normalised tables, the concatenated tables, and the RDF graphs
-  that the mappings produce from them) is, when it is distributed or used publicly, offered
-  under the ODbL; a technical restriction (DRM) requires a parallel unrestricted copy. The
-  results of a measurement (times, memory, counts) are a *Produced Work*: they need the
-  attribution notice only.
-- **Licence Mobilités** (version of 2021-02-03; IDFM and TCL;
-  <https://data.grandlyon.com/portail/fr/assets/licences/Licence_mobilit%C3%A9s_V_02_2021.pdf>,
-  English: <https://data.grandlyon.com/portail/fr/assets/licences/Licence_mobilites_V_02_2021_EN.pdf>): based on the ODbL; use is allowed
-  (art. 3.1); a redistribution adds a notification of the licensor at every communication
-  (art. 5.10), the publication of a derived database of the same nature on the National
-  Access Point in the original format (art. 5.6 d), and a dated, non-misleading presentation
-  (art. 5.7). The feeds of IDFM and TCL are therefore **never redistributed** (`redistribute = no`):
-  the manifest gives their URL and their SHA-256, and each user downloads them.
-- **Licence Ouverte 2.0 / Etalab Open Licence 2.0** (`etalab-2.0`; 1.0 for `etalab-1.0`):
-  reuse of every kind, with **attribution**: the producer and the date of the last update of the
-  data (the column `archived_at`). The Licence Ouverte 2.0 is stated compatible with the ODbL:
-  data under it may be combined into a database distributed under the ODbL.
-
-**Redistributing the snapshot** (for instance on Zenodo, to archive the data of a campaign):
-
-- only the feeds with `redistribute = yes` (ODbL and Licence Ouverte);
-- the archives as downloaded, or the normalised data, may be deposited **under ODbL 1.0**
-  (Zenodo offers `odbl-1.0`) as one database, with `manifest.csv` as the attribution notice
-  (producer, licence, page and date of every feed) and this section;
-- a deposit of the Licence Ouverte feeds alone may keep the Licence Ouverte 2.0, with their
-  attribution;
-- the RDF outputs of the mappings, if they are deposited, are derived databases of the ODbL
-  feeds: the same licence and notice;
-- the mappings, scripts and harness are those of kgc-bench (Apache-2.0); the measurements are
-  Produced Works (attribution notice).
-
-This section records our reading of the two licences, to be checked by the depositor; the
-licence texts are at <https://opendatacommons.org/licenses/odbl/1-0/> and
-<https://www.etalab.gouv.fr/licence-ouverte-open-licence/>.
+The code is under the Apache License 2.0 (`LICENSE`). The feeds keep their licences (ODbL 1.0,
+Licence Ouverte 1.0 and 2.0, Licence Mobilités for Île-de-France Mobilités and Lyon), given
+per feed by the manifest; the feeds under the Licence Mobilités are measured and never
+redistributed. Our reading of the licences and the conditions of a redistribution of the
+snapshot (Zenodo) are in [DATA-LICENCES.md](DATA-LICENCES.md).
 
 ## The challenges
 
@@ -250,7 +246,7 @@ licence texts are at <https://opendatacommons.org/licenses/odbl/1-0/> and
 | `gtfs-france-catalog` | C8: nested records (RML-LV), the catalogue itself |
 | `gtfs-france-cities-fn-subject`, controls `-fn-subject0`, `-nojoin` | C9: a function in a subject map |
 | `gtfs-france-cities-raw` | C10: the raw codes of real feeds (RML-FNML) |
-| `scripts/gtfs_france_expected.py` | C1 to C3, which no RML mapping expresses: their expected outputs |
+| `gtfs_france/expected.py` | C1 to C3, which no RML mapping expresses: their expected outputs |
 
 ## Design notes
 

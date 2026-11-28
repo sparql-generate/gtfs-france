@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gtfs-france"
+version = "0.1.0"
+description = "GTFS France: real transport feeds of the French National Access Point, and ten challenges for knowledge graph construction with RML"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "Maxime Lefrançois" }]
+# the harness of kgc-bench, pinned to a tag: engines, patches and fingerprint stay maintained there
+dependencies = ["kgc-bench @ git+https://github.com/sparql-generate/kgc-bench@v0.2.0"]
+
+[project.optional-dependencies]
+maps = ["geopandas>=1.0", "matplotlib", "pyproj", "scipy"]
+test = ["pytest"]
+
+[project.entry-points."kgc_bench.workloads"]
+gtfs-france = "gtfs_france.workloads:WORKLOADS"
+
+[project.urls]
+Repository = "https://github.com/sparql-generate/gtfs-france"
+
+[tool.setuptools]
+packages = ["gtfs_france"]

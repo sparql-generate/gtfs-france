@@ -1,19 +1,18 @@
-"""GTFS France: the snapshot script (scripts/gtfs_france.py) and the workloads gtfs-france
-and gtfs-france-feeds (harness.workloads)."""
+"""GTFS France: the snapshot script (gtfs_france/snapshot.py) and the workloads gtfs-france
+and gtfs-france-feeds (gtfs_france.workloads, registered with the harness of kgc-bench)."""
 import csv
-import importlib.util
 import io
 import os
 import zipfile
 
 import pytest
 
-from harness import ROOT
 from harness import workloads as W
 
-spec = importlib.util.spec_from_file_location("gtfs_france", os.path.join(ROOT, "scripts", "gtfs_france.py"))
-G = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(G)
+from gtfs_france import expected as E
+from gtfs_france import snapshot as G
+from gtfs_france import workloads as GW
+from gtfs_france.workloads import CHALLENGES
 
 
 def read(path):
@@ -133,11 +132,11 @@ def test_build_scale_layouts(tmp_path, monkeypatch):
 
 
 def test_gtfs_france_mapping():
-    text = W.GTFSFrance.rml()
+    text = GW.GTFSFrance.rml()
     assert "transport.linkeddata.es/madrid/" not in text
     assert text.count("http://transport.linkeddata.es/{feed_id}/") == 13   # every local IRI
     assert text.count('rr:child "feed_id"; rr:parent "feed_id"') == 12      # every join
-    assert text.count("a rr:TriplesMap") == W.GTFSFrance.rml(
+    assert text.count("a rr:TriplesMap") == GW.GTFSFrance.rml(
         open(W.GTFS.mapping, encoding="utf-8").read()).count("a rr:TriplesMap")
     from rdflib import Graph
     g = Graph().parse(data=text, format="turtle")
@@ -150,11 +149,11 @@ def test_gtfs_france_mapping():
 
 
 def test_gtfs_france_feeds_mapping(tmp_path, monkeypatch):
-    d = tmp_path / "gtfs-france" / "k" / "2"
+    d = tmp_path / "k" / "2"
     d.mkdir(parents=True)
     (d / "FEEDS.csv").write_text("feed\nsncf\nr42\n")
-    monkeypatch.setattr(W, "DATA", str(tmp_path))
-    w = W.GTFSFranceFeeds("k")
+    monkeypatch.setattr(G, "DATA", str(tmp_path))
+    w = GW.GTFSFranceFeeds("k")
     assert w.feeds(2) == ["sncf", "r42"]
     job = w.job(2, str(tmp_path / "work"))
     text = open(job["rml_relative"], encoding="utf-8").read()
@@ -162,19 +161,16 @@ def test_gtfs_france_feeds_mapping(tmp_path, monkeypatch):
     assert '"STOPS-r42.csv"' in text and "http://transport.linkeddata.es/r42/metro/stops/" in text
     assert "/madrid/" not in text
     # the IRIs of gtfs-france for the same feed
-    assert W.GTFSFrance.rml().count("http://transport.linkeddata.es/{feed_id}/metro/stops/") == \
+    assert GW.GTFSFrance.rml().count("http://transport.linkeddata.es/{feed_id}/metro/stops/") == \
         text.count("http://transport.linkeddata.es/r42/metro/stops/")
 
 
 def test_registered():
     for series in ("rail", "cities", "k"):
         assert {"gtfs-france-" + series, "gtfs-france-%s-feeds" % series} <= set(W.ALL)
-    assert W.ALL["gtfs-france-cities"].data_dir(11).endswith("gtfs-france/cities/11/concat")
+    assert W.ALL["gtfs-france-cities"].data_dir(11) == os.path.join(G.DATA, "cities", "11", "concat")
 
 
-spec_e = importlib.util.spec_from_file_location("gtfs_france_expected", os.path.join(ROOT, "scripts", "gtfs_france_expected.py"))
-E = importlib.util.module_from_spec(spec_e)
-spec_e.loader.exec_module(E)
 
 
 def write_csv(path, header, rows):
@@ -244,13 +240,13 @@ def test_fn_subject_on_gtfs_france(tmp_path):
 
 
 def test_catalog_nested(tmp_path, monkeypatch):
-    cat = tmp_path / "gtfs-france" / "catalog"
+    cat = tmp_path / "catalog"
     cat.mkdir(parents=True)
     import json
     (cat / "datasets-2026-11-28.json").write_text(json.dumps(
         [{"id": "d1", "title": "T", "licence": "lov2", "resources": [{"id": 1, "format": "GTFS"}, {"id": 2, "format": "csv"}]}]))
-    monkeypatch.setattr(W, "DATA", str(tmp_path))
-    w = W.GTFSFranceCatalog()
+    monkeypatch.setattr(G, "DATA", str(tmp_path))
+    w = GW.GTFSFranceCatalog()
     assert w.ensure_data(2)
     data = json.load(open(os.path.join(w.data_dir(2), "datasets.json")))
     assert [d["id"] for d in data] == ["d1", "copy-1-d1"] and data[1]["resources"][0]["id"] == "copy-1-1"
@@ -286,9 +282,9 @@ def test_expressive_workloads(tmp_path):
     assert j["sa_query"].endswith("c3-issues.sa.sparql") and j["shexml_mapping"].endswith("c3-issues.shexml")
     assert W.ALL["gtfs-france-k-geometry"].data_dir(10).endswith("k/10/concat")
     assert W.ALL["gtfs-france-k-stops"].data_dir(10).endswith("k/10")
-    for c, (sg, sa, shex, _) in W.GTFSFranceExpressive.FILES.items():
+    for c, (sg, sa, shex, _) in GW.GTFSFranceExpressive.FILES.items():
         for f in (sg, sa, shex):
-            assert f is None or os.path.exists(os.path.join(ROOT, "workloads", "gtfs-france-existence", f)), f
+            assert f is None or os.path.exists(os.path.join(CHALLENGES, "existence", f)), f
 
 
 def test_names_of_the_scales():
@@ -310,3 +306,13 @@ def test_link_name(tmp_path, monkeypatch):
     G.link_name({"series": "cities", "scale": "7", "name": "gtfs-lyon"})   # again: replaced
     assert os.readlink(tmp_path / "names" / "gtfs-lyon") == os.path.join("..", "cities", "7")
     assert (tmp_path / "names" / "gtfs-lyon").is_dir()
+
+
+def test_unpack_catalog(tmp_path, monkeypatch):
+    """The catalogue of the snapshot, as recorded, unpacked into data/catalog/."""
+    import argparse
+    monkeypatch.setattr(G, "DATA", str(tmp_path))
+    G.cmd_unpack_catalog(argparse.Namespace(date="2026-11-28"))
+    d = tmp_path / "catalog"
+    assert (d / "candidates.csv").exists() and (d / "datasets-2026-11-28.json").exists()
+    assert len(list((d / "datasets").iterdir())) == 493
