@@ -124,7 +124,9 @@ def test_build_scale_layouts(tmp_path, monkeypatch):
         G.build_feed(feed, z, str(tmp_path / "feeds" / feed))
     G.build_scale("rail", 2, ["sncf", "r1"])
     d = tmp_path / "rail" / "2"
-    assert open(d / "FEEDS.csv").read() == "feed\nsncf\nr1\n"
+    feeds = read(d / "FEEDS.csv")
+    assert feeds[0][:2] == ["feed", "agency"] and [r[0] for r in feeds[1:]] == ["sncf", "r1"]
+    assert feeds[2][feeds[0].index("stops")] == str(d / "STOPS-r1.csv")
     assert os.path.islink(d / "STOPS-r1.csv") and read(d / "STOPS-r1.csv")[1][0] == "P1"
     concat = read(d / "concat" / "STOPS.csv")
     assert concat[0][0] == "feed_id" and [r[0] for r in concat[1:]] == ["sncf", "r1"]

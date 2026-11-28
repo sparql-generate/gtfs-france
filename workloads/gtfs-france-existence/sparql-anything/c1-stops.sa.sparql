@@ -1,20 +1,21 @@
 # C1 in SPARQL Anything: the stops of every feed listed in FEEDS.csv, each read from the file
-# whose name is made of the feed (STOPS-<feed>.csv), in one query whose size does not depend
-# on the number of feeds: an inner SERVICE whose location is bound inside the outer SERVICE
-# (Facade-X configuration by a variable). Only the stops (a part of the mapping of C1) are
-# generated here: enough to decide whether the location can be a value.
+# located by the column stops of FEEDS.csv, in one query whose size does not depend on the
+# number of feeds: an inner SERVICE whose location is a value of the outer SERVICE (Facade-X
+# configuration by a variable). A location computed from a value (BIND of a concatenation in
+# the outer or the inner SERVICE) is not passed to the inner SERVICE in SPARQL Anything 1.3.0
+# (no result, or a StackOverflowError of Jena), as its documentation states for variables
+# bound outside the SERVICE clause. Only the stops (a part of the mapping of C1) are generated.
 PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 PREFIX fx:   <http://sparql.xyz/facade-x/ns/>
-PREFIX fxe:  <http://sparql.xyz/facade-x/ns/>
+PREFIX fxe:  <http://sparql.xyz/facade-x/engine/>
 PREFIX gtfs: <http://vocab.gtfs.org/terms#>
 PREFIX foaf: <http://xmlns.com/foaf/0.1/>
 CONSTRUCT { ?stop a gtfs:Stop ; foaf:name ?name . }
 WHERE {
   SERVICE <x-sparql-anything:location=%DATA%/FEEDS.csv,csv.headers=true> {
-    ?row xyz:feed ?feed .
-    BIND(CONCAT("%DATA%/STOPS-", ?feed, ".csv") AS ?file)
+    ?row xyz:feed ?feed ; xyz:stops ?file .
     SERVICE <x-sparql-anything:> {
-      fx:properties fx:location ?file ; fx:csv.headers "true" .
+      fxe:properties fxe:location ?file ; fxe:csv.headers "true" .
       ?r xyz:stop_id ?sid ; xyz:stop_name ?name .
     }
   }

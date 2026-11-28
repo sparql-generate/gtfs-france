@@ -619,9 +619,20 @@ def cmd_build(a):
         build_scale(sc["series"], sc["scale"], sc["feeds"])
 
 
+def write_feeds_csv(d, feeds):
+    """FEEDS.csv: one row per feed, its name, then the location of each of its tables (the
+    absolute path of TABLE-<feed>.csv on this machine), as the catalogue of the Access Point
+    gives the location of each feed (challenge C1)."""
+    with open(os.path.join(d, "FEEDS.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["feed"] + [t.lower() for t in TABLES])
+        for x in feeds:
+            w.writerow([x] + [os.path.join(os.path.abspath(d), "%s-%s.csv" % (t, x)) for t in TABLES])
+
+
 def build_scale(series, scale, feeds):
     """<series>/<scale>/: TABLE-<feed>.csv (symbolic links to feeds/<feed>/TABLE.csv) and
-    FEEDS.csv, the layout of the workload gtfs-feeds; concat/TABLE.csv, the same rows
+    FEEDS.csv (write_feeds_csv), the layout of the workload gtfs-feeds; concat/TABLE.csv, the same rows
     concatenated in the order of FEEDS.csv, a first column feed_id."""
     d = os.path.join(DATA, series, str(scale))
     missing = [f for f in feeds if not os.path.isdir(os.path.join(DATA, "feeds", f))]
@@ -631,8 +642,7 @@ def build_scale(series, scale, feeds):
     if os.path.exists(d):
         shutil.rmtree(d)
     os.makedirs(os.path.join(d, "concat"))
-    with open(os.path.join(d, "FEEDS.csv"), "w", encoding="utf-8") as f:
-        f.write("feed\n" + "".join(x + "\n" for x in feeds))
+    write_feeds_csv(d, feeds)
     for table, (_, cols) in TABLES.items():
         with open(os.path.join(d, "concat", table + ".csv"), "w", newline="", encoding="utf-8") as out:
             w = csv.writer(out, lineterminator="\n")
