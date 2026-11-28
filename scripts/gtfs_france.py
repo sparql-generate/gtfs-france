@@ -296,13 +296,14 @@ CITIES = [
     (2, "Niort (Tanlib)", 82352),
     (3, "Saint-Étienne (STAS)", 81023),
     (4, "Toulouse (Tisséo)", 81678),
-    (5, "Rennes (STAR)", 83281),
-    (6, "Lyon (TCL)", "tcl"),
-    (7, "Nantes (Naolib)", 84101),
-    (8, "Paris (Île-de-France Mobilités)", 80921),
-    (9, "Auvergne-Rhône-Alpes (regional aggregate)", 78904),
+    (5, "Lille (Ilévia)", 81995),
+    (6, "Rennes (STAR)", 83281),
+    (7, "Lyon (TCL)", "tcl"),
+    (8, "Nantes (Naolib)", 84101),
+    (9, "Paris (Île-de-France Mobilités)", 80921),
+    (10, "Auvergne-Rhône-Alpes (regional aggregate)", 78904),
 ]
-TERRITORY_LEVEL = 10
+TERRITORY_LEVEL = 11
 K_SERIES = [10, 50, 100]
 
 
