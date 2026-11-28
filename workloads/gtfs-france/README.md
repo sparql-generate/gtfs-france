@@ -99,7 +99,11 @@ out); the regional aggregate of Auvergne-Rhône-Alpes (9), drawn in place from i
 ![The whole territory (10) and the k series, with the overseas feeds in insets](maps/scales-territory.png)
 
 The whole territory (10), every stop of its feeds, and the k series, each feed at its stop
-nearest to the median of its stops, by tier of size; the overseas feeds in the insets.
+nearest to the median of its stops, by tier of size; the overseas feeds in the insets. The stops
+outside metropolitan France and the insets are not drawn (1,977 of 321,004, and the stops at
+(0, 0)): stops of coaches and ferries abroad, and coordinates as published that are not those
+of the stop, such as a default value of an editing tool (27.1409683, −3.4045606) in r80463
+and r81023, (1, 1) in r83787, and a latitude and longitude swapped in r83020.
 
 Both maps are drawn by `scripts/gtfs_france_maps.py` from the normalised feeds, after `build`
 (it needs geopandas, matplotlib, pyproj and scipy, which `requirements.txt` does not list; it
