@@ -62,6 +62,21 @@ def test_build_feed_madrid_layout(tmp_path):
     assert [r[3] for r in read(os.path.join(out, "SHAPES.csv"))[1:]] == ["2", "1"]
 
 
+def test_norail_filter(tmp_path):
+    files = dict(SMALL)
+    files["routes.txt"] = "route_id,route_short_name,route_type\nR1,1,3\nRER,A,2\n"
+    files["trips.txt"] = "route_id,service_id,trip_id,shape_id\nR1,S1,T1,SH1\nRER,S1,T2,SH2\n"
+    files["stop_times.txt"] += "T2,08:00:00,08:00:00,P1,1\n"
+    files["shapes.txt"] += "SH2,48.8,2.3,1\n"
+    z = feed_zip(str(tmp_path / "f.zip"), files)
+    G.build_feed("f", z, str(tmp_path / "f"), "norail")
+    assert [r[0] for r in read(tmp_path / "f" / "ROUTES.csv")[1:]] == ["R1"]
+    assert [r[2] for r in read(tmp_path / "f" / "TRIPS.csv")[1:]] == ["T1"]
+    assert [r[0] for r in read(tmp_path / "f" / "STOP_TIMES.csv")[1:]] == ["T1"]
+    assert {r[0] for r in read(tmp_path / "f" / "SHAPES.csv")[1:]} == {"SH1"}
+    assert len(read(tmp_path / "f" / "STOPS.csv")) == 2          # stops are kept
+
+
 def test_territory_rule():
     def row(rid, ds, trips, nets, excl=""):
         return {"resource_id": str(rid), "dataset_id": ds, "trips": str(trips),
@@ -74,7 +89,7 @@ def test_territory_rule():
 
 
 def test_city_ladder_and_series():
-    assert [lvl for lvl, _, _ in G.CITIES] == list(range(1, 8)) and G.TERRITORY_LEVEL == 8
+    assert [lvl for lvl, _, _ in G.CITIES] == list(range(1, 9)) and G.TERRITORY_LEVEL == 9
     assert G.K_SERIES == sorted(G.K_SERIES)
 
 

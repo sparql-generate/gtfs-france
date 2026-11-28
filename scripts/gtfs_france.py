@@ -61,6 +61,19 @@ CORE = {
 }
 # Licences under which the snapshot may be redistributed (README, Licences)
 LICENCES = {"odc-odbl": "ODbL-1.0", "lov2": "etalab-2.0", "fr-lo": "etalab-1.0"}
+# Feeds under the Licence Mobilités taken in by decision (Maxime, 2026-11-28): measured,
+# never redistributed (the manifest gives their producer's URL and their SHA-256). Lyon
+# (TCL, 65812) waits for a decision on its access conditions (an account on
+# data.grandlyon.com): not downloaded.
+MOBILITY = {80921: "Île-de-France Mobilités"}
+MOBILITY_SPDX = "LicenceRef-Licence-Mobilites-2021"
+# A feed derived from an archive at build time: name -> (feed of the archive, filter).
+# IDFM without its rail routes (RER, Transilien), which the rail core also has.
+DERIVED = {"r80921-norail": ("r80921", "norail")}
+# route_type of a rail route: GTFS 2, and the extended types 100-117 (railway services)
+RAIL_TYPES = {"2"} | {str(t) for t in range(100, 118)}
+# the networks of IDFM that its derived form removes (rail routes)
+NORAIL_NETWORKS = {"RER", "TER", "Transilien"}
 
 # The tables of GTFS-Madrid-Bench (data/gtfs/<scale>/*.csv), their columns in its order,
 # and the GTFS file each one comes from
@@ -92,7 +105,8 @@ TABLES = {
 DATES = {"start_date", "end_date", "date", "feed_start_date", "feed_end_date"}
 MANIFEST_FIELDS = ["feed", "dataset_id", "resource_id", "title", "publisher",
                    "licence", "licence_spdx", "page_url", "original_url", "permanent_url",
-                   "archived_at", "filesize", "sha256", "trips", "has_shapes", "networks"]
+                   "archived_at", "filesize", "sha256", "trips", "has_shapes", "networks",
+                   "redistribute"]
 
 
 def get(url, dest=None, tries=4):
@@ -216,7 +230,7 @@ def territory_exclusion(row, dataset, date):
         return "not public transit"
     if row["aggregate"]:
         return "regional aggregate"
-    if row["licence"] not in LICENCES:
+    if row["licence"] not in LICENCES and row["resource_id"] not in MOBILITY:
         return "licence %s" % row["licence"]
     if not row["available"]:
         return "unavailable"
@@ -266,9 +280,11 @@ CITIES = [
     (4, "Toulouse (Tisséo)", 81678),
     (5, "Rennes (STAR)", 83281),
     (6, "Nantes (Naolib)", 84101),
-    (7, "Auvergne-Rhône-Alpes (regional aggregate)", 78904),
+    (7, "Paris (Île-de-France Mobilités)", 80921),
+    (8, "Auvergne-Rhône-Alpes (regional aggregate)", 78904),
 ]
-TERRITORY_LEVEL = 8
+# TODO Maxime: Lyon (TCL, 118,262 trips), between Rennes and Nantes, once its access is settled
+TERRITORY_LEVEL = 9
 K_SERIES = [10, 50, 100]
 
 
@@ -292,24 +308,39 @@ def territory(rows):
     is not a regional aggregate, of a public transit dataset, under a licence of LICENCES,
     available, archived, valid at the date, with trips; in a dataset with several
     resources, the one with the most trips and the others whose networks are not all in it;
-    then no feed whose networks are all in a feed with more trips already kept."""
+    then no feed whose networks are all in a feed with more trips already kept; the rail
+    core first, and IDFM in its form without rail routes (r80921-norail)."""
     ok = [r for r in rows if r["territory_excluded"] == ""]
-    ok.sort(key=lambda r: (-int(r["trips"]), int(r["resource_id"])))
+    # the rail core first, then by trips
+    ok.sort(key=lambda r: (r["dataset_id"] not in CORE, -int(r["trips"]), int(r["resource_id"])))
     kept, per_dataset = [], {}
-    for r in ok:
+
+    def networks(r):
         nets = set(filter(None, r["networks"].split("|")))
+        if feed_name(r, territory=True) in DERIVED:   # its rail networks are removed
+            nets -= NORAIL_NETWORKS
+        return nets
+    for r in ok:
+        nets = networks(r)
         seen = per_dataset.setdefault(r["dataset_id"], set())
         if nets and nets <= seen:
             continue
-        if nets and any(nets <= set(filter(None, k["networks"].split("|"))) for k in kept):
+        if nets and any(nets <= networks(k) for k in kept):
             continue
         seen |= nets
         kept.append(r)
     return kept
 
 
-def feed_name(r):
-    return CORE.get(r["dataset_id"]) or "r%s" % r["resource_id"]
+def feed_name(r, territory=False):
+    name = CORE.get(r["dataset_id"]) or "r%s" % r["resource_id"]
+    if territory:   # a feed of the territory that duplicates the rail core: its derived form
+        name = next((d for d, (src, _) in DERIVED.items() if src == name), name)
+    return name
+
+
+def archive_of(feed):
+    return DERIVED[feed][0] if feed in DERIVED else feed
 
 
 def cmd_select(a):
@@ -344,13 +375,16 @@ def cmd_select(a):
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["series", "scale", "label", "feeds"])
         for series, scale, label, rs in scales:
-            w.writerow([series, scale, label, " ".join(feed_name(r) for r in rs)])
+            terr = series == "cities" and scale == TERRITORY_LEVEL
+            w.writerow([series, scale, label, " ".join(feed_name(r, terr) for r in rs)])
 
 
 def manifest_row(r, feed):
     return {"feed": feed, "dataset_id": r["dataset_id"],
             "resource_id": r["resource_id"], "title": r["title"], "publisher": r["publisher"],
-            "licence": r["licence"], "licence_spdx": LICENCES.get(r["licence"], ""),
+            "licence": r["licence"],
+            "licence_spdx": LICENCES.get(r["licence"]) or (MOBILITY_SPDX if r["licence"] == "mobility-licence" else ""),
+            "redistribute": "yes" if r["licence"] in LICENCES else "no",
             "page_url": r["page_url"], "original_url": r["original_url"],
             "permanent_url": r["permanent_url"], "archived_at": r["archived_at"],
             "filesize": r["filesize"], "sha256": "", "trips": r["trips"],
@@ -427,15 +461,6 @@ def members(z):
     return names
 
 
-def decode(raw):
-    for enc in ("utf-8-sig", "cp1252"):
-        try:
-            return raw.decode(enc), enc
-        except UnicodeDecodeError:
-            continue
-    return raw.decode("utf-8", errors="replace"), "utf-8 (replaced)"
-
-
 def normalise_value(col, v):
     v = v.strip()
     if col in DATES and re.fullmatch(r"\d{8}", v):
@@ -443,48 +468,95 @@ def normalise_value(col, v):
     return v
 
 
-def build_feed(feed, zpath, out):
+def read_rows(z, info, cols, enc):
+    """The rows of a GTFS file in the columns cols, streamed (a large stop_times.txt is
+    never held in memory): values trimmed, dates as xsd:date, blank lines dropped."""
+    with z.open(info) as raw:
+        text = io.TextIOWrapper(raw, encoding=enc, newline="")
+        reader = csv.reader(text)
+        header = [h.strip().lower() for h in next(reader, [])]
+        idx = [header.index(c) if c in header else None for c in cols]
+        for rec in reader:
+            if not rec or all(not c.strip() for c in rec):
+                continue
+            yield [normalise_value(c, rec[i]) if i is not None and i < len(rec) else ""
+                   for c, i in zip(cols, idx)]
+
+
+def transform(table, rows, filt, state, notes):
+    """The rules of build_feed that depend on other tables (state: read before)."""
+    for r in rows:
+        if table == "AGENCY":
+            state["agencies"].append(r[0])
+        elif table == "ROUTES":
+            if filt == "norail" and r[5] in RAIL_TYPES:
+                state["drop_routes"].add(r[0])
+                continue
+            if not r[1] and len(state["agencies"]) == 1:
+                r[1] = state["agencies"][0]
+        elif table == "TRIPS":
+            if r[0] in state["drop_routes"]:
+                state["drop_trips"].add(r[2])
+                continue
+            state["keep_shapes"].add(r[7])
+        elif table in ("STOP_TIMES", "FREQUENCIES"):
+            if r[0] in state["drop_trips"]:
+                continue
+        elif table == "SHAPES":
+            if filt == "norail" and r[0] not in state["keep_shapes"]:
+                continue
+        elif table == "CALENDAR_DATES":
+            r[2] = {"1": "1", "2": "0"}.get(r[2], r[2])
+        yield r
+
+
+def write_rows(path, cols, rows):
+    n = 0
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(cols)
+        for r in rows:
+            w.writerow(r)
+            n += 1
+    return n
+
+
+def build_feed(feed, zpath, out, filt=None):
     """One feed in the layout of GTFS-Madrid-Bench: the ten tables, their columns in the
     order of GTFS-Madrid-Bench (absent columns empty, other columns dropped, absent files
     with their header only), dates as xsd:date (YYYY-MM-DD), exception_type 1 (added) as 1
     and 2 (removed) as 0, the boolean of GTFS-Madrid-Bench; agency_id of a route filled in
-    when the feed has exactly one agency (GTFS allows it to be omitted then)."""
+    when the feed has exactly one agency (GTFS allows it to be omitted then).
+    filt "norail": without the rail routes (RAIL_TYPES), their trips, the stop times and
+    frequencies of these trips, and the shapes that only these trips use."""
     os.makedirs(out + ".part", exist_ok=True)
     notes = []
     with zipfile.ZipFile(zpath) as z:
         files = members(z)
-        agencies = None
-        for table in ("AGENCY",) + tuple(t for t in TABLES if t != "AGENCY"):
+        state = {"agencies": [], "drop_routes": set(), "drop_trips": set(), "keep_shapes": set()}
+        first = ("AGENCY", "ROUTES", "TRIPS")
+        for table in first + tuple(t for t in TABLES if t not in first):
             gtfs_file, cols = TABLES[table]
-            rows = []
-            if gtfs_file in files:
-                text, enc = decode(z.read(files[gtfs_file]))
-                if enc != "utf-8-sig":
-                    notes.append("%s: %s" % (gtfs_file, enc))
-                reader = csv.reader(io.StringIO(text, newline=""))
-                header = [h.strip().lower() for h in next(reader, [])]
-                idx = {h: i for i, h in enumerate(header)}
-                for rec in reader:
-                    if not rec or all(not c.strip() for c in rec):
-                        continue
-                    row = [normalise_value(c, rec[idx[c]]) if c in idx and idx[c] < len(rec) else ""
-                           for c in cols]
-                    rows.append(row)
-            else:
+            path = os.path.join(out + ".part", table + ".csv")
+            if gtfs_file not in files:
                 notes.append("%s: absent" % gtfs_file)
-            if table == "AGENCY":
-                agencies = [r[0] for r in rows]
-            if table == "ROUTES" and agencies and len(agencies) == 1:
-                for r in rows:
-                    if not r[1]:
-                        r[1] = agencies[0]
-            if table == "CALENDAR_DATES":
-                for r in rows:
-                    r[2] = {"1": "1", "2": "0"}.get(r[2], r[2])
-            with open(os.path.join(out + ".part", table + ".csv"), "w", newline="", encoding="utf-8") as f:
-                w = csv.writer(f, lineterminator="\n")
-                w.writerow(cols)
-                w.writerows(rows)
+                write_rows(path, cols, [])
+                continue
+            for enc in ("utf-8-sig", "cp1252"):
+                try:
+                    n = write_rows(path, cols, transform(table, read_rows(z, files[gtfs_file], cols, enc),
+                                                         filt, state, notes))
+                    break
+                except UnicodeDecodeError:   # read again as CP-1252, from a clean state
+                    for k in {"AGENCY": ["agencies"], "ROUTES": ["drop_routes"],
+                              "TRIPS": ["drop_trips", "keep_shapes"]}.get(table, []):
+                        state[k] = type(state[k])()
+                    continue
+            if enc != "utf-8-sig":
+                notes.append("%s: %s" % (gtfs_file, enc))
+            if filt and table in ("ROUTES", "TRIPS"):
+                notes.append("%s: %s, %d %s removed" % (filt, gtfs_file, len(
+                    state["drop_routes" if table == "ROUTES" else "drop_trips"]), table.lower()))
     with open(os.path.join(out + ".part", "NOTES.txt"), "w", encoding="utf-8") as f:
         f.write("".join(n + "\n" for n in notes))
     if os.path.exists(out):
@@ -495,14 +567,14 @@ def build_feed(feed, zpath, out):
 def cmd_build(a):
     rows = {r["feed"]: r for r in read_manifest()}
     feeds_dir = os.path.join(DATA, "feeds")
-    for f in rows:
-        z = os.path.join(DATA, "zips", f + ".zip")
+    for f in list(rows) + list(DERIVED):
+        z = os.path.join(DATA, "zips", archive_of(f) + ".zip")
         out = os.path.join(feeds_dir, f)
         if not os.path.exists(z):
             continue
         if a.force or not os.path.exists(out):
             print("build", f, flush=True)
-            build_feed(f, z, out)
+            build_feed(f, z, out, DERIVED.get(f, (None, None))[1])
     for sc in read_scales():
         if a.series and sc["series"] not in a.series:
             continue
@@ -542,8 +614,9 @@ def build_scale(series, scale, feeds):
 
 def cmd_stats(a):
     out = []
-    for r in read_manifest():
-        d = os.path.join(DATA, "feeds", r["feed"])
+    for f in [r["feed"] for r in read_manifest()] + list(DERIVED):
+        r = {"feed": f}
+        d = os.path.join(DATA, "feeds", f)
         if not os.path.isdir(d):
             continue
         for table in TABLES:
