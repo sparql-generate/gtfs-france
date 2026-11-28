@@ -2,7 +2,7 @@
 # every resource of the catalogue (the member name is the issue type), and the period of
 # every member of networks_start_end_dates (the member name is the network). Input:
 # CATALOG.json of the scale (scripts/gtfs_france_expected.py issues).
-BASE <https://transport.data.gouv.fr/>
+BASE <http://transport.linkeddata.es/>
 PREFIX iter: <http://w3id.org/sparql-generate/iter/>
 PREFIX fun:  <http://w3id.org/sparql-generate/fn/>
 PREFIX dqv:  <http://www.w3.org/ns/dqv#>
@@ -10,15 +10,15 @@ PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
 PREFIX ex:   <http://example.org/gtfs-france#>
 GENERATE {
   GENERATE {
-    <resources/{STR(?id)}#issues-{?issue}> a dqv:QualityMeasurement ;
-        dqv:computedOn <resources/{STR(?id)}> ;
-        dqv:isMeasurementOf <validator#{?issue}> ;
+    <https://transport.data.gouv.fr/resources/{STR(?id)}#issues-{?issue}> a dqv:QualityMeasurement ;
+        dqv:computedOn <https://transport.data.gouv.fr/resources/{STR(?id)}> ;
+        dqv:isMeasurementOf <https://transport.data.gouv.fr/validator#{?issue}> ;
         dqv:value ?n .
   }
   ITERATOR iter:JSONListKeys(?issues) AS ?issue
   WHERE { BIND(STRDT(STR(fun:JSONPath(?issues, CONCAT("$['", ?issue, "']"))), xsd:integer) AS ?n) } .
   GENERATE {
-    <resources/{STR(?id)}#network-{?net}> ex:networkName ?net ;
+    <https://transport.data.gouv.fr/resources/{STR(?id)}#network-{?net}> ex:networkName ?net ;
         ex:startDate ?start ; ex:endDate ?end .
   }
   ITERATOR iter:JSONListKeys(?networks) AS ?net
