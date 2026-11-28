@@ -222,3 +222,20 @@ def test_france_module_mappings():
         Graph().parse(data=text, format="turtle")
     lv = open(W.ALL["gtfs-france-cities-lv-join"].mapping, encoding="utf-8").read()
     assert lv.count('rml:parent "feed_id" ; rml:child "feed_id"') == 2
+
+
+def test_shapes_challenge_and_control():
+    j, c = W.ALL["gtfs-france-cities-shapes"].rml(), W.ALL["gtfs-france-cities-shapes0"].rml()
+    for t in (j, c):
+        assert t.count("a rr:TriplesMap") == 2 and "<shapes_0>" in t and "<shapePoints_0>" in t
+    assert j.count("rr:RefObjectMap") == 1 and 'rr:child "feed_id"' in j
+    assert "RefObjectMap" not in c and "{feed_id}/metro/shape_point/{shape_id}-{shape_pt_sequence}" in c
+
+
+def test_fn_subject_on_gtfs_france(tmp_path):
+    j = W.ALL["gtfs-france-cities-fn-subject"].job(1, str(tmp_path / "a"))
+    t = open(j["rml_absolute"], encoding="utf-8").read()
+    assert t.count("functionExecution") == 2 and "{feed_id}" in t and "/madrid/" not in t
+    assert j["sg_query"] is None
+    c = open(W.ALL["gtfs-france-cities-fn-subject0"].job(1, str(tmp_path / "b"))["rml_absolute"], encoding="utf-8").read()
+    assert "functionExecution" not in c

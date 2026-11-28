@@ -1,0 +1,13 @@
+# C2 (existence, not measured): the geometry of every shape of GTFS France, a GeoSPARQL
+# LINESTRING of its points in the order of shape_pt_sequence, on the concatenated tables
+# (concat/). The expected output is that of scripts/gtfs_france_expected.py geometry.
+BASE <http://transport.linkeddata.es/>
+PREFIX iter: <http://w3id.org/sparql-generate/iter/>
+PREFIX geo:  <http://www.opengis.net/ont/geosparql#>
+GENERATE {
+  <{?feed}/metro/shape/{?shape_id}> geo:hasGeometry <{?feed}/metro/shape/{?shape_id}/geometry> .
+  <{?feed}/metro/shape/{?shape_id}/geometry> geo:asWKT
+      ?{ STRDT(CONCAT("LINESTRING(", GROUP_CONCAT(CONCAT(?lon, " ", ?lat); separator=", "), ")"), geo:wktLiteral) } .
+}
+ITERATOR iter:call-select(<c2-shape-points.rqg>) AS ?feed ?shape_id ?lat ?lon ?seq
+GROUP BY ?feed ?shape_id

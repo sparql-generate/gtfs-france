@@ -18,8 +18,9 @@ Steps (each one reads the output of the previous one; data under data/gtfs-franc
                 rail 3      the rail core (SNCF TGV-Intercités-TER, Transilien, Trenitalia)
                 cities 1-8  one urban network per level, of growing size (CITIES), then a
                             region (one regional aggregate), then the whole territory
-                k 10-100    the K smallest regional or urban feeds with shapes: the number
-                            of feeds grows, the volume hardly does
+                k 10-100    the K smallest regional or urban feeds with shapes, by the
+                            uncompressed size of their archive: the number of feeds grows
+                            tenfold, the volume stays below that of one city (37 MB at K = 100)
   fetch       the archives of the manifest, from their permanent URL, SHA-256 checked
               (the first fetch records it in the manifest)
   build       every feed normalised to the layout of GTFS-Madrid-Bench (feeds/<feed>/), and
@@ -295,6 +296,9 @@ def order_key(rule, salt):
         return lambda r: (-int(r["trips"]), int(r["resource_id"]))
     if rule == "smallest":
         return lambda r: (int(r["trips"]), int(r["resource_id"]))
+    if rule == "smallest-size":   # the uncompressed size of the archive (8 x its size when
+        # the history of the catalogue does not record it)
+        return lambda r: (int(r["uncompressed"] or 0) or 8 * int(r["filesize"] or 0), int(r["resource_id"]))
     raise SystemExit("unknown rule " + rule)
 
 
@@ -354,9 +358,9 @@ def cmd_select(a):
         scales.append(("cities", level, label, [by_id[rid]]))
     scales.append(("cities", TERRITORY_LEVEL, "the whole territory (T1)", territory(rows)))
     small = sorted((r for r in rows if r["dataset_id"] not in CORE and not r["excluded"]),
-                   key=order_key("smallest", ""))
+                   key=order_key("smallest-size", ""))
     for k in K_SERIES:
-        scales.append(("k", k, "the %d smallest candidates" % k, small[:k]))
+        scales.append(("k", k, "the %d smallest candidates (uncompressed size)" % k, small[:k]))
     feeds = {}
     for _, _, _, rs in scales:
         for r in rs:

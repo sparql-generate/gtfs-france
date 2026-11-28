@@ -1,0 +1,8 @@
+# The points of SHAPES.csv in the order of their shape (the iterator of c2-geometry.rqg).
+PREFIX iter: <http://w3id.org/sparql-generate/iter/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+SELECT ?feed ?shape_id ?lat ?lon ?seq
+ITERATOR iter:CSV(<SHAPES.csv>, "feed_id", "shape_id", "shape_pt_lat", "shape_pt_lon", "shape_pt_sequence")
+    AS ?feed ?shape_id ?lat ?lon ?seq
+WHERE { FILTER(STRLEN(?lat) > 0 && STRLEN(?lon) > 0) }
+ORDER BY ?feed ?shape_id xsd:double(?seq)
