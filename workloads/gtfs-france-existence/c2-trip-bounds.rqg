@@ -14,7 +14,7 @@ ITERATOR iter:CSV(<STOP_TIMES.csv>, "feed_id", "trip_id", "arrival_time", "depar
 WHERE {
   FILTER(REGEX(?s, "^[0-9]+$"))
   BIND(SUBSTR(CONCAT("0000000000", ?s), STRLEN(?s) + 1) AS ?key)
-  BIND(CONCAT(?key, "|", ?departure) AS ?dep)
-  BIND(CONCAT(?key, "|", ?arrival) AS ?arr)
+  BIND(CONCAT(?key, "|", COALESCE(?departure, "")) AS ?dep)
+  BIND(CONCAT(?key, "|", COALESCE(?arrival, "")) AS ?arr)
 }
 GROUP BY ?feed ?trip_id
