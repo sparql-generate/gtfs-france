@@ -264,3 +264,14 @@ def test_raw_codes(tmp_path):
     G2 = Namespace(w.GREL)
     fes = list(g.subjects(R.function, G2.string_replace))
     assert len(fes) == 1 and len(list(g.objects(fes[0], R.input))) == 3
+
+
+def test_ntnormalise():
+    from harness import ntnormalise as N
+    l = '<http://x/P%C3%A9rigord%20v%3Ab> <http://p> "0.000"^^<http://www.w3.org/2001/XMLSchema#double> .\n'
+    assert N.line(l) == '<http://x/Périgord%20v%3Ab> <http://p> "0.0E0"^^<http://www.w3.org/2001/XMLSchema#double> .\n'
+    assert N.line('<http://x/a> <http://p> "100%C3%A9" .\n') == '<http://x/a> <http://p> "100%C3%A9" .\n'   # literals kept
+    assert [N.canonical_double(v) for v in ("150.0", "4.39", "45.40000", "1e-7", "-2", "x")] == \
+        ["1.5E2", "4.39E0", "4.54E1", "1.0E-7", "-2.0E0", "x"]
+    assert W.ALL["gtfs-france-cities"].normalise and W.ALL["gtfs-france-cities-shapes0"].normalise
+    assert not getattr(W.ALL["gtfs"], "normalise", False)
