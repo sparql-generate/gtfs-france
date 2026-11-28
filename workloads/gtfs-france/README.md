@@ -101,10 +101,9 @@ that their operators publish, Licence Ouverte 2.0, fetched on 2026-11-28 by WFS 
 | Lille | `mel_plu:od_metro_tram` (metro and tram of the PLUi) | idem, record `ce3f12ab-89d0-4edc-a79d-963207cb53c1` | `155b4e8ff773203d59e0a358a8807ccd182f938adf8c66bc551708ce1120b9c1` |
 | Lyon | `sytral:tcl_sytral.tcllignebus_2_0_0` (bus) | SYTRAL Mobilités, <https://data.grandlyon.com/geoserver/sytral/ows>, [Lignes de bus du réseau TCL (v2)](https://data.grandlyon.com/portail/fr/jeux-de-donnees/lignes-bus-reseau-transports-commun-lyonnais-v2/info) | `88b95a1f293c5e2f7dc5d5141d38f5406c5e78e11f46e82d56881c11ac26df60` |
 | Lyon | `sytral:tcl_sytral.tcllignetram_2_0_0` (tram) | idem, [Lignes de tramway du réseau TCL (v2)](https://data.grandlyon.com/portail/fr/jeux-de-donnees/lignes-tramway-reseau-transports-commun-lyonnais-v2/info) | `2c9dd817f2ab6b1dfc3f156207ca633182189bf470c29401aa38b77f2d682fc9` |
+| Lyon | `sytral:tcl_sytral.tcllignemf_2_0_0` (metro and funiculars, fetched at 19:25) | idem, [Lignes de métro et funiculaire du réseau TCL (v2)](https://data.grandlyon.com/portail/fr/jeux-de-donnees/lignes-metro-funiculaire-reseau-transports-commun-lyonnais-v2/info) | `57aa82e59bd33d008ffbcaefd05883cc83533d5be5fdfc070a0a8e35f6cabb93` |
 
-The metro and the funiculars of Lyon are in another dataset (« Lignes de métro et funiculaire
-du réseau TCL (v2) ») whose licence is not confirmed: they are drawn from the segments between
-consecutive stops of the feed. Then, the regional aggregate of Auvergne-Rhône-Alpes (10), drawn in
+Then, the regional aggregate of Auvergne-Rhône-Alpes (10), drawn in
 place from its shapes; and the rail core (3), which has no shapes. Its rail trips are laid on
 the tracks, pair of consecutive stations by pair, and the width of a track is the number of
 trips that pass on it (1-49, 50-199, 200-799, 800 and more):

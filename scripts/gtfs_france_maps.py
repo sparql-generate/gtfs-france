@@ -221,13 +221,13 @@ OPERATOR_TRACES = {
                (MEL_WFS, "mel_plu:od_metro_tram", True)],
 }
 # Lyon, TCL: SYTRAL Mobilites on data.grandlyon.com, Licence Ouverte 2.0 (« Lignes de bus du
-# reseau TCL (v2) », « Lignes de tramway du reseau TCL (v2) »). The metro and the funiculars are
-# in another dataset (« Lignes de metro et funiculaire du reseau TCL (v2) ») whose licence is
-# not confirmed: they are drawn from the segments between consecutive stops of the feed.
+# reseau TCL (v2) », « Lignes de tramway du reseau TCL (v2) », « Lignes de metro et funiculaire
+# du reseau TCL (v2) », the licence of the last one confirmed by Maxime on 2026-11-28).
 LYON_WFS = "https://data.grandlyon.com/geoserver/sytral/ows"
 OPERATOR_TRACES["tcl"] = [(LYON_WFS, "sytral:tcl_sytral.tcllignebus_2_0_0", False),
-                          (LYON_WFS, "sytral:tcl_sytral.tcllignetram_2_0_0", True)]
-FROM_FEED = {"tcl": ("1", "7")}     # route types drawn from the feed with the traces
+                          (LYON_WFS, "sytral:tcl_sytral.tcllignetram_2_0_0", True),
+                          (LYON_WFS, "sytral:tcl_sytral.tcllignemf_2_0_0", True)]
+FROM_FEED = {}     # route types drawn from the feed with the traces (none since the metro layer)
 
 
 def wfs_file(layer):
@@ -1166,10 +1166,12 @@ def fig_scales(dpi):
         gap, line = 6 * KM, 33 * KM
         up = y < py and side != "left-down"   # the leader leaves the circle downwards
         ty = py + 0.2 * rr + 2 * line if up else py - 0.2 * rr
+        # clear of the circle at the height of the label (0.92 rr left the label of Paris,
+        # the largest circle, on its edge)
         if side == "right":
-            tx, ha = px + rr * 0.92 + gap, "left"
+            tx, ha = px + rr + gap, "left"
         elif side in ("left", "left-down"):
-            tx, ha = px - rr * 0.92 - gap, "right"
+            tx, ha = px - rr - gap, "right"
         else:                             # below the circle, right-aligned on it
             tx, ty, ha = px + rr, py - rr - gap - line / 2, "right"
         ax.text(tx, ty, "%s  %s" % (k, city.upper()), fontsize=8, fontweight="bold",
@@ -1203,8 +1205,9 @@ def fig_scales(dpi):
     scalebar(ax, lx, 6045 * KM, 100, lw=0.6)
     ax.texts[-1].set_fontsize(6.5)
     ax.text(-115 * KM, y0 + 6 * KM,
-            "transport.data.gouv.fr, 2026-11-28; IDFM, TCL: Licence Mobilités.\n"
-            "Train Nomade, OSM, SNCF Réseau, MEL, SYTRAL, IGN, Natural Earth.",
+            "transport.data.gouv.fr, 2026-11-28;\n"
+            "IDFM, TCL: Licence Mobilités. Train Nomade, OSM,\n"
+            "SNCF Réseau, MEL, SYTRAL, IGN, Natural Earth.",
             fontsize=4.5, color="#6b6b6b", ha="left", va="bottom", zorder=20, path_effects=halo)
     out = os.path.join(OUT, "scales.png")
     fig.savefig(out, dpi=dpi)

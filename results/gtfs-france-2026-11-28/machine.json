@@ -1716,5 +1716,361 @@
   ],
   "mem_available_gb_after": 44.7,
   "campaign": ""
+ },
+ {
+  "date": "2026-11-28T20:26:39",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "2.49",
+   "6.76",
+   "12.74"
+  ],
+  "mem_available_gb": 44.5,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 5682,
+    "name": "java",
+    "cpu": 0,
+    "rss_gb": 1.1,
+    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 300,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "2.29",
+   "6.64",
+   "12.67"
+  ],
+  "mem_available_gb_after": 44.7,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-28T20:26:45",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "2.29",
+   "6.64",
+   "12.67"
+  ],
+  "mem_available_gb": 44.6,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 5682,
+    "name": "java",
+    "cpu": 0,
+    "rss_gb": 1.1,
+    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 300,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "2.35",
+   "6.58",
+   "12.62"
+  ],
+  "mem_available_gb_after": 44.7,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-28T20:26:49",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "2.35",
+   "6.58",
+   "12.62"
+  ],
+  "mem_available_gb": 44.7,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 5682,
+    "name": "java",
+    "cpu": 1,
+    "rss_gb": 1.1,
+    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 300,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "2.24",
+   "6.49",
+   "12.56"
+  ],
+  "mem_available_gb_after": 44.7,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-28T20:26:55",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "2.24",
+   "6.49",
+   "12.56"
+  ],
+  "mem_available_gb": 44.7,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 3369333,
+    "name": "python3",
+    "cpu": 86,
+    "rss_gb": 0.0,
+    "cmd": "python3 -I harness/ntnormalise.py"
+   },
+   {
+    "pid": 5682,
+    "name": "java",
+    "cpu": 0,
+    "rss_gb": 1.1,
+    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 300,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "2.14",
+   "6.40",
+   "12.50"
+  ],
+  "mem_available_gb_after": 44.6,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-28T20:26:57",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "2.14",
+   "6.40",
+   "12.50"
+  ],
+  "mem_available_gb": 44.6,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 3369333,
+    "name": "python3",
+    "cpu": 84,
+    "rss_gb": 0.0,
+    "cmd": "python3 -I harness/ntnormalise.py"
+   },
+   {
+    "pid": 5682,
+    "name": "java",
+    "cpu": 0,
+    "rss_gb": 1.1,
+    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 300,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "2.45",
+   "6.39",
+   "12.46"
+  ],
+  "mem_available_gb_after": 44.5,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-28T20:27:05",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "2.45",
+   "6.39",
+   "12.46"
+  ],
+  "mem_available_gb": 44.5,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 3369333,
+    "name": "python3",
+    "cpu": 97,
+    "rss_gb": 0.0,
+    "cmd": "python3 -I harness/ntnormalise.py"
+   },
+   {
+    "pid": 5682,
+    "name": "java",
+    "cpu": 0,
+    "rss_gb": 1.1,
+    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 300,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "2.33",
+   "6.30",
+   "12.40"
+  ],
+  "mem_available_gb_after": 44.4,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-28T20:27:09",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "2.33",
+   "6.30",
+   "12.40"
+  ],
+  "mem_available_gb": 44.5,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 5682,
+    "name": "java",
+    "cpu": 0,
+    "rss_gb": 1.1,
+    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 300,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "2.85",
+   "6.28",
+   "12.33"
+  ],
+  "mem_available_gb_after": 44.2,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-28T20:27:19",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "2.85",
+   "6.28",
+   "12.33"
+  ],
+  "mem_available_gb": 44.3,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 3371403,
+    "name": "python3",
+    "cpu": 96,
+    "rss_gb": 0.0,
+    "cmd": "python3 -I harness/ntnormalise.py"
+   },
+   {
+    "pid": 5682,
+    "name": "java",
+    "cpu": 0,
+    "rss_gb": 1.1,
+    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 300,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "2.78",
+   "6.21",
+   "12.27"
+  ],
+  "mem_available_gb_after": 44.3,
+  "campaign": ""
  }
 ]

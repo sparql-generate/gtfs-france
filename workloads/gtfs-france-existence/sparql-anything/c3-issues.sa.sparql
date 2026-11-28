@@ -1,7 +1,7 @@
 # C3 in SPARQL Anything: one DQV quality measurement per member of issues_count (the member
 # name, a key of the JSON object, is the issue type) and the period of every member of
 # networks_start_end_dates, from CATALOG.json. In Facade-X a member of a JSON object is a
-# property xyz:<name>: the name is recovered from the IRI of the property.
+# property xyz:<name>: the name is recovered from the IRI of the property, and decoded.
 PREFIX xyz:  <http://sparql.xyz/facade-x/data/>
 PREFIX fx:   <http://sparql.xyz/facade-x/ns/>
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -26,8 +26,8 @@ WHERE {
   BIND(IRI(CONCAT(?r, "#issues-", ?issue)) AS ?m)
   BIND(IRI(CONCAT("https://transport.data.gouv.fr/validator#", ?issue)) AS ?type)
   BIND(STRDT(STR(?count), xsd:integer) AS ?n)
-  BIND(fx:String.replace(STRAFTER(STR(?q), STR(xyz:)), "%20", " ") AS ?name0)
-  BIND(?name0 AS ?name)
+  # the name, percent-encoded in the IRI of the property, decoded (a '+' kept as such)
+  BIND(fx:URLDecoder.decode(REPLACE(STRAFTER(STR(?q), STR(xyz:)), "[+]", "%2B"), "UTF-8") AS ?name)
   BIND(IRI(CONCAT(?r, "#network-", ENCODE_FOR_URI(?name))) AS ?net)
   BIND(STRDT(?s0, xsd:date) AS ?start) BIND(STRDT(?e0, xsd:date) AS ?end)
 }
