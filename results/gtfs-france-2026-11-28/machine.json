@@ -2338,5 +2338,128 @@
   ],
   "mem_available_gb_after": 46.0,
   "campaign": ""
+ },
+ {
+  "date": "2026-11-28T21:59:24",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "7.24",
+   "9.18",
+   "8.12"
+  ],
+  "mem_available_gb": 46.1,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 12695,
+    "name": "code",
+    "cpu": 0,
+    "rss_gb": 1.2,
+    "cmd": "/usr/share/code/code /home/lefrancois/.vscode/extensions/ms-python.vscode-pylanc"
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 180,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "6.82",
+   "9.06",
+   "8.08"
+  ],
+  "mem_available_gb_after": 46.1,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-28T21:59:29",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "6.82",
+   "9.06",
+   "8.08"
+  ],
+  "mem_available_gb": 46.1,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 12695,
+    "name": "code",
+    "cpu": 0,
+    "rss_gb": 1.2,
+    "cmd": "/usr/share/code/code /home/lefrancois/.vscode/extensions/ms-python.vscode-pylanc"
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 180,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "6.52",
+   "8.96",
+   "8.06"
+  ],
+  "mem_available_gb_after": 46.0,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-28T21:59:34",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "6.52",
+   "8.96",
+   "8.06"
+  ],
+  "mem_available_gb": 46.0,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 12695,
+    "name": "code",
+    "cpu": 1,
+    "rss_gb": 1.2,
+    "cmd": "/usr/share/code/code /home/lefrancois/.vscode/extensions/ms-python.vscode-pylanc"
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 180,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "1.59",
+   "2.49",
+   "4.85"
+  ],
+  "mem_available_gb_after": 46.0,
+  "campaign": ""
  }
 ]
