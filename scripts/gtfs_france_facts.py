@@ -148,7 +148,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--feeds", nargs="*", help="default: every feed built")
     a = ap.parse_args()
-    feeds = a.feeds or sorted(os.listdir(os.path.join(G.DATA, "feeds")))
+    # default: the feeds of the manifest and their derived forms (not every directory built)
+    feeds = a.feeds or sorted([r["feed"] for r in G.read_manifest()] + list(G.DERIVED))
     out = {"shapes": {}, "stop_times": {}}
     for f in feeds:
         d = os.path.join(G.DATA, "feeds", f)

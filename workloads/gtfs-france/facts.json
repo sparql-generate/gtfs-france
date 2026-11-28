@@ -504,22 +504,6 @@
    "non_contiguous": 0,
    "self_join_pairs": 26872725
   },
-  "r80415": {
-   "shapes": 37,
-   "points": 20302,
-   "max_points": 907,
-   "unordered": 0,
-   "non_contiguous": 0,
-   "self_join_pairs": 12372620
-  },
-  "r80421": {
-   "shapes": 59,
-   "points": 37392,
-   "max_points": 1382,
-   "unordered": 0,
-   "non_contiguous": 0,
-   "self_join_pairs": 28698812
-  },
   "r80431": {
    "shapes": 80,
    "points": 51998,
@@ -527,6 +511,14 @@
    "unordered": 0,
    "non_contiguous": 0,
    "self_join_pairs": 38355986
+  },
+  "r80441": {
+   "shapes": 6,
+   "points": 857,
+   "max_points": 293,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 187987
   },
   "r80443": {
    "shapes": 43,
@@ -3190,20 +3182,16 @@
    "trips": 201,
    "unordered_trips": 0
   },
-  "r80415": {
-   "trips": 133,
-   "unordered_trips": 0
-  },
-  "r80421": {
-   "trips": 130,
-   "unordered_trips": 0
-  },
   "r80431": {
    "trips": 3736,
    "unordered_trips": 0
   },
   "r80437": {
    "trips": 1615,
+   "unordered_trips": 0
+  },
+  "r80441": {
+   "trips": 493,
    "unordered_trips": 0
   },
   "r80443": {
@@ -4622,6 +4610,10 @@
    "trips": 58733,
    "unordered_trips": 0
   },
+  "tcl": {
+   "trips": 171753,
+   "unordered_trips": 166938
+  },
   "transilien": {
    "trips": 44558,
    "unordered_trips": 0
@@ -4638,10 +4630,10 @@
    "calendar_dates.txt": 14,
    "feed_info.txt": 251,
    "frequencies.txt": 397,
-   "shapes.txt": 56
+   "shapes.txt": 57
   },
   "missing_columns": {
-   "stop_times.txt.stop_headsign": 191,
+   "stop_times.txt.stop_headsign": 190,
    "stops.txt.stop_timezone": 159,
    "routes.txt.route_url": 132,
    "agency.txt.agency_fare_url": 109,
@@ -4684,7 +4676,7 @@
   }
  },
  "catalogue": {
-  "objects_keyed_by_data": 1279,
+  "objects_keyed_by_data": 1276,
   "issue_types": [
    "CloseStops",
    "DuplicateObjectId",
@@ -4715,20 +4707,100 @@
    "UnusedShapeId",
    "UnusedStop"
   ],
-  "networks": 663
+  "networks": 662
+ },
+ "aggregate_only_networks": {
+  "Agrégat des réseaux urbains et interurbains d'Auvergne-Rhône-Alpes": [
+   "AIX-LES-BAINS - Ondéa",
+   "ANNEMASSE - TAC",
+   "ANNONAY - CoqueliGO",
+   "BONNEVILLE-LA ROCHE-REIGNIER-VIUZ - Proxim iTi",
+   "BOURGOIN-JALLIEU - Ruban",
+   "CHAMBERY - Synchro Mobilités",
+   "CHAMONIX - Chamonix Bus",
+   "EVIAN - ÉVA'D",
+   "LE-PUY-EN-VELAY – Mobilité en Velay",
+   "MONTELIMAR - Montélibus",
+   "MONTLUCON - Maelis",
+   "MOULINS - Aléo",
+   "PRIVAS - T'CAP",
+   "PUY-DE-DOME - Navette Panoramique des Dômes",
+   "REGION - cars Région Ain",
+   "RIOM - RLV Mobilités",
+   "RUMILLY - J'ybus",
+   "VICHY - MobiVie",
+   "VIENNE - L’va"
+  ],
+  "Agrégat des réseaux urbains et interurbains de Nouvelle Aquitaine": [
+   "Navette Urbaine - Oloron Sainte-Marie ( CC du Haut-Béarn)",
+   "Navette maritime de l'UBA",
+   "TAC",
+   "TBM (Bordeaux Métropole)",
+   "TXIK TXAK (Pays Basque)"
+  ],
+  "Agrégat des réseaux urbains et interurbains du Grand Est": [
+   "CCSelestat",
+   "Grand Reims Mobilités Covoit",
+   "Navettes de Noël",
+   "TRO",
+   "Trains Express Régionaux"
+  ],
+  "Agrégat des réseaux urbains et interurbains des Pays de la Loire": [
+   "SOVETOURS",
+   "héoh"
+  ],
+  "Agrégat des réseaux urbains et interurbains de Bretagne": [
+   "Auray Bus (Auray)",
+   "Belle Île Bus (Belle île en mer)",
+   "Bibus (Brest Métropole)",
+   "BreizhGo en Côtes d'Armor",
+   "Distribus (Lamballe Terre & Mer)",
+   "Izilo (Lorient Agglomération)",
+   "Kicéo (Vannes Agglomération)",
+   "Liaisons maritimes Finistère",
+   "Liaisons maritimes Morbihan",
+   "MAT (St Malo Agglomération)",
+   "PondiBUS et MOOVI (Pontivy)",
+   "QUB (Quimper urbain)",
+   "RIV (Ploërmel)",
+   "STAR (Rennes Métropole)",
+   "SURF (Fougères)",
+   "TBK (Quimperlé)",
+   "TUB (St Brieuc Agglomération)"
+  ],
+  "Agrégat des réseaux urbains et interurbains de Normandie": [
+   "Altobus (Communauté Urbaine d'Alençon)",
+   "Astuce (Métropole Rouen Normandie)",
+   "Bagnoles de l'Orne",
+   "Bybus (Bayeux Intercom)",
+   "Cap Cotentin (Cherbourg, Agglo. du Cotentin)",
+   "I'BUS (Intercom Bernay Terres de Normandie)",
+   "LiA (Le Havre Seine Métropole)",
+   "Nomad Train (SNCF, Région Normandie)",
+   "Némus (Flers Agglo)",
+   "Rézo'Bus (Bolbec, Lillebonne, Port-Jérôme, Caux Seine Agglo)",
+   "SLAM (Saint-Lô Agglo)",
+   "SN'go! - Navette Giverny - Vernon",
+   "Tiva (Intercom de la Vire au Noireau)",
+   "Twisto (Caen la mer)"
+  ],
+  "Agrégat des réseaux urbains et interurbains du Centre-Val-de-Loire": [
+   "Filibus (Chartres)"
+  ]
  },
  "summary": {
   "feeds": 429,
-  "feeds_with_shapes": 364,
-  "shapes": 111414,
-  "points": 63887089,
+  "feeds_with_shapes": 363,
+  "shapes": 111324,
+  "points": 63830252,
   "max_points": 11032,
   "unordered_shapes": 736,
   "feeds_with_unordered_shapes": 6,
   "non_contiguous_shapes": 288,
-  "self_join_pairs": 69679493581,
-  "trips": 3096879,
-  "unordered_trips": 53754,
-  "feeds_with_unordered_trips": 33
+  "self_join_pairs": 69638610136,
+  "trips": 3268862,
+  "unordered_trips": 220692,
+  "feeds_with_unordered_trips": 34,
+  "aggregate_only_networks": 63
  }
 }
