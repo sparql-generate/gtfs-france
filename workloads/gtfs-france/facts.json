@@ -1,0 +1,4734 @@
+{
+ "shapes": {
+  "r10230": {
+   "shapes": 2,
+   "points": 819,
+   "max_points": 443,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 337625
+  },
+  "r11492": {
+   "shapes": 44,
+   "points": 2131,
+   "max_points": 51,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 103299
+  },
+  "r11681": {
+   "shapes": 3789,
+   "points": 2892009,
+   "max_points": 4316,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 3576505525
+  },
+  "r11725": {
+   "shapes": 20,
+   "points": 6599,
+   "max_points": 643,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 2809697
+  },
+  "r12601": {
+   "shapes": 131,
+   "points": 30688,
+   "max_points": 895,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 9980662
+  },
+  "r12608": {
+   "shapes": 4,
+   "points": 1470,
+   "max_points": 470,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 557244
+  },
+  "r34265": {
+   "shapes": 30,
+   "points": 14921,
+   "max_points": 755,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 7935807
+  },
+  "r38881": {
+   "shapes": 243,
+   "points": 309076,
+   "max_points": 3147,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 505849964
+  },
+  "r38888": {
+   "shapes": 1509,
+   "points": 1222145,
+   "max_points": 4054,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1406765161
+  },
+  "r38889": {
+   "shapes": 815,
+   "points": 639781,
+   "max_points": 2909,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 710031355
+  },
+  "r40287": {
+   "shapes": 2142,
+   "points": 1533654,
+   "max_points": 4823,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1680605486
+  },
+  "r43286": {
+   "shapes": 172,
+   "points": 92967,
+   "max_points": 1106,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 61733275
+  },
+  "r51449": {
+   "shapes": 147,
+   "points": 88361,
+   "max_points": 1442,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 62863171
+  },
+  "r52917": {
+   "shapes": 244,
+   "points": 77594,
+   "max_points": 769,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 29506426
+  },
+  "r64163": {
+   "shapes": 22,
+   "points": 14817,
+   "max_points": 1134,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 11192891
+  },
+  "r64280": {
+   "shapes": 85,
+   "points": 31246,
+   "max_points": 693,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 13479448
+  },
+  "r64973": {
+   "shapes": 327,
+   "points": 12122,
+   "max_points": 1132,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 4879180
+  },
+  "r67655": {
+   "shapes": 300,
+   "points": 123676,
+   "max_points": 1184,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 63926370
+  },
+  "r71223": {
+   "shapes": 164,
+   "points": 60401,
+   "max_points": 1074,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 28354475
+  },
+  "r72361": {
+   "shapes": 12,
+   "points": 7160,
+   "max_points": 750,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 4344812
+  },
+  "r75062": {
+   "shapes": 650,
+   "points": 10604,
+   "max_points": 46,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 239260
+  },
+  "r76779": {
+   "shapes": 64,
+   "points": 47623,
+   "max_points": 1588,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 45139089
+  },
+  "r78904": {
+   "shapes": 10451,
+   "points": 8183671,
+   "max_points": 6289,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 10699591193
+  },
+  "r79014": {
+   "shapes": 49,
+   "points": 15219,
+   "max_points": 795,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 6156453
+  },
+  "r79151": {
+   "shapes": 9,
+   "points": 4509,
+   "max_points": 808,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 2527549
+  },
+  "r79220": {
+   "shapes": 165,
+   "points": 34425,
+   "max_points": 513,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 9371479
+  },
+  "r79272": {
+   "shapes": 48,
+   "points": 758,
+   "max_points": 26,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 13652
+  },
+  "r79342": {
+   "shapes": 97,
+   "points": 32699,
+   "max_points": 670,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 13449965
+  },
+  "r79352": {
+   "shapes": 575,
+   "points": 177729,
+   "max_points": 1107,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 70731045
+  },
+  "r79374": {
+   "shapes": 434,
+   "points": 180230,
+   "max_points": 1225,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 94138950
+  },
+  "r79420": {
+   "shapes": 149,
+   "points": 39246,
+   "max_points": 776,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 13037396
+  },
+  "r79483": {
+   "shapes": 8,
+   "points": 3822,
+   "max_points": 575,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1855120
+  },
+  "r79508": {
+   "shapes": 103,
+   "points": 27625,
+   "max_points": 694,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 10021421
+  },
+  "r79520": {
+   "shapes": 184,
+   "points": 118548,
+   "max_points": 1381,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 94097772
+  },
+  "r79528": {
+   "shapes": 46,
+   "points": 31537,
+   "max_points": 1742,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 28115697
+  },
+  "r79537": {
+   "shapes": 38,
+   "points": 21098,
+   "max_points": 858,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 12791974
+  },
+  "r79544": {
+   "shapes": 214,
+   "points": 94369,
+   "max_points": 1536,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 68441325
+  },
+  "r79545": {
+   "shapes": 19,
+   "points": 16346,
+   "max_points": 1633,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 17403494
+  },
+  "r79559": {
+   "shapes": 165,
+   "points": 49553,
+   "max_points": 1608,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 29046223
+  },
+  "r79560": {
+   "shapes": 362,
+   "points": 188163,
+   "max_points": 1510,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 127827417
+  },
+  "r79576": {
+   "shapes": 51,
+   "points": 25501,
+   "max_points": 680,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 13127823
+  },
+  "r79687": {
+   "shapes": 84,
+   "points": 20656,
+   "max_points": 463,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 5885852
+  },
+  "r79728": {
+   "shapes": 6,
+   "points": 443,
+   "max_points": 151,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 47291
+  },
+  "r79810": {
+   "shapes": 7,
+   "points": 4948,
+   "max_points": 1033,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 4117040
+  },
+  "r79821": {
+   "shapes": 51,
+   "points": 16203,
+   "max_points": 654,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 6249257
+  },
+  "r79822": {
+   "shapes": 3,
+   "points": 963,
+   "max_points": 578,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 408617
+  },
+  "r79831": {
+   "shapes": 133,
+   "points": 125582,
+   "max_points": 3503,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 158620304
+  },
+  "r79847": {
+   "shapes": 439,
+   "points": 130978,
+   "max_points": 1167,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 56573578
+  },
+  "r79859": {
+   "shapes": 4,
+   "points": 1771,
+   "max_points": 500,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 795693
+  },
+  "r79861": {
+   "shapes": 134,
+   "points": 66282,
+   "max_points": 1037,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 41229632
+  },
+  "r79864": {
+   "shapes": 2,
+   "points": 2084,
+   "max_points": 1079,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 2174266
+  },
+  "r79865": {
+   "shapes": 13,
+   "points": 3849,
+   "max_points": 458,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1369143
+  },
+  "r79897": {
+   "shapes": 235,
+   "points": 136774,
+   "max_points": 1213,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 99059554
+  },
+  "r79898": {
+   "shapes": 360,
+   "points": 139892,
+   "max_points": 1181,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 70674252
+  },
+  "r79992": {
+   "shapes": 8,
+   "points": 7411,
+   "max_points": 1163,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 7046667
+  },
+  "r80036": {
+   "shapes": 369,
+   "points": 210129,
+   "max_points": 1453,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 141461483
+  },
+  "r80092": {
+   "shapes": 20,
+   "points": 10332,
+   "max_points": 924,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 6357700
+  },
+  "r80100": {
+   "shapes": 182,
+   "points": 112244,
+   "max_points": 1691,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 86473324
+  },
+  "r80221": {
+   "shapes": 93,
+   "points": 807,
+   "max_points": 55,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 17325
+  },
+  "r80223": {
+   "shapes": 127,
+   "points": 49291,
+   "max_points": 945,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 24357057
+  },
+  "r80245": {
+   "shapes": 186,
+   "points": 106574,
+   "max_points": 1498,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 69922960
+  },
+  "r80401": {
+   "shapes": 10,
+   "points": 6708,
+   "max_points": 856,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 4649172
+  },
+  "r80403": {
+   "shapes": 21,
+   "points": 22877,
+   "max_points": 1663,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 26872725
+  },
+  "r80415": {
+   "shapes": 37,
+   "points": 20302,
+   "max_points": 907,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 12372620
+  },
+  "r80421": {
+   "shapes": 59,
+   "points": 37392,
+   "max_points": 1382,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 28698812
+  },
+  "r80431": {
+   "shapes": 80,
+   "points": 51998,
+   "max_points": 1137,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 38355986
+  },
+  "r80443": {
+   "shapes": 43,
+   "points": 16512,
+   "max_points": 1084,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 8071028
+  },
+  "r80445": {
+   "shapes": 24,
+   "points": 22034,
+   "max_points": 1514,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 23781428
+  },
+  "r80447": {
+   "shapes": 9,
+   "points": 4052,
+   "max_points": 571,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1874404
+  },
+  "r80451": {
+   "shapes": 175,
+   "points": 77935,
+   "max_points": 1185,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 41643139
+  },
+  "r80453": {
+   "shapes": 20,
+   "points": 2566,
+   "max_points": 238,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 393276
+  },
+  "r80457": {
+   "shapes": 152,
+   "points": 31260,
+   "max_points": 562,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 8370470
+  },
+  "r80459": {
+   "shapes": 265,
+   "points": 153563,
+   "max_points": 1195,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 108997161
+  },
+  "r80465": {
+   "shapes": 14,
+   "points": 84,
+   "max_points": 13,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 686
+  },
+  "r80467": {
+   "shapes": 114,
+   "points": 16729,
+   "max_points": 386,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 3220415
+  },
+  "r80469": {
+   "shapes": 22,
+   "points": 413,
+   "max_points": 35,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 9891
+  },
+  "r80471": {
+   "shapes": 6,
+   "points": 135,
+   "max_points": 40,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 3695
+  },
+  "r80477": {
+   "shapes": 16,
+   "points": 11071,
+   "max_points": 1424,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 10302315
+  },
+  "r80479": {
+   "shapes": 52,
+   "points": 13715,
+   "max_points": 456,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 4252691
+  },
+  "r80492": {
+   "shapes": 269,
+   "points": 120165,
+   "max_points": 1055,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 65351415
+  },
+  "r80586": {
+   "shapes": 30,
+   "points": 20785,
+   "max_points": 1635,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 18494199
+  },
+  "r80587": {
+   "shapes": 261,
+   "points": 136115,
+   "max_points": 1441,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 92605221
+  },
+  "r80590": {
+   "shapes": 490,
+   "points": 143833,
+   "max_points": 829,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 52840183
+  },
+  "r80594": {
+   "shapes": 108,
+   "points": 50454,
+   "max_points": 1367,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 31918028
+  },
+  "r80606": {
+   "shapes": 126,
+   "points": 52704,
+   "max_points": 1375,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 32866104
+  },
+  "r80611": {
+   "shapes": 425,
+   "points": 262337,
+   "max_points": 1380,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 204587325
+  },
+  "r80613": {
+   "shapes": 115,
+   "points": 52661,
+   "max_points": 854,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 27812795
+  },
+  "r80655": {
+   "shapes": 71,
+   "points": 25210,
+   "max_points": 921,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 11325640
+  },
+  "r80671": {
+   "shapes": 213,
+   "points": 168076,
+   "max_points": 1657,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 149392986
+  },
+  "r80676": {
+   "shapes": 251,
+   "points": 136054,
+   "max_points": 1945,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 96539846
+  },
+  "r80680": {
+   "shapes": 40,
+   "points": 21306,
+   "max_points": 782,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 12077358
+  },
+  "r80694": {
+   "shapes": 159,
+   "points": 115090,
+   "max_points": 1473,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 99146550
+  },
+  "r80701": {
+   "shapes": 228,
+   "points": 195987,
+   "max_points": 2113,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 219835271
+  },
+  "r80707": {
+   "shapes": 30,
+   "points": 16947,
+   "max_points": 1407,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 11394705
+  },
+  "r80721": {
+   "shapes": 1751,
+   "points": 737016,
+   "max_points": 2989,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 431536948
+  },
+  "r80725": {
+   "shapes": 178,
+   "points": 102602,
+   "max_points": 1248,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 75190610
+  },
+  "r80742": {
+   "shapes": 167,
+   "points": 17115,
+   "max_points": 232,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 2099229
+  },
+  "r80751": {
+   "shapes": 752,
+   "points": 178528,
+   "max_points": 656,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 53751618
+  },
+  "r80772": {
+   "shapes": 41,
+   "points": 17703,
+   "max_points": 1004,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 9563387
+  },
+  "r80921": {
+   "shapes": 9645,
+   "points": 3492349,
+   "max_points": 6280,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 2040143497
+  },
+  "r80921-norail": {
+   "shapes": 9139,
+   "points": 3134396,
+   "max_points": 6280,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1689745608
+  },
+  "r80934": {
+   "shapes": 40,
+   "points": 72501,
+   "max_points": 5338,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 183258601
+  },
+  "r80960": {
+   "shapes": 1060,
+   "points": 978203,
+   "max_points": 4586,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1255782015
+  },
+  "r80961": {
+   "shapes": 1275,
+   "points": 1283507,
+   "max_points": 4528,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1841092973
+  },
+  "r80964": {
+   "shapes": 270,
+   "points": 589971,
+   "max_points": 5881,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1498722001
+  },
+  "r81018": {
+   "shapes": 209,
+   "points": 125327,
+   "max_points": 1283,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 87274619
+  },
+  "r81023": {
+   "shapes": 501,
+   "points": 220399,
+   "max_points": 1854,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 140139791
+  },
+  "r81026": {
+   "shapes": 2760,
+   "points": 1577655,
+   "max_points": 2730,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1338285807
+  },
+  "r81034": {
+   "shapes": 30,
+   "points": 12568,
+   "max_points": 761,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 6068866
+  },
+  "r81042": {
+   "shapes": 58,
+   "points": 15215,
+   "max_points": 507,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 4843615
+  },
+  "r81054": {
+   "shapes": 17,
+   "points": 4143,
+   "max_points": 520,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1278923
+  },
+  "r81056": {
+   "shapes": 27,
+   "points": 10966,
+   "max_points": 746,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 5614944
+  },
+  "r81058": {
+   "shapes": 9,
+   "points": 1595,
+   "max_points": 225,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 314229
+  },
+  "r81066": {
+   "shapes": 87,
+   "points": 31607,
+   "max_points": 811,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 14232683
+  },
+  "r81068": {
+   "shapes": 12,
+   "points": 7026,
+   "max_points": 717,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 4328366
+  },
+  "r81070": {
+   "shapes": 19,
+   "points": 12412,
+   "max_points": 1164,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 9609878
+  },
+  "r81072": {
+   "shapes": 71,
+   "points": 27852,
+   "max_points": 971,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 13730400
+  },
+  "r81074": {
+   "shapes": 52,
+   "points": 18138,
+   "max_points": 677,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 7011098
+  },
+  "r81116": {
+   "shapes": 329,
+   "points": 260234,
+   "max_points": 2119,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 265845012
+  },
+  "r81138": {
+   "shapes": 293,
+   "points": 156117,
+   "max_points": 1466,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 109611965
+  },
+  "r81146": {
+   "shapes": 197,
+   "points": 121046,
+   "max_points": 1820,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 94386964
+  },
+  "r81158": {
+   "shapes": 32,
+   "points": 30200,
+   "max_points": 1062,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 28690144
+  },
+  "r81175": {
+   "shapes": 57,
+   "points": 1116,
+   "max_points": 31,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 23728
+  },
+  "r81179": {
+   "shapes": 10,
+   "points": 5240,
+   "max_points": 806,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 2939666
+  },
+  "r81183": {
+   "shapes": 129,
+   "points": 90484,
+   "max_points": 1522,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 77401608
+  },
+  "r81222": {
+   "shapes": 113,
+   "points": 25106,
+   "max_points": 596,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 7916198
+  },
+  "r81244": {
+   "shapes": 30,
+   "points": 33979,
+   "max_points": 2408,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 46727073
+  },
+  "r81245": {
+   "shapes": 102,
+   "points": 164810,
+   "max_points": 3094,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 330969774
+  },
+  "r81252": {
+   "shapes": 2,
+   "points": 943,
+   "max_points": 481,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 444805
+  },
+  "r81254": {
+   "shapes": 137,
+   "points": 28288,
+   "max_points": 593,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 8406068
+  },
+  "r81255": {
+   "shapes": 88,
+   "points": 24532,
+   "max_points": 779,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 8341932
+  },
+  "r81338": {
+   "shapes": 70,
+   "points": 45529,
+   "max_points": 2135,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 46110817
+  },
+  "r81342": {
+   "shapes": 74,
+   "points": 830,
+   "max_points": 31,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 11604
+  },
+  "r81459": {
+   "shapes": 20,
+   "points": 16773,
+   "max_points": 1210,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 15130905
+  },
+  "r81462": {
+   "shapes": 517,
+   "points": 605698,
+   "max_points": 4221,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 985952224
+  },
+  "r81463": {
+   "shapes": 343,
+   "points": 379540,
+   "max_points": 4507,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 512903670
+  },
+  "r81464": {
+   "shapes": 102,
+   "points": 160050,
+   "max_points": 4031,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 334619958
+  },
+  "r81474": {
+   "shapes": 760,
+   "points": 24028,
+   "max_points": 2122,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 31935030
+  },
+  "r81476": {
+   "shapes": 189,
+   "points": 129725,
+   "max_points": 1777,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 118240309
+  },
+  "r81478": {
+   "shapes": 2,
+   "points": 6,
+   "max_points": 3,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 18
+  },
+  "r81479": {
+   "shapes": 2,
+   "points": 4,
+   "max_points": 2,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 8
+  },
+  "r81519": {
+   "shapes": 7,
+   "points": 5683,
+   "max_points": 950,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 4761401
+  },
+  "r81522": {
+   "shapes": 64,
+   "points": 19342,
+   "max_points": 533,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 6528278
+  },
+  "r81535": {
+   "shapes": 4,
+   "points": 1183,
+   "max_points": 346,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 357817
+  },
+  "r81539": {
+   "shapes": 14,
+   "points": 7742,
+   "max_points": 603,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 4318644
+  },
+  "r81547": {
+   "shapes": 87,
+   "points": 40281,
+   "max_points": 812,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 21416283
+  },
+  "r81549": {
+   "shapes": 25,
+   "points": 21260,
+   "max_points": 1978,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 24531506
+  },
+  "r81555": {
+   "shapes": 6,
+   "points": 1752,
+   "max_points": 408,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 562526
+  },
+  "r81557": {
+   "shapes": 32,
+   "points": 30062,
+   "max_points": 1364,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 30904830
+  },
+  "r81575": {
+   "shapes": 53,
+   "points": 23158,
+   "max_points": 1074,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 13183692
+  },
+  "r81617": {
+   "shapes": 54,
+   "points": 36581,
+   "max_points": 1362,
+   "unordered": 17,
+   "non_contiguous": 23,
+   "self_join_pairs": 31733471
+  },
+  "r81678": {
+   "shapes": 347,
+   "points": 205599,
+   "max_points": 1528,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 151163393
+  },
+  "r81770": {
+   "shapes": 81,
+   "points": 70113,
+   "max_points": 1879,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 70162867
+  },
+  "r81794": {
+   "shapes": 27,
+   "points": 6081,
+   "max_points": 460,
+   "unordered": 1,
+   "non_contiguous": 7,
+   "self_join_pairs": 1650319
+  },
+  "r81876": {
+   "shapes": 356,
+   "points": 144577,
+   "max_points": 1142,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 78934733
+  },
+  "r81898": {
+   "shapes": 111,
+   "points": 55101,
+   "max_points": 1295,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 34379621
+  },
+  "r81907": {
+   "shapes": 45,
+   "points": 30586,
+   "max_points": 1581,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 24216370
+  },
+  "r81927": {
+   "shapes": 27,
+   "points": 16373,
+   "max_points": 1016,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 10902537
+  },
+  "r81944": {
+   "shapes": 88,
+   "points": 52743,
+   "max_points": 949,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 34435531
+  },
+  "r81969": {
+   "shapes": 2674,
+   "points": 1155557,
+   "max_points": 4156,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 902136647
+  },
+  "r81975": {
+   "shapes": 14,
+   "points": 4571,
+   "max_points": 528,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1689881
+  },
+  "r8201": {
+   "shapes": 3,
+   "points": 884,
+   "max_points": 507,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 331078
+  },
+  "r82093": {
+   "shapes": 221,
+   "points": 99543,
+   "max_points": 925,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 53793813
+  },
+  "r82136": {
+   "shapes": 2523,
+   "points": 1642907,
+   "max_points": 9464,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1700437787
+  },
+  "r82137": {
+   "shapes": 681,
+   "points": 854879,
+   "max_points": 11032,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1668609455
+  },
+  "r82139": {
+   "shapes": 209,
+   "points": 426,
+   "max_points": 3,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 876
+  },
+  "r82140": {
+   "shapes": 125,
+   "points": 78658,
+   "max_points": 1194,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 56692192
+  },
+  "r82148": {
+   "shapes": 1885,
+   "points": 700608,
+   "max_points": 1920,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 397042192
+  },
+  "r82150": {
+   "shapes": 4,
+   "points": 4353,
+   "max_points": 1267,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 4826971
+  },
+  "r82154": {
+   "shapes": 237,
+   "points": 4769,
+   "max_points": 32,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 103799
+  },
+  "r82155": {
+   "shapes": 102,
+   "points": 24470,
+   "max_points": 740,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 9302574
+  },
+  "r82178": {
+   "shapes": 186,
+   "points": 41364,
+   "max_points": 491,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 12071312
+  },
+  "r82189": {
+   "shapes": 34,
+   "points": 19230,
+   "max_points": 1357,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 15063046
+  },
+  "r82199": {
+   "shapes": 16,
+   "points": 46900,
+   "max_points": 5718,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 199669500
+  },
+  "r82272": {
+   "shapes": 90,
+   "points": 44385,
+   "max_points": 1805,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 28336505
+  },
+  "r82285": {
+   "shapes": 509,
+   "points": 698516,
+   "max_points": 5418,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1395460596
+  },
+  "r82291": {
+   "shapes": 91,
+   "points": 58493,
+   "max_points": 2598,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 58349723
+  },
+  "r82294": {
+   "shapes": 118,
+   "points": 84222,
+   "max_points": 1539,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 72372208
+  },
+  "r82308": {
+   "shapes": 16,
+   "points": 32,
+   "max_points": 2,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 64
+  },
+  "r82309": {
+   "shapes": 4,
+   "points": 1791,
+   "max_points": 492,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 808677
+  },
+  "r82310": {
+   "shapes": 3,
+   "points": 1983,
+   "max_points": 991,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1475795
+  },
+  "r82311": {
+   "shapes": 16,
+   "points": 6120,
+   "max_points": 552,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 2557774
+  },
+  "r82312": {
+   "shapes": 10,
+   "points": 3328,
+   "max_points": 372,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1115700
+  },
+  "r82315": {
+   "shapes": 47,
+   "points": 16382,
+   "max_points": 665,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 6483806
+  },
+  "r82317": {
+   "shapes": 1723,
+   "points": 1847205,
+   "max_points": 3756,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 2518354315
+  },
+  "r82319": {
+   "shapes": 64,
+   "points": 32236,
+   "max_points": 1365,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 31259008
+  },
+  "r82324": {
+   "shapes": 167,
+   "points": 256448,
+   "max_points": 2753,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 426994682
+  },
+  "r82326": {
+   "shapes": 151,
+   "points": 257332,
+   "max_points": 3027,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 511664972
+  },
+  "r82328": {
+   "shapes": 134,
+   "points": 218667,
+   "max_points": 6668,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 444482537
+  },
+  "r82330": {
+   "shapes": 106,
+   "points": 213417,
+   "max_points": 3227,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 487173177
+  },
+  "r82332": {
+   "shapes": 191,
+   "points": 193925,
+   "max_points": 2541,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 238810019
+  },
+  "r82334": {
+   "shapes": 367,
+   "points": 378097,
+   "max_points": 4764,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 533850927
+  },
+  "r82336": {
+   "shapes": 180,
+   "points": 224805,
+   "max_points": 3583,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 330860847
+  },
+  "r82338": {
+   "shapes": 742,
+   "points": 515424,
+   "max_points": 2435,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 520123930
+  },
+  "r82340": {
+   "shapes": 169,
+   "points": 173919,
+   "max_points": 2687,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 227754267
+  },
+  "r82342": {
+   "shapes": 41,
+   "points": 44036,
+   "max_points": 2673,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 57329048
+  },
+  "r82344": {
+   "shapes": 58,
+   "points": 62480,
+   "max_points": 2941,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 81112196
+  },
+  "r82346": {
+   "shapes": 74,
+   "points": 108486,
+   "max_points": 4336,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 201709968
+  },
+  "r82348": {
+   "shapes": 139,
+   "points": 69015,
+   "max_points": 932,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 42149825
+  },
+  "r82350": {
+   "shapes": 355,
+   "points": 114164,
+   "max_points": 910,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 46791594
+  },
+  "r82352": {
+   "shapes": 201,
+   "points": 63505,
+   "max_points": 694,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 23806135
+  },
+  "r82355": {
+   "shapes": 36,
+   "points": 13652,
+   "max_points": 688,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 6083038
+  },
+  "r82357": {
+   "shapes": 217,
+   "points": 61422,
+   "max_points": 871,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 22900298
+  },
+  "r82359": {
+   "shapes": 80,
+   "points": 78326,
+   "max_points": 1628,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 85610718
+  },
+  "r82363": {
+   "shapes": 296,
+   "points": 143191,
+   "max_points": 1163,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 83514251
+  },
+  "r82365": {
+   "shapes": 224,
+   "points": 108841,
+   "max_points": 1680,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 68750987
+  },
+  "r82367": {
+   "shapes": 116,
+   "points": 33475,
+   "max_points": 657,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 11830639
+  },
+  "r82370": {
+   "shapes": 23,
+   "points": 7293,
+   "max_points": 477,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 2415061
+  },
+  "r82373": {
+   "shapes": 13,
+   "points": 10542,
+   "max_points": 1129,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 9901004
+  },
+  "r82375": {
+   "shapes": 11,
+   "points": 2536,
+   "max_points": 364,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 701218
+  },
+  "r82377": {
+   "shapes": 28,
+   "points": 8936,
+   "max_points": 655,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 3749108
+  },
+  "r82379": {
+   "shapes": 7,
+   "points": 4703,
+   "max_points": 805,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 3189207
+  },
+  "r82382": {
+   "shapes": 4,
+   "points": 269,
+   "max_points": 74,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 18157
+  },
+  "r82388": {
+   "shapes": 49,
+   "points": 28468,
+   "max_points": 1401,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 21692988
+  },
+  "r82413": {
+   "shapes": 62,
+   "points": 17962,
+   "max_points": 1076,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 9988394
+  },
+  "r82545": {
+   "shapes": 251,
+   "points": 70988,
+   "max_points": 726,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 26016964
+  },
+  "r82547": {
+   "shapes": 89,
+   "points": 24940,
+   "max_points": 3808,
+   "unordered": 23,
+   "non_contiguous": 0,
+   "self_join_pairs": 23490454
+  },
+  "r82553": {
+   "shapes": 506,
+   "points": 389227,
+   "max_points": 2026,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 371869423
+  },
+  "r82554": {
+   "shapes": 27,
+   "points": 6236,
+   "max_points": 389,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1641710
+  },
+  "r82555": {
+   "shapes": 175,
+   "points": 131503,
+   "max_points": 1399,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 112470929
+  },
+  "r82619": {
+   "shapes": 5,
+   "points": 3868,
+   "max_points": 886,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 3036922
+  },
+  "r82660": {
+   "shapes": 87,
+   "points": 18745,
+   "max_points": 620,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 5531641
+  },
+  "r82661": {
+   "shapes": 298,
+   "points": 89440,
+   "max_points": 1160,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 36220398
+  },
+  "r82662": {
+   "shapes": 159,
+   "points": 106004,
+   "max_points": 1416,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 86418368
+  },
+  "r82663": {
+   "shapes": 120,
+   "points": 66561,
+   "max_points": 1342,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 44823123
+  },
+  "r82682": {
+   "shapes": 19,
+   "points": 7613,
+   "max_points": 742,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 3656883
+  },
+  "r82683": {
+   "shapes": 116,
+   "points": 65112,
+   "max_points": 1544,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 48482546
+  },
+  "r82711": {
+   "shapes": 14,
+   "points": 6205,
+   "max_points": 592,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 3017379
+  },
+  "r82721": {
+   "shapes": 17,
+   "points": 9446,
+   "max_points": 1211,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 6702282
+  },
+  "r82727": {
+   "shapes": 136,
+   "points": 61487,
+   "max_points": 1060,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 34418355
+  },
+  "r82729": {
+   "shapes": 38,
+   "points": 82632,
+   "max_points": 3390,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 190771062
+  },
+  "r82832": {
+   "shapes": 48,
+   "points": 31142,
+   "max_points": 1718,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 26885128
+  },
+  "r82879": {
+   "shapes": 217,
+   "points": 71829,
+   "max_points": 1051,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 32916489
+  },
+  "r82900": {
+   "shapes": 309,
+   "points": 215793,
+   "max_points": 1864,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 201908707
+  },
+  "r82904": {
+   "shapes": 32,
+   "points": 352,
+   "max_points": 15,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 4048
+  },
+  "r82907": {
+   "shapes": 2,
+   "points": 1797,
+   "max_points": 930,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1616589
+  },
+  "r82911": {
+   "shapes": 388,
+   "points": 175835,
+   "max_points": 1303,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 103368261
+  },
+  "r82995": {
+   "shapes": 28,
+   "points": 385,
+   "max_points": 17,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 5519
+  },
+  "r82999": {
+   "shapes": 29,
+   "points": 18537,
+   "max_points": 1075,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 12984955
+  },
+  "r83020": {
+   "shapes": 171,
+   "points": 2717,
+   "max_points": 23,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 45355
+  },
+  "r83024": {
+   "shapes": 481,
+   "points": 420230,
+   "max_points": 2806,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 495738350
+  },
+  "r83112": {
+   "shapes": 78,
+   "points": 150665,
+   "max_points": 4539,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 367990421
+  },
+  "r83114": {
+   "shapes": 1213,
+   "points": 861594,
+   "max_points": 2794,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 862468520
+  },
+  "r83126": {
+   "shapes": 349,
+   "points": 213592,
+   "max_points": 1404,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 152645926
+  },
+  "r83134": {
+   "shapes": 152,
+   "points": 62769,
+   "max_points": 907,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 31348941
+  },
+  "r83178": {
+   "shapes": 406,
+   "points": 312516,
+   "max_points": 4866,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 517520104
+  },
+  "r83202": {
+   "shapes": 2662,
+   "points": 1834597,
+   "max_points": 3322,
+   "unordered": 3,
+   "non_contiguous": 3,
+   "self_join_pairs": 1907189577
+  },
+  "r83258": {
+   "shapes": 22,
+   "points": 7330,
+   "max_points": 674,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 3166012
+  },
+  "r83281": {
+   "shapes": 568,
+   "points": 239763,
+   "max_points": 1386,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 123896185
+  },
+  "r83300": {
+   "shapes": 9,
+   "points": 5051,
+   "max_points": 865,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 3103585
+  },
+  "r83304": {
+   "shapes": 3,
+   "points": 59,
+   "max_points": 26,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1221
+  },
+  "r83315": {
+   "shapes": 182,
+   "points": 4108,
+   "max_points": 56,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 128396
+  },
+  "r83368": {
+   "shapes": 54,
+   "points": 14218,
+   "max_points": 570,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 4480654
+  },
+  "r83372": {
+   "shapes": 126,
+   "points": 88765,
+   "max_points": 1446,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 75730141
+  },
+  "r83389": {
+   "shapes": 640,
+   "points": 214159,
+   "max_points": 840,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 87149495
+  },
+  "r83394": {
+   "shapes": 67,
+   "points": 29110,
+   "max_points": 1087,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 16494506
+  },
+  "r83396": {
+   "shapes": 186,
+   "points": 68596,
+   "max_points": 879,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 34608268
+  },
+  "r83408": {
+   "shapes": 195,
+   "points": 141960,
+   "max_points": 1490,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 120386660
+  },
+  "r83429": {
+   "shapes": 226,
+   "points": 1576,
+   "max_points": 42,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 15094
+  },
+  "r83459": {
+   "shapes": 515,
+   "points": 303254,
+   "max_points": 2291,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 225436476
+  },
+  "r83462": {
+   "shapes": 180,
+   "points": 61451,
+   "max_points": 1060,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 26813095
+  },
+  "r83467": {
+   "shapes": 14,
+   "points": 9532,
+   "max_points": 925,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 7083518
+  },
+  "r83509": {
+   "shapes": 10,
+   "points": 3963,
+   "max_points": 506,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1645557
+  },
+  "r83512": {
+   "shapes": 6,
+   "points": 971,
+   "max_points": 269,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 188495
+  },
+  "r83519": {
+   "shapes": 170,
+   "points": 60722,
+   "max_points": 767,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 28497324
+  },
+  "r83526": {
+   "shapes": 225,
+   "points": 115412,
+   "max_points": 1075,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 67432196
+  },
+  "r83528": {
+   "shapes": 11,
+   "points": 5140,
+   "max_points": 699,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 2788874
+  },
+  "r83529": {
+   "shapes": 118,
+   "points": 74170,
+   "max_points": 1783,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 60746022
+  },
+  "r83530": {
+   "shapes": 1354,
+   "points": 1498674,
+   "max_points": 3754,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1975003074
+  },
+  "r83531": {
+   "shapes": 9,
+   "points": 18368,
+   "max_points": 4047,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 48629990
+  },
+  "r83533": {
+   "shapes": 8,
+   "points": 5144,
+   "max_points": 688,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 3322220
+  },
+  "r83578": {
+   "shapes": 43,
+   "points": 41734,
+   "max_points": 2185,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 61619258
+  },
+  "r83626": {
+   "shapes": 17,
+   "points": 2089,
+   "max_points": 273,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 322249
+  },
+  "r83627": {
+   "shapes": 8,
+   "points": 1576,
+   "max_points": 226,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 315992
+  },
+  "r83629": {
+   "shapes": 9,
+   "points": 1633,
+   "max_points": 223,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 304635
+  },
+  "r83631": {
+   "shapes": 215,
+   "points": 17795,
+   "max_points": 200,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1929685
+  },
+  "r83632": {
+   "shapes": 178,
+   "points": 59201,
+   "max_points": 713,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 23739629
+  },
+  "r83633": {
+   "shapes": 45,
+   "points": 10628,
+   "max_points": 500,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 2864076
+  },
+  "r83635": {
+   "shapes": 7423,
+   "points": 3548579,
+   "max_points": 2276,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 2397694399
+  },
+  "r83642": {
+   "shapes": 6,
+   "points": 1090,
+   "max_points": 279,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 223990
+  },
+  "r83643": {
+   "shapes": 896,
+   "points": 1334268,
+   "max_points": 3954,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 2562733216
+  },
+  "r83710": {
+   "shapes": 88,
+   "points": 27033,
+   "max_points": 737,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 10659267
+  },
+  "r83716": {
+   "shapes": 45,
+   "points": 21082,
+   "max_points": 894,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 11896792
+  },
+  "r83725": {
+   "shapes": 108,
+   "points": 26030,
+   "max_points": 399,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 7274296
+  },
+  "r83739": {
+   "shapes": 2,
+   "points": 4,
+   "max_points": 2,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 8
+  },
+  "r83751": {
+   "shapes": 189,
+   "points": 26976,
+   "max_points": 407,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 4776850
+  },
+  "r83756": {
+   "shapes": 179,
+   "points": 21676,
+   "max_points": 254,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 3398460
+  },
+  "r83774": {
+   "shapes": 109,
+   "points": 36735,
+   "max_points": 1258,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 17238691
+  },
+  "r83781": {
+   "shapes": 16,
+   "points": 4680,
+   "max_points": 541,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1667960
+  },
+  "r83782": {
+   "shapes": 7,
+   "points": 2337,
+   "max_points": 390,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 787519
+  },
+  "r83783": {
+   "shapes": 67,
+   "points": 24706,
+   "max_points": 1413,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 15642946
+  },
+  "r83787": {
+   "shapes": 6,
+   "points": 880,
+   "max_points": 266,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 150994
+  },
+  "r83789": {
+   "shapes": 155,
+   "points": 1770,
+   "max_points": 148,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 62458
+  },
+  "r83821": {
+   "shapes": 120,
+   "points": 915,
+   "max_points": 16,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 8365
+  },
+  "r83836": {
+   "shapes": 47,
+   "points": 14245,
+   "max_points": 1053,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 5556829
+  },
+  "r83839": {
+   "shapes": 50,
+   "points": 24333,
+   "max_points": 1172,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 14351357
+  },
+  "r83848": {
+   "shapes": 2,
+   "points": 140,
+   "max_points": 70,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 9800
+  },
+  "r83852": {
+   "shapes": 35,
+   "points": 8301,
+   "max_points": 406,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 2193393
+  },
+  "r83853": {
+   "shapes": 90,
+   "points": 39266,
+   "max_points": 738,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 19167862
+  },
+  "r83859": {
+   "shapes": 7,
+   "points": 8405,
+   "max_points": 1498,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 10330059
+  },
+  "r83872": {
+   "shapes": 116,
+   "points": 18404,
+   "max_points": 1045,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 11387020
+  },
+  "r83881": {
+   "shapes": 265,
+   "points": 99189,
+   "max_points": 1685,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 58011565
+  },
+  "r83891": {
+   "shapes": 7,
+   "points": 12882,
+   "max_points": 2576,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 24745184
+  },
+  "r83893": {
+   "shapes": 17,
+   "points": 230,
+   "max_points": 21,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 3452
+  },
+  "r83903": {
+   "shapes": 6,
+   "points": 60,
+   "max_points": 17,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 748
+  },
+  "r83906": {
+   "shapes": 238,
+   "points": 49943,
+   "max_points": 539,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 13100673
+  },
+  "r83915": {
+   "shapes": 118,
+   "points": 1779,
+   "max_points": 30,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 33427
+  },
+  "r83922": {
+   "shapes": 2,
+   "points": 1311,
+   "max_points": 657,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 859365
+  },
+  "r83962": {
+   "shapes": 994,
+   "points": 20507,
+   "max_points": 37,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 503981
+  },
+  "r83981": {
+   "shapes": 2,
+   "points": 4,
+   "max_points": 2,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 8
+  },
+  "r83982": {
+   "shapes": 4,
+   "points": 691,
+   "max_points": 224,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 127341
+  },
+  "r83987": {
+   "shapes": 407,
+   "points": 210064,
+   "max_points": 1229,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 117499774
+  },
+  "r83994": {
+   "shapes": 6,
+   "points": 12,
+   "max_points": 2,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 24
+  },
+  "r84024": {
+   "shapes": 4,
+   "points": 72,
+   "max_points": 23,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1396
+  },
+  "r84032": {
+   "shapes": 163,
+   "points": 41189,
+   "max_points": 1224,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 25898229
+  },
+  "r84065": {
+   "shapes": 170,
+   "points": 41235,
+   "max_points": 899,
+   "unordered": 170,
+   "non_contiguous": 6,
+   "self_join_pairs": 18391529
+  },
+  "r84072": {
+   "shapes": 80,
+   "points": 115291,
+   "max_points": 3012,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 188098519
+  },
+  "r84073": {
+   "shapes": 89,
+   "points": 120304,
+   "max_points": 3044,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 184692002
+  },
+  "r84074": {
+   "shapes": 259,
+   "points": 291264,
+   "max_points": 2625,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 392228254
+  },
+  "r84075": {
+   "shapes": 132,
+   "points": 213633,
+   "max_points": 4338,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 431764565
+  },
+  "r84077": {
+   "shapes": 44,
+   "points": 86826,
+   "max_points": 4275,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 212261012
+  },
+  "r84078": {
+   "shapes": 506,
+   "points": 653081,
+   "max_points": 3611,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1204533085
+  },
+  "r84087": {
+   "shapes": 18,
+   "points": 5075,
+   "max_points": 356,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1459521
+  },
+  "r84089": {
+   "shapes": 8,
+   "points": 1942,
+   "max_points": 337,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 490028
+  },
+  "r84099": {
+   "shapes": 172,
+   "points": 7034,
+   "max_points": 158,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 632282
+  },
+  "r84101": {
+   "shapes": 338,
+   "points": 7531,
+   "max_points": 47,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 205405
+  },
+  "r84102": {
+   "shapes": 25,
+   "points": 8259,
+   "max_points": 796,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 3670489
+  },
+  "r84108": {
+   "shapes": 178,
+   "points": 41754,
+   "max_points": 1781,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 18229418
+  },
+  "r84112": {
+   "shapes": 33,
+   "points": 12837,
+   "max_points": 806,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 5910065
+  },
+  "r84115": {
+   "shapes": 234,
+   "points": 113470,
+   "max_points": 1028,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 64827362
+  },
+  "r84120": {
+   "shapes": 99,
+   "points": 2828,
+   "max_points": 68,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 121912
+  },
+  "r84121": {
+   "shapes": 376,
+   "points": 238200,
+   "max_points": 1623,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 188211696
+  },
+  "r84135": {
+   "shapes": 54,
+   "points": 40287,
+   "max_points": 1799,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 42433769
+  },
+  "r84136": {
+   "shapes": 237,
+   "points": 92151,
+   "max_points": 1574,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 51820917
+  },
+  "r84137": {
+   "shapes": 67,
+   "points": 1653,
+   "max_points": 33,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 42587
+  },
+  "r84147": {
+   "shapes": 53,
+   "points": 44788,
+   "max_points": 1626,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 44382982
+  },
+  "r84148": {
+   "shapes": 103,
+   "points": 2010,
+   "max_points": 66,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 55154
+  },
+  "r84156": {
+   "shapes": 112,
+   "points": 4312,
+   "max_points": 74,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 187806
+  },
+  "r84169": {
+   "shapes": 104,
+   "points": 56526,
+   "max_points": 1078,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 38166840
+  },
+  "r84170": {
+   "shapes": 161,
+   "points": 89569,
+   "max_points": 1136,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 60794493
+  },
+  "r84175": {
+   "shapes": 2,
+   "points": 86,
+   "max_points": 50,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 3796
+  },
+  "r84189": {
+   "shapes": 65,
+   "points": 303468,
+   "max_points": 10000,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1912894184
+  },
+  "r84190": {
+   "shapes": 4,
+   "points": 4364,
+   "max_points": 1225,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 4816110
+  },
+  "r84226": {
+   "shapes": 25,
+   "points": 16807,
+   "max_points": 1233,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 14069219
+  },
+  "r84228": {
+   "shapes": 37,
+   "points": 8793,
+   "max_points": 522,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 2613857
+  },
+  "r84230": {
+   "shapes": 138,
+   "points": 57931,
+   "max_points": 921,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 29792389
+  },
+  "r84234": {
+   "shapes": 3,
+   "points": 1977,
+   "max_points": 697,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1306577
+  },
+  "r84235": {
+   "shapes": 2,
+   "points": 1685,
+   "max_points": 845,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1419625
+  },
+  "r84240": {
+   "shapes": 193,
+   "points": 156573,
+   "max_points": 1904,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 156171347
+  },
+  "r84247": {
+   "shapes": 134,
+   "points": 191687,
+   "max_points": 3144,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 325148359
+  },
+  "r84267": {
+   "shapes": 653,
+   "points": 73160,
+   "max_points": 572,
+   "unordered": 522,
+   "non_contiguous": 249,
+   "self_join_pairs": 18100776
+  },
+  "r84271": {
+   "shapes": 209,
+   "points": 1611,
+   "max_points": 21,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 18173
+  },
+  "r84276": {
+   "shapes": 3,
+   "points": 544,
+   "max_points": 376,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 159538
+  },
+  "r84277": {
+   "shapes": 2,
+   "points": 434,
+   "max_points": 221,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 94210
+  },
+  "r84278": {
+   "shapes": 73,
+   "points": 10598,
+   "max_points": 283,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1822126
+  },
+  "r84279": {
+   "shapes": 12,
+   "points": 5920,
+   "max_points": 603,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 3014426
+  },
+  "r84281": {
+   "shapes": 7,
+   "points": 4491,
+   "max_points": 1163,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 3664113
+  },
+  "r84308": {
+   "shapes": 6,
+   "points": 94,
+   "max_points": 16,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 1474
+  },
+  "r84309": {
+   "shapes": 231,
+   "points": 214770,
+   "max_points": 3562,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 277857976
+  },
+  "r84323": {
+   "shapes": 107,
+   "points": 623,
+   "max_points": 14,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 4757
+  },
+  "r84326": {
+   "shapes": 5,
+   "points": 4080,
+   "max_points": 935,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 3410204
+  },
+  "r84327": {
+   "shapes": 264,
+   "points": 20259,
+   "max_points": 431,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 3087373
+  },
+  "r8487": {
+   "shapes": 38,
+   "points": 17071,
+   "max_points": 1046,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 9865905
+  },
+  "r8597": {
+   "shapes": 2,
+   "points": 274,
+   "max_points": 141,
+   "unordered": 0,
+   "non_contiguous": 0,
+   "self_join_pairs": 37570
+  }
+ },
+ "stop_times": {
+  "r10230": {
+   "trips": 54,
+   "unordered_trips": 0
+  },
+  "r11492": {
+   "trips": 44,
+   "unordered_trips": 0
+  },
+  "r11681": {
+   "trips": 41333,
+   "unordered_trips": 0
+  },
+  "r11725": {
+   "trips": 185,
+   "unordered_trips": 0
+  },
+  "r12601": {
+   "trips": 2029,
+   "unordered_trips": 0
+  },
+  "r12608": {
+   "trips": 20,
+   "unordered_trips": 0
+  },
+  "r25381": {
+   "trips": 319,
+   "unordered_trips": 0
+  },
+  "r34265": {
+   "trips": 97,
+   "unordered_trips": 0
+  },
+  "r38881": {
+   "trips": 247,
+   "unordered_trips": 0
+  },
+  "r38888": {
+   "trips": 2095,
+   "unordered_trips": 0
+  },
+  "r38889": {
+   "trips": 931,
+   "unordered_trips": 0
+  },
+  "r40287": {
+   "trips": 3884,
+   "unordered_trips": 0
+  },
+  "r43286": {
+   "trips": 7808,
+   "unordered_trips": 355
+  },
+  "r51449": {
+   "trips": 2036,
+   "unordered_trips": 113
+  },
+  "r52605": {
+   "trips": 1607,
+   "unordered_trips": 0
+  },
+  "r52917": {
+   "trips": 11125,
+   "unordered_trips": 1094
+  },
+  "r64163": {
+   "trips": 846,
+   "unordered_trips": 0
+  },
+  "r64280": {
+   "trips": 774,
+   "unordered_trips": 0
+  },
+  "r64973": {
+   "trips": 18651,
+   "unordered_trips": 60
+  },
+  "r67655": {
+   "trips": 1654,
+   "unordered_trips": 0
+  },
+  "r71223": {
+   "trips": 2290,
+   "unordered_trips": 17
+  },
+  "r72361": {
+   "trips": 285,
+   "unordered_trips": 0
+  },
+  "r75062": {
+   "trips": 1602,
+   "unordered_trips": 0
+  },
+  "r76779": {
+   "trips": 1357,
+   "unordered_trips": 0
+  },
+  "r78904": {
+   "trips": 58641,
+   "unordered_trips": 0
+  },
+  "r78934": {
+   "trips": 1600,
+   "unordered_trips": 0
+  },
+  "r79014": {
+   "trips": 1721,
+   "unordered_trips": 0
+  },
+  "r79151": {
+   "trips": 200,
+   "unordered_trips": 0
+  },
+  "r79220": {
+   "trips": 53110,
+   "unordered_trips": 0
+  },
+  "r79272": {
+   "trips": 272,
+   "unordered_trips": 85
+  },
+  "r79342": {
+   "trips": 2381,
+   "unordered_trips": 0
+  },
+  "r79352": {
+   "trips": 1791,
+   "unordered_trips": 0
+  },
+  "r79374": {
+   "trips": 6846,
+   "unordered_trips": 0
+  },
+  "r79420": {
+   "trips": 28323,
+   "unordered_trips": 0
+  },
+  "r79483": {
+   "trips": 117,
+   "unordered_trips": 0
+  },
+  "r79499": {
+   "trips": 1320,
+   "unordered_trips": 0
+  },
+  "r79508": {
+   "trips": 771,
+   "unordered_trips": 0
+  },
+  "r79520": {
+   "trips": 1750,
+   "unordered_trips": 278
+  },
+  "r79528": {
+   "trips": 491,
+   "unordered_trips": 0
+  },
+  "r79537": {
+   "trips": 86,
+   "unordered_trips": 0
+  },
+  "r79544": {
+   "trips": 5767,
+   "unordered_trips": 0
+  },
+  "r79545": {
+   "trips": 731,
+   "unordered_trips": 0
+  },
+  "r79559": {
+   "trips": 3627,
+   "unordered_trips": 0
+  },
+  "r79560": {
+   "trips": 11528,
+   "unordered_trips": 1508
+  },
+  "r79576": {
+   "trips": 185,
+   "unordered_trips": 0
+  },
+  "r79687": {
+   "trips": 1890,
+   "unordered_trips": 0
+  },
+  "r79728": {
+   "trips": 79,
+   "unordered_trips": 0
+  },
+  "r79810": {
+   "trips": 64,
+   "unordered_trips": 0
+  },
+  "r79814": {
+   "trips": 4,
+   "unordered_trips": 0
+  },
+  "r79821": {
+   "trips": 221,
+   "unordered_trips": 0
+  },
+  "r79822": {
+   "trips": 582,
+   "unordered_trips": 0
+  },
+  "r79831": {
+   "trips": 6967,
+   "unordered_trips": 0
+  },
+  "r79847": {
+   "trips": 5375,
+   "unordered_trips": 1142
+  },
+  "r79859": {
+   "trips": 55,
+   "unordered_trips": 0
+  },
+  "r79861": {
+   "trips": 4153,
+   "unordered_trips": 0
+  },
+  "r79864": {
+   "trips": 22,
+   "unordered_trips": 0
+  },
+  "r79865": {
+   "trips": 93,
+   "unordered_trips": 0
+  },
+  "r79897": {
+   "trips": 2573,
+   "unordered_trips": 0
+  },
+  "r79898": {
+   "trips": 11146,
+   "unordered_trips": 0
+  },
+  "r79992": {
+   "trips": 14,
+   "unordered_trips": 0
+  },
+  "r80036": {
+   "trips": 11046,
+   "unordered_trips": 0
+  },
+  "r80092": {
+   "trips": 777,
+   "unordered_trips": 0
+  },
+  "r80100": {
+   "trips": 9204,
+   "unordered_trips": 0
+  },
+  "r80221": {
+   "trips": 322,
+   "unordered_trips": 24
+  },
+  "r80223": {
+   "trips": 6887,
+   "unordered_trips": 0
+  },
+  "r80245": {
+   "trips": 1981,
+   "unordered_trips": 0
+  },
+  "r80401": {
+   "trips": 818,
+   "unordered_trips": 0
+  },
+  "r80403": {
+   "trips": 79,
+   "unordered_trips": 0
+  },
+  "r80410": {
+   "trips": 201,
+   "unordered_trips": 0
+  },
+  "r80415": {
+   "trips": 133,
+   "unordered_trips": 0
+  },
+  "r80421": {
+   "trips": 130,
+   "unordered_trips": 0
+  },
+  "r80431": {
+   "trips": 3736,
+   "unordered_trips": 0
+  },
+  "r80437": {
+   "trips": 1615,
+   "unordered_trips": 0
+  },
+  "r80443": {
+   "trips": 456,
+   "unordered_trips": 0
+  },
+  "r80445": {
+   "trips": 178,
+   "unordered_trips": 0
+  },
+  "r80447": {
+   "trips": 105,
+   "unordered_trips": 0
+  },
+  "r80451": {
+   "trips": 766,
+   "unordered_trips": 0
+  },
+  "r80453": {
+   "trips": 564,
+   "unordered_trips": 0
+  },
+  "r80457": {
+   "trips": 2637,
+   "unordered_trips": 0
+  },
+  "r80459": {
+   "trips": 5037,
+   "unordered_trips": 0
+  },
+  "r80463": {
+   "trips": 205,
+   "unordered_trips": 0
+  },
+  "r80465": {
+   "trips": 259,
+   "unordered_trips": 0
+  },
+  "r80467": {
+   "trips": 589,
+   "unordered_trips": 0
+  },
+  "r80469": {
+   "trips": 495,
+   "unordered_trips": 0
+  },
+  "r80471": {
+   "trips": 50,
+   "unordered_trips": 0
+  },
+  "r80475": {
+   "trips": 227,
+   "unordered_trips": 0
+  },
+  "r80477": {
+   "trips": 198,
+   "unordered_trips": 0
+  },
+  "r80479": {
+   "trips": 1762,
+   "unordered_trips": 0
+  },
+  "r80492": {
+   "trips": 15641,
+   "unordered_trips": 0
+  },
+  "r80586": {
+   "trips": 196,
+   "unordered_trips": 0
+  },
+  "r80587": {
+   "trips": 11015,
+   "unordered_trips": 0
+  },
+  "r80590": {
+   "trips": 22599,
+   "unordered_trips": 0
+  },
+  "r80594": {
+   "trips": 17832,
+   "unordered_trips": 0
+  },
+  "r80606": {
+   "trips": 1979,
+   "unordered_trips": 0
+  },
+  "r80611": {
+   "trips": 4612,
+   "unordered_trips": 0
+  },
+  "r80613": {
+   "trips": 3674,
+   "unordered_trips": 0
+  },
+  "r80655": {
+   "trips": 1606,
+   "unordered_trips": 0
+  },
+  "r80671": {
+   "trips": 391,
+   "unordered_trips": 0
+  },
+  "r80676": {
+   "trips": 10483,
+   "unordered_trips": 0
+  },
+  "r80680": {
+   "trips": 2587,
+   "unordered_trips": 0
+  },
+  "r80694": {
+   "trips": 30044,
+   "unordered_trips": 0
+  },
+  "r80701": {
+   "trips": 9883,
+   "unordered_trips": 0
+  },
+  "r80705": {
+   "trips": 8778,
+   "unordered_trips": 0
+  },
+  "r80707": {
+   "trips": 417,
+   "unordered_trips": 67
+  },
+  "r80721": {
+   "trips": 7348,
+   "unordered_trips": 0
+  },
+  "r80725": {
+   "trips": 28077,
+   "unordered_trips": 0
+  },
+  "r80742": {
+   "trips": 30235,
+   "unordered_trips": 0
+  },
+  "r80751": {
+   "trips": 752,
+   "unordered_trips": 0
+  },
+  "r80772": {
+   "trips": 476,
+   "unordered_trips": 0
+  },
+  "r80921": {
+   "trips": 527927,
+   "unordered_trips": 0
+  },
+  "r80921-norail": {
+   "trips": 488100,
+   "unordered_trips": 0
+  },
+  "r80934": {
+   "trips": 2286,
+   "unordered_trips": 0
+  },
+  "r80960": {
+   "trips": 1414,
+   "unordered_trips": 0
+  },
+  "r80961": {
+   "trips": 1631,
+   "unordered_trips": 0
+  },
+  "r80964": {
+   "trips": 1183,
+   "unordered_trips": 0
+  },
+  "r81018": {
+   "trips": 5961,
+   "unordered_trips": 312
+  },
+  "r81023": {
+   "trips": 25117,
+   "unordered_trips": 0
+  },
+  "r81026": {
+   "trips": 7441,
+   "unordered_trips": 0
+  },
+  "r81034": {
+   "trips": 204,
+   "unordered_trips": 0
+  },
+  "r81042": {
+   "trips": 233,
+   "unordered_trips": 0
+  },
+  "r81054": {
+   "trips": 248,
+   "unordered_trips": 0
+  },
+  "r81056": {
+   "trips": 310,
+   "unordered_trips": 0
+  },
+  "r81058": {
+   "trips": 284,
+   "unordered_trips": 0
+  },
+  "r81066": {
+   "trips": 1193,
+   "unordered_trips": 0
+  },
+  "r81068": {
+   "trips": 128,
+   "unordered_trips": 0
+  },
+  "r81070": {
+   "trips": 179,
+   "unordered_trips": 0
+  },
+  "r81072": {
+   "trips": 1338,
+   "unordered_trips": 0
+  },
+  "r81074": {
+   "trips": 1685,
+   "unordered_trips": 0
+  },
+  "r81116": {
+   "trips": 4297,
+   "unordered_trips": 0
+  },
+  "r81138": {
+   "trips": 414,
+   "unordered_trips": 0
+  },
+  "r81146": {
+   "trips": 263,
+   "unordered_trips": 0
+  },
+  "r81158": {
+   "trips": 268,
+   "unordered_trips": 0
+  },
+  "r81175": {
+   "trips": 2526,
+   "unordered_trips": 0
+  },
+  "r81179": {
+   "trips": 270,
+   "unordered_trips": 0
+  },
+  "r81183": {
+   "trips": 1352,
+   "unordered_trips": 0
+  },
+  "r81222": {
+   "trips": 654,
+   "unordered_trips": 0
+  },
+  "r81244": {
+   "trips": 111,
+   "unordered_trips": 0
+  },
+  "r81245": {
+   "trips": 239,
+   "unordered_trips": 0
+  },
+  "r81252": {
+   "trips": 72,
+   "unordered_trips": 0
+  },
+  "r81254": {
+   "trips": 654,
+   "unordered_trips": 0
+  },
+  "r81255": {
+   "trips": 209,
+   "unordered_trips": 0
+  },
+  "r81338": {
+   "trips": 5541,
+   "unordered_trips": 0
+  },
+  "r81342": {
+   "trips": 169,
+   "unordered_trips": 46
+  },
+  "r81394": {
+   "trips": 44772,
+   "unordered_trips": 0
+  },
+  "r81421": {
+   "trips": 855,
+   "unordered_trips": 0
+  },
+  "r81455": {
+   "trips": 288,
+   "unordered_trips": 0
+  },
+  "r81459": {
+   "trips": 195,
+   "unordered_trips": 0
+  },
+  "r81462": {
+   "trips": 3432,
+   "unordered_trips": 0
+  },
+  "r81463": {
+   "trips": 1829,
+   "unordered_trips": 0
+  },
+  "r81464": {
+   "trips": 649,
+   "unordered_trips": 0
+  },
+  "r81474": {
+   "trips": 5688,
+   "unordered_trips": 0
+  },
+  "r81476": {
+   "trips": 2593,
+   "unordered_trips": 0
+  },
+  "r81478": {
+   "trips": 32,
+   "unordered_trips": 0
+  },
+  "r81479": {
+   "trips": 22,
+   "unordered_trips": 0
+  },
+  "r81519": {
+   "trips": 45,
+   "unordered_trips": 0
+  },
+  "r81522": {
+   "trips": 212,
+   "unordered_trips": 0
+  },
+  "r81535": {
+   "trips": 21,
+   "unordered_trips": 0
+  },
+  "r81539": {
+   "trips": 120,
+   "unordered_trips": 0
+  },
+  "r81547": {
+   "trips": 577,
+   "unordered_trips": 0
+  },
+  "r81549": {
+   "trips": 940,
+   "unordered_trips": 0
+  },
+  "r81555": {
+   "trips": 33,
+   "unordered_trips": 0
+  },
+  "r81557": {
+   "trips": 47,
+   "unordered_trips": 0
+  },
+  "r81575": {
+   "trips": 1554,
+   "unordered_trips": 0
+  },
+  "r81585": {
+   "trips": 3332,
+   "unordered_trips": 0
+  },
+  "r81617": {
+   "trips": 276,
+   "unordered_trips": 0
+  },
+  "r81618": {
+   "trips": 50,
+   "unordered_trips": 0
+  },
+  "r81643": {
+   "trips": 66,
+   "unordered_trips": 0
+  },
+  "r81649": {
+   "trips": 222,
+   "unordered_trips": 0
+  },
+  "r81678": {
+   "trips": 45342,
+   "unordered_trips": 0
+  },
+  "r81770": {
+   "trips": 173,
+   "unordered_trips": 0
+  },
+  "r81794": {
+   "trips": 1070,
+   "unordered_trips": 1
+  },
+  "r81876": {
+   "trips": 1183,
+   "unordered_trips": 0
+  },
+  "r81898": {
+   "trips": 903,
+   "unordered_trips": 0
+  },
+  "r81907": {
+   "trips": 438,
+   "unordered_trips": 0
+  },
+  "r81927": {
+   "trips": 232,
+   "unordered_trips": 0
+  },
+  "r81944": {
+   "trips": 2378,
+   "unordered_trips": 0
+  },
+  "r81969": {
+   "trips": 213495,
+   "unordered_trips": 0
+  },
+  "r81975": {
+   "trips": 113,
+   "unordered_trips": 0
+  },
+  "r81995": {
+   "trips": 42769,
+   "unordered_trips": 0
+  },
+  "r81996": {
+   "trips": 4262,
+   "unordered_trips": 0
+  },
+  "r8201": {
+   "trips": 137,
+   "unordered_trips": 0
+  },
+  "r82093": {
+   "trips": 12172,
+   "unordered_trips": 0
+  },
+  "r82094": {
+   "trips": 134,
+   "unordered_trips": 0
+  },
+  "r82097": {
+   "trips": 52,
+   "unordered_trips": 0
+  },
+  "r82136": {
+   "trips": 3358,
+   "unordered_trips": 0
+  },
+  "r82137": {
+   "trips": 3443,
+   "unordered_trips": 0
+  },
+  "r82139": {
+   "trips": 209,
+   "unordered_trips": 0
+  },
+  "r82140": {
+   "trips": 749,
+   "unordered_trips": 0
+  },
+  "r82148": {
+   "trips": 17775,
+   "unordered_trips": 0
+  },
+  "r82150": {
+   "trips": 64,
+   "unordered_trips": 0
+  },
+  "r82154": {
+   "trips": 237,
+   "unordered_trips": 0
+  },
+  "r82155": {
+   "trips": 1128,
+   "unordered_trips": 0
+  },
+  "r82178": {
+   "trips": 18231,
+   "unordered_trips": 1556
+  },
+  "r82189": {
+   "trips": 789,
+   "unordered_trips": 0
+  },
+  "r82199": {
+   "trips": 9951,
+   "unordered_trips": 0
+  },
+  "r82272": {
+   "trips": 6722,
+   "unordered_trips": 0
+  },
+  "r82285": {
+   "trips": 9846,
+   "unordered_trips": 0
+  },
+  "r82291": {
+   "trips": 446,
+   "unordered_trips": 0
+  },
+  "r82294": {
+   "trips": 3132,
+   "unordered_trips": 0
+  },
+  "r82308": {
+   "trips": 1255,
+   "unordered_trips": 0
+  },
+  "r82309": {
+   "trips": 50,
+   "unordered_trips": 0
+  },
+  "r82310": {
+   "trips": 15,
+   "unordered_trips": 0
+  },
+  "r82311": {
+   "trips": 327,
+   "unordered_trips": 0
+  },
+  "r82312": {
+   "trips": 52,
+   "unordered_trips": 0
+  },
+  "r82315": {
+   "trips": 183,
+   "unordered_trips": 0
+  },
+  "r82317": {
+   "trips": 3473,
+   "unordered_trips": 0
+  },
+  "r82319": {
+   "trips": 1341,
+   "unordered_trips": 0
+  },
+  "r82324": {
+   "trips": 228,
+   "unordered_trips": 0
+  },
+  "r82326": {
+   "trips": 740,
+   "unordered_trips": 0
+  },
+  "r82328": {
+   "trips": 180,
+   "unordered_trips": 0
+  },
+  "r82330": {
+   "trips": 167,
+   "unordered_trips": 0
+  },
+  "r82332": {
+   "trips": 285,
+   "unordered_trips": 0
+  },
+  "r82334": {
+   "trips": 496,
+   "unordered_trips": 0
+  },
+  "r82336": {
+   "trips": 442,
+   "unordered_trips": 0
+  },
+  "r82338": {
+   "trips": 1897,
+   "unordered_trips": 0
+  },
+  "r82340": {
+   "trips": 308,
+   "unordered_trips": 0
+  },
+  "r82342": {
+   "trips": 153,
+   "unordered_trips": 0
+  },
+  "r82344": {
+   "trips": 135,
+   "unordered_trips": 0
+  },
+  "r82346": {
+   "trips": 202,
+   "unordered_trips": 0
+  },
+  "r82348": {
+   "trips": 12452,
+   "unordered_trips": 0
+  },
+  "r82350": {
+   "trips": 5201,
+   "unordered_trips": 0
+  },
+  "r82352": {
+   "trips": 2792,
+   "unordered_trips": 0
+  },
+  "r82355": {
+   "trips": 4179,
+   "unordered_trips": 0
+  },
+  "r82357": {
+   "trips": 1935,
+   "unordered_trips": 0
+  },
+  "r82359": {
+   "trips": 1449,
+   "unordered_trips": 0
+  },
+  "r82363": {
+   "trips": 369,
+   "unordered_trips": 0
+  },
+  "r82365": {
+   "trips": 439,
+   "unordered_trips": 0
+  },
+  "r82367": {
+   "trips": 1030,
+   "unordered_trips": 0
+  },
+  "r82370": {
+   "trips": 286,
+   "unordered_trips": 0
+  },
+  "r82373": {
+   "trips": 65,
+   "unordered_trips": 0
+  },
+  "r82375": {
+   "trips": 1382,
+   "unordered_trips": 0
+  },
+  "r82377": {
+   "trips": 687,
+   "unordered_trips": 0
+  },
+  "r82379": {
+   "trips": 125,
+   "unordered_trips": 0
+  },
+  "r82382": {
+   "trips": 83,
+   "unordered_trips": 0
+  },
+  "r82386": {
+   "trips": 69,
+   "unordered_trips": 0
+  },
+  "r82388": {
+   "trips": 126,
+   "unordered_trips": 0
+  },
+  "r82413": {
+   "trips": 765,
+   "unordered_trips": 0
+  },
+  "r82415": {
+   "trips": 80,
+   "unordered_trips": 0
+  },
+  "r82545": {
+   "trips": 1976,
+   "unordered_trips": 0
+  },
+  "r82547": {
+   "trips": 473,
+   "unordered_trips": 0
+  },
+  "r82553": {
+   "trips": 2579,
+   "unordered_trips": 0
+  },
+  "r82554": {
+   "trips": 333,
+   "unordered_trips": 0
+  },
+  "r82555": {
+   "trips": 11409,
+   "unordered_trips": 0
+  },
+  "r82583": {
+   "trips": 113,
+   "unordered_trips": 0
+  },
+  "r82619": {
+   "trips": 41,
+   "unordered_trips": 0
+  },
+  "r82660": {
+   "trips": 365,
+   "unordered_trips": 0
+  },
+  "r82661": {
+   "trips": 9815,
+   "unordered_trips": 111
+  },
+  "r82662": {
+   "trips": 4588,
+   "unordered_trips": 0
+  },
+  "r82663": {
+   "trips": 3760,
+   "unordered_trips": 0
+  },
+  "r82664": {
+   "trips": 2693,
+   "unordered_trips": 0
+  },
+  "r82682": {
+   "trips": 687,
+   "unordered_trips": 0
+  },
+  "r82683": {
+   "trips": 6550,
+   "unordered_trips": 0
+  },
+  "r82689": {
+   "trips": 168,
+   "unordered_trips": 0
+  },
+  "r82704": {
+   "trips": 3250,
+   "unordered_trips": 0
+  },
+  "r82711": {
+   "trips": 199,
+   "unordered_trips": 0
+  },
+  "r82715": {
+   "trips": 251,
+   "unordered_trips": 0
+  },
+  "r82721": {
+   "trips": 482,
+   "unordered_trips": 0
+  },
+  "r82727": {
+   "trips": 3502,
+   "unordered_trips": 0
+  },
+  "r82729": {
+   "trips": 179,
+   "unordered_trips": 0
+  },
+  "r82832": {
+   "trips": 638,
+   "unordered_trips": 0
+  },
+  "r82872": {
+   "trips": 6,
+   "unordered_trips": 0
+  },
+  "r82874": {
+   "trips": 62,
+   "unordered_trips": 0
+  },
+  "r82879": {
+   "trips": 12782,
+   "unordered_trips": 0
+  },
+  "r82880": {
+   "trips": 2,
+   "unordered_trips": 0
+  },
+  "r82900": {
+   "trips": 7355,
+   "unordered_trips": 0
+  },
+  "r82904": {
+   "trips": 32,
+   "unordered_trips": 0
+  },
+  "r82907": {
+   "trips": 27,
+   "unordered_trips": 0
+  },
+  "r82911": {
+   "trips": 20487,
+   "unordered_trips": 0
+  },
+  "r82995": {
+   "trips": 28,
+   "unordered_trips": 0
+  },
+  "r82999": {
+   "trips": 456,
+   "unordered_trips": 0
+  },
+  "r83020": {
+   "trips": 171,
+   "unordered_trips": 0
+  },
+  "r83024": {
+   "trips": 52147,
+   "unordered_trips": 0
+  },
+  "r83042": {
+   "trips": 612,
+   "unordered_trips": 0
+  },
+  "r83112": {
+   "trips": 450,
+   "unordered_trips": 0
+  },
+  "r83114": {
+   "trips": 2169,
+   "unordered_trips": 0
+  },
+  "r83126": {
+   "trips": 349,
+   "unordered_trips": 0
+  },
+  "r83134": {
+   "trips": 6736,
+   "unordered_trips": 0
+  },
+  "r83178": {
+   "trips": 42269,
+   "unordered_trips": 42226
+  },
+  "r83202": {
+   "trips": 2867,
+   "unordered_trips": 2
+  },
+  "r83203": {
+   "trips": 44,
+   "unordered_trips": 0
+  },
+  "r83258": {
+   "trips": 201,
+   "unordered_trips": 0
+  },
+  "r83277": {
+   "trips": 97,
+   "unordered_trips": 0
+  },
+  "r83281": {
+   "trips": 96499,
+   "unordered_trips": 0
+  },
+  "r83300": {
+   "trips": 296,
+   "unordered_trips": 0
+  },
+  "r83304": {
+   "trips": 189,
+   "unordered_trips": 124
+  },
+  "r83315": {
+   "trips": 182,
+   "unordered_trips": 0
+  },
+  "r83326": {
+   "trips": 1277,
+   "unordered_trips": 0
+  },
+  "r83368": {
+   "trips": 4736,
+   "unordered_trips": 157
+  },
+  "r83372": {
+   "trips": 7806,
+   "unordered_trips": 0
+  },
+  "r83383": {
+   "trips": 23,
+   "unordered_trips": 0
+  },
+  "r83389": {
+   "trips": 4749,
+   "unordered_trips": 0
+  },
+  "r83394": {
+   "trips": 551,
+   "unordered_trips": 0
+  },
+  "r83396": {
+   "trips": 186,
+   "unordered_trips": 0
+  },
+  "r83408": {
+   "trips": 1979,
+   "unordered_trips": 0
+  },
+  "r83416": {
+   "trips": 371,
+   "unordered_trips": 0
+  },
+  "r83418": {
+   "trips": 534,
+   "unordered_trips": 0
+  },
+  "r83427": {
+   "trips": 6850,
+   "unordered_trips": 480
+  },
+  "r83429": {
+   "trips": 483,
+   "unordered_trips": 78
+  },
+  "r83448": {
+   "trips": 5514,
+   "unordered_trips": 0
+  },
+  "r83459": {
+   "trips": 19577,
+   "unordered_trips": 27
+  },
+  "r83462": {
+   "trips": 821,
+   "unordered_trips": 2
+  },
+  "r83467": {
+   "trips": 75,
+   "unordered_trips": 0
+  },
+  "r83509": {
+   "trips": 70,
+   "unordered_trips": 0
+  },
+  "r83510": {
+   "trips": 1438,
+   "unordered_trips": 0
+  },
+  "r83511": {
+   "trips": 1457,
+   "unordered_trips": 0
+  },
+  "r83512": {
+   "trips": 79,
+   "unordered_trips": 0
+  },
+  "r83519": {
+   "trips": 3548,
+   "unordered_trips": 0
+  },
+  "r83526": {
+   "trips": 2330,
+   "unordered_trips": 0
+  },
+  "r83528": {
+   "trips": 20,
+   "unordered_trips": 0
+  },
+  "r83529": {
+   "trips": 910,
+   "unordered_trips": 0
+  },
+  "r83530": {
+   "trips": 9718,
+   "unordered_trips": 0
+  },
+  "r83531": {
+   "trips": 15,
+   "unordered_trips": 0
+  },
+  "r83533": {
+   "trips": 44,
+   "unordered_trips": 0
+  },
+  "r83578": {
+   "trips": 751,
+   "unordered_trips": 0
+  },
+  "r83626": {
+   "trips": 427,
+   "unordered_trips": 0
+  },
+  "r83627": {
+   "trips": 296,
+   "unordered_trips": 0
+  },
+  "r83629": {
+   "trips": 696,
+   "unordered_trips": 0
+  },
+  "r83631": {
+   "trips": 215,
+   "unordered_trips": 0
+  },
+  "r83632": {
+   "trips": 4374,
+   "unordered_trips": 0
+  },
+  "r83633": {
+   "trips": 1200,
+   "unordered_trips": 0
+  },
+  "r83635": {
+   "trips": 11968,
+   "unordered_trips": 4
+  },
+  "r83642": {
+   "trips": 160,
+   "unordered_trips": 0
+  },
+  "r83643": {
+   "trips": 7363,
+   "unordered_trips": 0
+  },
+  "r83710": {
+   "trips": 26138,
+   "unordered_trips": 0
+  },
+  "r83716": {
+   "trips": 368,
+   "unordered_trips": 0
+  },
+  "r83725": {
+   "trips": 108,
+   "unordered_trips": 0
+  },
+  "r83739": {
+   "trips": 344,
+   "unordered_trips": 0
+  },
+  "r83751": {
+   "trips": 45004,
+   "unordered_trips": 0
+  },
+  "r83756": {
+   "trips": 7503,
+   "unordered_trips": 0
+  },
+  "r83769": {
+   "trips": 12,
+   "unordered_trips": 0
+  },
+  "r83770": {
+   "trips": 4,
+   "unordered_trips": 0
+  },
+  "r83774": {
+   "trips": 717,
+   "unordered_trips": 0
+  },
+  "r83775": {
+   "trips": 14,
+   "unordered_trips": 0
+  },
+  "r83781": {
+   "trips": 1207,
+   "unordered_trips": 0
+  },
+  "r83782": {
+   "trips": 188,
+   "unordered_trips": 0
+  },
+  "r83783": {
+   "trips": 649,
+   "unordered_trips": 0
+  },
+  "r83787": {
+   "trips": 146,
+   "unordered_trips": 146
+  },
+  "r83789": {
+   "trips": 635,
+   "unordered_trips": 63
+  },
+  "r83793": {
+   "trips": 567,
+   "unordered_trips": 567
+  },
+  "r83821": {
+   "trips": 120,
+   "unordered_trips": 0
+  },
+  "r83836": {
+   "trips": 974,
+   "unordered_trips": 0
+  },
+  "r83839": {
+   "trips": 942,
+   "unordered_trips": 0
+  },
+  "r83846": {
+   "trips": 17,
+   "unordered_trips": 0
+  },
+  "r83848": {
+   "trips": 94,
+   "unordered_trips": 0
+  },
+  "r83852": {
+   "trips": 540,
+   "unordered_trips": 0
+  },
+  "r83853": {
+   "trips": 186,
+   "unordered_trips": 0
+  },
+  "r83859": {
+   "trips": 18,
+   "unordered_trips": 0
+  },
+  "r83872": {
+   "trips": 116,
+   "unordered_trips": 0
+  },
+  "r83881": {
+   "trips": 3098,
+   "unordered_trips": 0
+  },
+  "r83891": {
+   "trips": 66,
+   "unordered_trips": 0
+  },
+  "r83893": {
+   "trips": 132,
+   "unordered_trips": 6
+  },
+  "r83903": {
+   "trips": 6,
+   "unordered_trips": 0
+  },
+  "r83906": {
+   "trips": 1731,
+   "unordered_trips": 0
+  },
+  "r83915": {
+   "trips": 118,
+   "unordered_trips": 0
+  },
+  "r83922": {
+   "trips": 26,
+   "unordered_trips": 0
+  },
+  "r83962": {
+   "trips": 994,
+   "unordered_trips": 0
+  },
+  "r83978": {
+   "trips": 189,
+   "unordered_trips": 0
+  },
+  "r83981": {
+   "trips": 1409,
+   "unordered_trips": 0
+  },
+  "r83982": {
+   "trips": 20,
+   "unordered_trips": 0
+  },
+  "r83987": {
+   "trips": 407,
+   "unordered_trips": 0
+  },
+  "r83994": {
+   "trips": 6,
+   "unordered_trips": 0
+  },
+  "r84018": {
+   "trips": 2,
+   "unordered_trips": 0
+  },
+  "r84024": {
+   "trips": 8,
+   "unordered_trips": 0
+  },
+  "r84032": {
+   "trips": 355,
+   "unordered_trips": 0
+  },
+  "r84037": {
+   "trips": 10289,
+   "unordered_trips": 0
+  },
+  "r84043": {
+   "trips": 9572,
+   "unordered_trips": 0
+  },
+  "r84065": {
+   "trips": 675,
+   "unordered_trips": 0
+  },
+  "r84072": {
+   "trips": 99,
+   "unordered_trips": 0
+  },
+  "r84073": {
+   "trips": 254,
+   "unordered_trips": 0
+  },
+  "r84074": {
+   "trips": 259,
+   "unordered_trips": 0
+  },
+  "r84075": {
+   "trips": 240,
+   "unordered_trips": 0
+  },
+  "r84076": {
+   "trips": 180,
+   "unordered_trips": 0
+  },
+  "r84077": {
+   "trips": 205,
+   "unordered_trips": 0
+  },
+  "r84078": {
+   "trips": 730,
+   "unordered_trips": 0
+  },
+  "r84087": {
+   "trips": 88,
+   "unordered_trips": 0
+  },
+  "r84089": {
+   "trips": 70,
+   "unordered_trips": 0
+  },
+  "r84099": {
+   "trips": 172,
+   "unordered_trips": 0
+  },
+  "r84101": {
+   "trips": 159379,
+   "unordered_trips": 0
+  },
+  "r84102": {
+   "trips": 117,
+   "unordered_trips": 0
+  },
+  "r84108": {
+   "trips": 16102,
+   "unordered_trips": 0
+  },
+  "r84112": {
+   "trips": 225,
+   "unordered_trips": 0
+  },
+  "r84115": {
+   "trips": 5781,
+   "unordered_trips": 0
+  },
+  "r84120": {
+   "trips": 1471,
+   "unordered_trips": 0
+  },
+  "r84121": {
+   "trips": 13416,
+   "unordered_trips": 0
+  },
+  "r84135": {
+   "trips": 470,
+   "unordered_trips": 0
+  },
+  "r84136": {
+   "trips": 1627,
+   "unordered_trips": 0
+  },
+  "r84137": {
+   "trips": 753,
+   "unordered_trips": 1
+  },
+  "r84147": {
+   "trips": 2692,
+   "unordered_trips": 0
+  },
+  "r84148": {
+   "trips": 381,
+   "unordered_trips": 6
+  },
+  "r84156": {
+   "trips": 6264,
+   "unordered_trips": 0
+  },
+  "r84169": {
+   "trips": 1392,
+   "unordered_trips": 0
+  },
+  "r84170": {
+   "trips": 13063,
+   "unordered_trips": 0
+  },
+  "r84175": {
+   "trips": 97,
+   "unordered_trips": 0
+  },
+  "r84186": {
+   "trips": 83,
+   "unordered_trips": 0
+  },
+  "r84187": {
+   "trips": 61,
+   "unordered_trips": 0
+  },
+  "r84189": {
+   "trips": 177,
+   "unordered_trips": 100
+  },
+  "r84190": {
+   "trips": 16,
+   "unordered_trips": 0
+  },
+  "r84199": {
+   "trips": 49992,
+   "unordered_trips": 0
+  },
+  "r84205": {
+   "trips": 4,
+   "unordered_trips": 0
+  },
+  "r84226": {
+   "trips": 99,
+   "unordered_trips": 0
+  },
+  "r84228": {
+   "trips": 1208,
+   "unordered_trips": 0
+  },
+  "r84230": {
+   "trips": 259,
+   "unordered_trips": 0
+  },
+  "r84232": {
+   "trips": 1136,
+   "unordered_trips": 0
+  },
+  "r84234": {
+   "trips": 18,
+   "unordered_trips": 0
+  },
+  "r84235": {
+   "trips": 20,
+   "unordered_trips": 0
+  },
+  "r84237": {
+   "trips": 694,
+   "unordered_trips": 0
+  },
+  "r84240": {
+   "trips": 2019,
+   "unordered_trips": 0
+  },
+  "r84244": {
+   "trips": 2721,
+   "unordered_trips": 0
+  },
+  "r84245": {
+   "trips": 20,
+   "unordered_trips": 0
+  },
+  "r84247": {
+   "trips": 936,
+   "unordered_trips": 0
+  },
+  "r84261": {
+   "trips": 238,
+   "unordered_trips": 0
+  },
+  "r84267": {
+   "trips": 1524,
+   "unordered_trips": 0
+  },
+  "r84271": {
+   "trips": 209,
+   "unordered_trips": 0
+  },
+  "r84275": {
+   "trips": 80,
+   "unordered_trips": 0
+  },
+  "r84276": {
+   "trips": 12,
+   "unordered_trips": 0
+  },
+  "r84277": {
+   "trips": 9,
+   "unordered_trips": 0
+  },
+  "r84278": {
+   "trips": 565,
+   "unordered_trips": 0
+  },
+  "r84279": {
+   "trips": 15,
+   "unordered_trips": 0
+  },
+  "r84281": {
+   "trips": 88,
+   "unordered_trips": 0
+  },
+  "r84308": {
+   "trips": 6,
+   "unordered_trips": 0
+  },
+  "r84309": {
+   "trips": 8523,
+   "unordered_trips": 0
+  },
+  "r84323": {
+   "trips": 107,
+   "unordered_trips": 0
+  },
+  "r84326": {
+   "trips": 32,
+   "unordered_trips": 0
+  },
+  "r84327": {
+   "trips": 1713,
+   "unordered_trips": 0
+  },
+  "r8487": {
+   "trips": 266,
+   "unordered_trips": 0
+  },
+  "r8597": {
+   "trips": 22,
+   "unordered_trips": 0
+  },
+  "sncf": {
+   "trips": 58733,
+   "unordered_trips": 0
+  },
+  "transilien": {
+   "trips": 44558,
+   "unordered_trips": 0
+  },
+  "trenitalia": {
+   "trips": 3320,
+   "unordered_trips": 2996
+  }
+ },
+ "schema": {
+  "feeds": 429,
+  "missing_files": {
+   "calendar.txt": 27,
+   "calendar_dates.txt": 14,
+   "feed_info.txt": 251,
+   "frequencies.txt": 397,
+   "shapes.txt": 56
+  },
+  "missing_columns": {
+   "stop_times.txt.stop_headsign": 191,
+   "stops.txt.stop_timezone": 159,
+   "routes.txt.route_url": 132,
+   "agency.txt.agency_fare_url": 109,
+   "shapes.txt.shape_dist_traveled": 106,
+   "stops.txt.stop_url": 101,
+   "stops.txt.parent_station": 97,
+   "trips.txt.trip_short_name": 97,
+   "stops.txt.zone_id": 86,
+   "stop_times.txt.shape_dist_traveled": 79,
+   "stops.txt.stop_desc": 76,
+   "trips.txt.block_id": 67,
+   "trips.txt.wheelchair_accessible": 62,
+   "routes.txt.route_desc": 61,
+   "stops.txt.stop_code": 59,
+   "stops.txt.wheelchair_boarding": 50,
+   "agency.txt.agency_phone": 39,
+   "stop_times.txt.drop_off_type": 38,
+   "trips.txt.shape_id": 37,
+   "stop_times.txt.pickup_type": 34,
+   "routes.txt.route_text_color": 27,
+   "stops.txt.location_type": 25,
+   "feed_info.txt.feed_version": 23,
+   "agency.txt.agency_lang": 22,
+   "routes.txt.route_color": 20,
+   "trips.txt.trip_headsign": 16,
+   "routes.txt.agency_id": 14,
+   "trips.txt.direction_id": 11,
+   "feed_info.txt.feed_end_date": 8,
+   "feed_info.txt.feed_start_date": 7,
+   "agency.txt.agency_id": 5,
+   "frequencies.txt.exact_times": 2,
+   "routes.txt.route_long_name": 2,
+   "stop_times.txt.arrival_time": 1,
+   "stop_times.txt.departure_time": 1,
+   "stop_times.txt.stop_id": 1,
+   "agency.txt.agency_timezone": 1,
+   "calendar_dates.txt.exception_type": 1,
+   "routes.txt.route_short_name": 1,
+   "stop_times.txt.stop_sequence": 1
+  }
+ },
+ "catalogue": {
+  "objects_keyed_by_data": 1279,
+  "issue_types": [
+   "CloseStops",
+   "DuplicateObjectId",
+   "DuplicateStopSequence",
+   "DuplicateStops",
+   "ExcessiveSpeed",
+   "ExtraFile",
+   "IdNotAscii",
+   "ImpossibleToInterpolateStopTimes",
+   "InvalidCoordinates",
+   "InvalidReference",
+   "InvalidRouteType",
+   "InvalidShapeId",
+   "InvalidStopLocationTypeInTrip",
+   "InvalidUrl",
+   "MissingAgencyId",
+   "MissingCoordinates",
+   "MissingId",
+   "MissingName",
+   "MissingUrl",
+   "NegativeStopDuration",
+   "NegativeTravelTime",
+   "NullDuration",
+   "Slow",
+   "SubFolder",
+   "UnloadableModel",
+   "UnusableTrip",
+   "UnusedShapeId",
+   "UnusedStop"
+  ],
+  "networks": 663
+ },
+ "summary": {
+  "feeds": 429,
+  "feeds_with_shapes": 364,
+  "shapes": 111414,
+  "points": 63887089,
+  "max_points": 11032,
+  "unordered_shapes": 736,
+  "feeds_with_unordered_shapes": 6,
+  "non_contiguous_shapes": 288,
+  "self_join_pairs": 69679493581,
+  "trips": 3096879,
+  "unordered_trips": 53754,
+  "feeds_with_unordered_trips": 33
+ }
+}
