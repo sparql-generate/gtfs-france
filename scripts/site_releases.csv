@@ -1,0 +1,5 @@
+component,commit,release,checked
+pysparql-generate,53e856329b,0.4.4,git -C pysparql-generate tag --points-at 53e856329b -> v0.4.4 (2026-11-29)
+pysparql-generate,8d6d779afe,0.4.2,git -C pysparql-generate tag --points-at 8d6d779afe -> v0.4.2 (2026-11-29)
+rml2sparql-generate,d81cdee,0.5.4,git -C rml-to-sparql-generate tag --points-at d81cdee -> v0.5.4 (2026-11-29)
+rml2sparql-generate,634b2fa,0.5.2,git -C rml-to-sparql-generate tag --points-at 634b2fa -> v0.5.2 (2026-11-29)

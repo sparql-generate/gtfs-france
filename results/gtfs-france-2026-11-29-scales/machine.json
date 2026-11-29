@@ -1,0 +1,98 @@
+[
+ {
+  "date": "2026-11-29T12:42:25",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "15.16",
+   "8.22",
+   "5.28"
+  ],
+  "mem_available_gb": 43.5,
+  "mem_cap": "24G",
+  "busy": [
+   {
+    "pid": 3913701,
+    "name": "claude",
+    "cpu": 22,
+    "rss_gb": 0.5,
+    "cmd": ""
+   },
+   {
+    "pid": 12695,
+    "name": "code",
+    "cpu": 2,
+    "rss_gb": 1.1,
+    "cmd": ""
+   },
+   {
+    "pid": 11707,
+    "name": "code",
+    "cpu": 0,
+    "rss_gb": 1.2,
+    "cmd": ""
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "24G",
+   "time_s": 1800,
+   "time_s_at": [],
+   "xmx": "18432m"
+  },
+  "loadavg_after": [
+   "5.61",
+   "5.35",
+   "4.90"
+  ],
+  "mem_available_gb_after": 43.5,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-29T12:48:56",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "5.61",
+   "5.35",
+   "4.90"
+  ],
+  "mem_available_gb": 43.6,
+  "mem_cap": "24G",
+  "busy": [
+   {
+    "pid": 11707,
+    "name": "code",
+    "cpu": 0,
+    "rss_gb": 1.3,
+    "cmd": ""
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "24G",
+   "time_s": 3600,
+   "time_s_at": [],
+   "xmx": "18432m"
+  },
+  "loadavg_after": [
+   "1.72",
+   "2.50",
+   "4.05"
+  ],
+  "mem_available_gb_after": 48.1,
+  "campaign": ""
+ }
+]

@@ -1,0 +1,11 @@
+date,campaign,workload,scale,engine,run,status,wall_s,rss_mb,cg_peak_mb,mem_cap,load1,anon_peak_mb,translation_s,partial_lines
+2026-11-29T12:42:25,,gtfs-france-cities,5,morph-kgc,1,ok,28.975,13201.2,14494.1,24G,15.16,13201.2,,
+2026-11-29T12:42:25,,gtfs-france-cities,4,morph-kgc,1,ok,24.062,16114.2,17502.1,24G,2.96,16114.2,,
+2026-11-29T12:42:25,,gtfs-france-cities,6,morph-kgc,1,oom,28.65,20263.7,20459.8,24G,2.64,20263.7,,1649539
+2026-11-29T12:48:56,,gtfs-france-cities,5,pysparql-generate-translated,1,ok,24.428,1569.9,3669.9,24G,5.16,1510.1,2.73,
+2026-11-29T12:48:56,,gtfs-france-cities,4,pysparql-generate-translated,1,ok,9.274,1707.9,3506.3,24G,3.36,1627.1,2.68,
+2026-11-29T12:48:56,,gtfs-france-cities,6,pysparql-generate-translated,1,ok,29.939,2619.4,6028.3,24G,4.14,2550.9,3.29,
+2026-11-29T12:48:56,,gtfs-france-cities,7,pysparql-generate-translated,1,ok,29.787,4486.5,9809.2,24G,2.58,4422.4,2.69,
+2026-11-29T12:48:56,,gtfs-france-cities,8,pysparql-generate-translated,1,ok,55.754,6131.6,15604.8,24G,2.64,6051.2,2.75,
+2026-11-29T12:48:56,,gtfs-france-cities,10,pysparql-generate-translated,1,ok,130.98,13230.9,20460.9,24G,3.88,13164.5,3.11,
+2026-11-29T12:48:56,,gtfs-france-cities,11,pysparql-generate-translated,1,oom,73.191,20457.0,20459.5,24G,3.07,20379.4,2.7,0

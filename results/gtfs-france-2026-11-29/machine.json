@@ -1,0 +1,517 @@
+[
+ {
+  "date": "2026-11-29T10:40:46",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "0.87",
+   "2.53",
+   "2.72"
+  ],
+  "mem_available_gb": 44.8,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 12695,
+    "name": "code",
+    "cpu": 1,
+    "rss_gb": 1.1,
+    "cmd": ""
+   },
+   {
+    "pid": 11707,
+    "name": "code",
+    "cpu": 0,
+    "rss_gb": 1.2,
+    "cmd": ""
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 180,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "1.27",
+   "1.38",
+   "1.80"
+  ],
+  "mem_available_gb_after": 45.9,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-29T11:06:16",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "1.27",
+   "1.38",
+   "1.80"
+  ],
+  "mem_available_gb": 45.9,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 12695,
+    "name": "code",
+    "cpu": 1,
+    "rss_gb": 1.1,
+    "cmd": ""
+   },
+   {
+    "pid": 11707,
+    "name": "code",
+    "cpu": 0,
+    "rss_gb": 1.2,
+    "cmd": ""
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 180,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "2.52",
+   "2.73",
+   "3.22"
+  ],
+  "mem_available_gb_after": 43.5,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-29T11:41:52",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "2.52",
+   "2.73",
+   "3.22"
+  ],
+  "mem_available_gb": 43.5,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 12695,
+    "name": "code",
+    "cpu": 1,
+    "rss_gb": 1.1,
+    "cmd": ""
+   },
+   {
+    "pid": 11707,
+    "name": "code",
+    "cpu": 0,
+    "rss_gb": 1.2,
+    "cmd": ""
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 180,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "1.89",
+   "2.26",
+   "2.88"
+  ],
+  "mem_available_gb_after": 44.8,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-29T11:47:00",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "1.89",
+   "2.26",
+   "2.88"
+  ],
+  "mem_available_gb": 44.8,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 11707,
+    "name": "code",
+    "cpu": 0,
+    "rss_gb": 1.2,
+    "cmd": ""
+   },
+   {
+    "pid": 12695,
+    "name": "code",
+    "cpu": 0,
+    "rss_gb": 1.1,
+    "cmd": ""
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 180,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "2.52",
+   "2.17",
+   "2.63"
+  ],
+  "mem_available_gb_after": 45.1,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-29T11:52:51",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "2.48",
+   "2.17",
+   "2.62"
+  ],
+  "mem_available_gb": 45.1,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 12695,
+    "name": "code",
+    "cpu": 1,
+    "rss_gb": 1.1,
+    "cmd": ""
+   },
+   {
+    "pid": 11707,
+    "name": "code",
+    "cpu": 0,
+    "rss_gb": 1.2,
+    "cmd": ""
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 180,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "2.19",
+   "1.95",
+   "2.30"
+  ],
+  "mem_available_gb_after": 44.5,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-29T12:00:56",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "2.19",
+   "1.95",
+   "2.30"
+  ],
+  "mem_available_gb": 44.5,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 11707,
+    "name": "code",
+    "cpu": 0,
+    "rss_gb": 1.2,
+    "cmd": ""
+   },
+   {
+    "pid": 12695,
+    "name": "code",
+    "cpu": 0,
+    "rss_gb": 1.1,
+    "cmd": ""
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 180,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "3.38",
+   "3.30",
+   "2.92"
+  ],
+  "mem_available_gb_after": 43.8,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-29T12:07:53",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "3.38",
+   "3.30",
+   "2.92"
+  ],
+  "mem_available_gb": 43.8,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 3678432,
+    "name": "code",
+    "cpu": 91,
+    "rss_gb": 0.5,
+    "cmd": ""
+   },
+   {
+    "pid": 1979939,
+    "name": "code",
+    "cpu": 65,
+    "rss_gb": 0.2,
+    "cmd": ""
+   },
+   {
+    "pid": 2998,
+    "name": "hurukai",
+    "cpu": 50,
+    "rss_gb": 0.1,
+    "cmd": ""
+   },
+   {
+    "pid": 9954,
+    "name": "code",
+    "cpu": 34,
+    "rss_gb": 0.2,
+    "cmd": ""
+   },
+   {
+    "pid": 2577774,
+    "name": "code",
+    "cpu": 32,
+    "rss_gb": 0.4,
+    "cmd": ""
+   },
+   {
+    "pid": 11707,
+    "name": "code",
+    "cpu": 0,
+    "rss_gb": 1.2,
+    "cmd": ""
+   },
+   {
+    "pid": 12695,
+    "name": "code",
+    "cpu": 0,
+    "rss_gb": 1.1,
+    "cmd": ""
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 180,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "2.84",
+   "2.63",
+   "2.71"
+  ],
+  "mem_available_gb_after": 45.1,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-29T12:14:58",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "2.84",
+   "2.63",
+   "2.71"
+  ],
+  "mem_available_gb": 45.1,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 11707,
+    "name": "code",
+    "cpu": 0,
+    "rss_gb": 1.2,
+    "cmd": ""
+   },
+   {
+    "pid": 12695,
+    "name": "code",
+    "cpu": 0,
+    "rss_gb": 1.1,
+    "cmd": ""
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 180,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "4.59",
+   "5.13",
+   "3.95"
+  ],
+  "mem_available_gb_after": 45.0,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-29T12:21:09",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "4.59",
+   "5.13",
+   "3.95"
+  ],
+  "mem_available_gb": 45.0,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 11707,
+    "name": "code",
+    "cpu": 0,
+    "rss_gb": 1.2,
+    "cmd": ""
+   },
+   {
+    "pid": 12695,
+    "name": "code",
+    "cpu": 0,
+    "rss_gb": 1.1,
+    "cmd": ""
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 180,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "2.63",
+   "3.97",
+   "3.82"
+  ],
+  "mem_available_gb_after": 43.6,
+  "campaign": ""
+ },
+ {
+  "date": "2026-11-29T12:27:15",
+  "host": "FAYOL-LEFRANCOI",
+  "cpu": "Intel(R) Xeon(R) W-11955M CPU @ 2.60GHz",
+  "cpus": 16,
+  "ram_gb": 62.0,
+  "kernel": "6.14.0-37-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.12.3",
+  "loadavg": [
+   "2.63",
+   "3.97",
+   "3.82"
+  ],
+  "mem_available_gb": 43.6,
+  "mem_cap": "12G",
+  "busy": [
+   {
+    "pid": 11707,
+    "name": "code",
+    "cpu": 0,
+    "rss_gb": 1.2,
+    "cmd": ""
+   },
+   {
+    "pid": 12695,
+    "name": "code",
+    "cpu": 0,
+    "rss_gb": 1.1,
+    "cmd": ""
+   }
+  ],
+  "cpus_allowed": "all",
+  "limits": {
+   "memory": "12G",
+   "time_s": 180,
+   "time_s_at": [],
+   "xmx": "9216m"
+  },
+  "loadavg_after": [
+   "15.16",
+   "8.22",
+   "5.28"
+  ],
+  "mem_available_gb_after": 43.5,
+  "campaign": ""
+ }
+]
