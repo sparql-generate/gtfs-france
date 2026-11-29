@@ -26,12 +26,17 @@ The lines of every feed are cached in data/maps/cache/ (delete it to recompute).
 Needs geopandas (>= 1.0), matplotlib, pyproj and scipy, which requirements.txt does not list; the font
 is Liberation Sans Narrow (matplotlib falls back to its default font without it).
 
-Usage: python3 -m gtfs_france.maps [--only cities|territory|scales] [--out DIR] [--dpi 300]
+  web/*.geojson         (--only web) the layers of the interactive map of the site: the network
+                        of every city, the rail core on the tracks, its coaches on the roads,
+                        simplified (a few MB in all).
+
+Usage: python3 -m gtfs_france.maps [--only cities|territory|scales|coaches|web] [--out DIR] [--dpi 300]
 """
 
 import argparse
 import csv
 import io
+import json
 import os
 import pickle
 import sys
@@ -736,6 +741,84 @@ def size_line(feed):
     st, sh = table_rows(feed, "STOP_TIMES"), table_rows(feed, "SHAPES")
     return "%s stop times · %s" % (sig2(st), "%s shape points" % sig2(sh) if sh else "no shapes")
 
+# ---------------------------------------------------------------- labels of the countries and seas
+
+NEIGHBOURS = ("GBR", "BEL", "LUX", "DEU", "CHE", "ITA", "ESP", "NLD", "AND")
+# the part of the frame (Lambert-93, km) in which each sea is named
+SEAS = {"Atlantic Ocean": (-300, 6050, 230, 6900), "Mediterranean Sea": (480, 5960, 1420, 6270),
+        "English Channel": (-120, 6860, 640, 7150)}
+LABEL_GREY = "#8f8b84"
+
+
+def _text_box(fig, ax, t, pad=4 * KM):
+    """The box of a text artist, in data coordinates, with a margin."""
+    bb = t.get_window_extent(renderer=fig.canvas.get_renderer())
+    (x0, y0), (x1, y1) = ax.transData.inverted().transform([(bb.x0, bb.y0), (bb.x1, bb.y1)])
+    return box(x0 - pad, y0 - pad, x1 + pad, y1 + pad)
+
+
+def place_labels(fig, ax, world, extent, avoid):
+    """Names of the neighbouring countries and of the seas, each at the visual centre (the pole of
+    inaccessibility) of the part of its area inside the frame that no circle, leader, label or
+    French land takes; a name that does not fit there is left out. Small, grey, italic."""
+    from shapely.ops import polylabel
+    x0, x1, y0, y1 = extent
+    frame = box(x0 + 8 * KM, y0 + 8 * KM, x1 - 8 * KM, y1 - 8 * KM)
+    fig.canvas.draw()
+    taken = list(avoid) + [_text_box(fig, ax, t) for t in ax.texts if t.get_visible() and t.get_text().strip()]
+    taken = shapely.union_all([g.buffer(6 * KM) for g in taken])
+    land = world.to_crs(L93).clip(box(x0 - 200 * KM, y0 - 200 * KM, x1 + 200 * KM, y1 + 200 * KM))
+
+    def put(area, name, color, size):
+        free = area.intersection(frame).difference(taken)
+        if free.is_empty:
+            return None
+        parts = sorted(getattr(free, "geoms", [free]), key=lambda g: -g.area)
+        for part in parts[:3]:
+            if part.area < (40 * KM) ** 2:
+                break
+            c = polylabel(part, tolerance=2 * KM)
+            t = ax.text(c.x, c.y, name, ha="center", va="center", fontsize=size, style="italic", color=color,
+                        zorder=3)
+            if part.buffer(1 * KM).contains(_text_box(fig, ax, t, pad=1.5 * KM)):
+                return t
+            t.remove()
+        return None
+
+    for code in NEIGHBOURS:
+        g = land[land.ADM0_A3 == code]
+        if len(g):
+            t = put(shapely.union_all(list(g.geometry)), g.NAME_EN.iloc[0], LABEL_GREY, 5.2)
+            if t is not None:
+                taken = taken.union(_text_box(fig, ax, t))
+    sea = frame.difference(shapely.union_all(list(land.geometry)))
+    for name, (a, b, c, d) in SEAS.items():
+        t = put(sea.intersection(box(a * KM, b * KM, c * KM, d * KM)), name, SEA_EDGE, 5.2)
+        if t is not None:
+            taken = taken.union(_text_box(fig, ax, t))
+
+
+# ---------------------------------------------------------------- inhabitants (optional)
+
+POPULATION_SOURCE = ("Cerema, Liste et composition des autorités organisatrices de la mobilité "
+                     "(population of the territory of the transport authority), ODbL")
+_POP = None
+
+
+def population():
+    """{feed: inhabitants} from snapshot/population.csv when it exists; {} otherwise."""
+    global _POP
+    if _POP is None:
+        _POP = {}
+        p = os.path.join(WL, "population.csv")
+        if os.path.exists(p):
+            with open(p, newline="", encoding="utf-8") as f:
+                for r in csv.DictReader(f):
+                    if r.get("population"):
+                        _POP[r["feed"]] = int(float(r["population"]))
+    return _POP
+
+
 # ---------------------------------------------------------------- figure 1: cities
 
 # Cities of the cities series: centre (lon, lat) of the magnified view, radius of the view
@@ -773,7 +856,8 @@ def fig_cities(dpi, coaches=False):
     h = w * (extent[3] - extent[2]) / (extent[1] - extent[0])
     fig = plt.figure(figsize=(w, h))
     ax = fig.add_axes([0, 0, 1, 1])
-    draw_base(ax, reg, world, extent)
+    draw_base(ax, reg, world, extent, labels=False)
+    avoid = [reg.dissolve().geometry.iloc[0]]
 
     # 9: the regional aggregate, in place
     ara = reg[reg.code == "84"]
@@ -813,6 +897,7 @@ def fig_cities(dpi, coaches=False):
         d = np.hypot(px - x, py - y)
         ex, ey = px - (px - x) * r / d, py - (py - y) * r / d
         ax.plot([x, ex], [y, ey], color=LOUPE_EDGE, lw=0.5, zorder=8)
+        avoid += [shapely.Point(px, py).buffer(r), shapely.LineString([(x, y), (ex, ey)])]
         ax.add_patch(Circle((x, y), R, facecolor="none", edgecolor=LOUPE_EDGE, lw=0.5, zorder=8))
 
         disk = Circle((px, py), r, facecolor=SEA, edgecolor="none", zorder=9)
@@ -832,6 +917,9 @@ def fig_cities(dpi, coaches=False):
 
         city, net = short_label(row)
         sub = "%s · Ø %d km" % (net, 2 * spec["radius"])
+        pop = population().get(row["feeds"])
+        if pop:
+            sub += " · %s inhabitants" % sig2(pop)
         size = size_line(row["feeds"])
         pos = spec["label"]
         gap = 14 * KM
@@ -880,8 +968,11 @@ def fig_cities(dpi, coaches=False):
         ax.text(lx + 50 * KM, yy, text, fontsize=5.8, va="center", zorder=20, linespacing=0.95)
     scalebar(ax, lx, 6010 * KM, 200)
     sources = SOURCES + ("\nRoads: IGN ROUTE 500, 2021 (Licence Ouverte)." if coaches else "")
+    if population():
+        sources += "\nInhabitants: %s." % POPULATION_SOURCE
     ax.text(1410 * KM, 5968 * KM, sources,
             fontsize=4.8, color="#6b6b6b", ha="right", va="bottom", zorder=20, linespacing=1.0)
+    place_labels(fig, ax, world, extent, avoid)
     out = os.path.join(OUT, "scales-cities-coaches.png" if coaches else "scales-cities.png")
     fig.savefig(out, dpi=dpi)
     plt.close(fig)
@@ -1217,10 +1308,103 @@ def fig_scales(dpi):
 
 
 
+# ---------------------------------------------------------------- the interactive map of the site
+
+WEB_BUDGET = 4_000_000     # bytes, all the layers together
+WEB_LAYER = 350_000        # bytes, the network of one city
+
+
+def _to_wgs84():
+    return Transformer.from_crs(L93, "EPSG:4326", always_xy=True)
+
+
+def _merged(edges, cell, simplify):
+    """{edge of grid cells: value} -> {value: MultiLineString in WGS 84}, the edges of one value
+    merged into polylines and simplified (Douglas-Peucker, `simplify` m)."""
+    tr = _to_wgs84()
+    out = {}
+    for v in sorted(set(edges.values())):
+        segs = [((a[0] + 0.5) * cell, (a[1] + 0.5) * cell, (b[0] + 0.5) * cell, (b[1] + 0.5) * cell)
+                for (a, b), w in edges.items() if w == v]
+        g = shapely.line_merge(shapely.MultiLineString([[(p, q), (r, t)] for p, q, r, t in segs]))
+        g = shapely.simplify(g, simplify)
+        g = shapely.transform(g, lambda xy: np.column_stack(tr.transform(xy[:, 0], xy[:, 1])))
+        out[v] = g
+    return out
+
+
+def _grid_edges(lines, cell):
+    """Lines snapped to a grid of `cell` m, every stretch once (heavy wins over bus)."""
+    edges = {}
+    for heavy, xy in lines:
+        g = np.floor(np.asarray(xy, dtype=float) / cell).astype(np.int64)
+        keep = np.ones(len(g), bool)
+        keep[1:] = np.any(g[1:] != g[:-1], axis=1)
+        g = g[keep]
+        for a, b in zip(map(tuple, g[:-1]), map(tuple, g[1:])):
+            k = (a, b) if a <= b else (b, a)
+            edges[k] = edges.get(k, False) or bool(heavy)
+    return edges
+
+
+def _geojson(features, digits):
+    def rnd(c):
+        return [[round(x, digits), round(y, digits)] for x, y in c]
+    out = []
+    for props, g in features:
+        geoms = getattr(g, "geoms", [g])
+        coords = [rnd(list(x.coords)) for x in geoms if not x.is_empty and len(x.coords) > 1]
+        if coords:
+            out.append({"type": "Feature", "properties": props,
+                        "geometry": {"type": "MultiLineString", "coordinates": coords}})
+    return {"type": "FeatureCollection", "features": out}
+
+
+def web_layers(out=None):
+    """The layers of the interactive map of the site (maps/web/, GeoJSON in WGS 84, a few MB):
+    the network of every city of the cities series (levels 1 to 10, the regional aggregate
+    included), the rail core on the tracks and its coaches on the roads, by class of trips.
+    The lines are snapped to a grid, every shared stretch kept once, merged and simplified."""
+    out = out or os.path.join(BENCH, "maps", "web")
+    os.makedirs(out, exist_ok=True)
+    sc = scales()
+    written = {}
+    for (series, level), row in sorted(sc.items(), key=lambda kv: (kv[0][0], int(kv[0][1]))):
+        if series != "cities" or row["feeds"].count(" ") or level == territory_scale(sc)[0]:
+            continue
+        lines, _ = city_lines(row["feeds"])
+        for cell in (40.0, 80.0, 160.0, 320.0, 640.0, 1280.0):     # the finest grid within the budget of a layer
+            merged = _merged(_grid_edges(lines, cell), cell, cell * 0.8)
+            fc = _geojson([({"level": int(level), "heavy": h}, g) for h, g in merged.items()],
+                          5 if cell < 80 else 4 if cell < 320 else 3)
+            if len(json.dumps(fc, separators=(",", ":"))) <= WEB_LAYER:
+                break
+        print("cities %s: grid of %d m" % (level, cell))
+        written["cities-%s.geojson" % level] = fc
+    rail = sc[("rail", "3")]["feeds"].split()
+    for name, (acc, _, _) in (("rail", rail_on_tracks(rail)), ("coach", coaches_on_roads(rail))):
+        cls = {}
+        for e, c in acc.items():
+            cls[e] = max(i for i, (lo, _) in enumerate(RAIL_CLASSES) if c >= lo)
+        merged = _merged(cls, GRID, GRID * 1.5)
+        written["%s.geojson" % name] = _geojson([({"class": int(k), "trips_from": RAIL_CLASSES[k][0]}, g)
+                                                 for k, g in merged.items()], 3)
+    total = 0
+    for name, fc in written.items():
+        p = os.path.join(out, name)
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump(fc, f, separators=(",", ":"))
+        total += os.path.getsize(p)
+        print("wrote %s (%d kB)" % (p, os.path.getsize(p) // 1000))
+    print("web layers: %d kB in all (budget %d kB)" % (total // 1000, WEB_BUDGET // 1000))
+    if total > WEB_BUDGET:
+        raise SystemExit("the web layers are over their budget")
+
+
 def main():
     global OUT
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    p.add_argument("--only", choices=["cities", "territory", "scales", "coaches"])
+    p.add_argument("--only", choices=["cities", "territory", "scales", "coaches", "web"])
     p.add_argument("--out", default=OUT, help="directory of the PNG files (default: %(default)s)")
     p.add_argument("--dpi", type=int, default=300)
     a = p.parse_args()
@@ -1228,6 +1412,8 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     fetch_sources()
     fetch_operator_traces()
+    if a.only == "web":
+        return web_layers()
     if a.only in (None, "cities"):
         fig_cities(a.dpi)
     if a.only in (None, "territory"):
