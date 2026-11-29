@@ -22,14 +22,14 @@
     "name": "java",
     "cpu": 102,
     "rss_gb": 0.7,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -Xmx2g -jar /mnt/nvme0/dev/github.co"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -70,14 +70,14 @@
     "name": "java",
     "cpu": 161,
     "rss_gb": 0.5,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -Xmx4g -jar /mnt/nvme0/dev/github.co"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -118,7 +118,7 @@
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -159,14 +159,14 @@
     "name": "java",
     "cpu": 119,
     "rss_gb": 0.6,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -Xmx4g -jar /mnt/nvme0/dev/github.co"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -207,21 +207,21 @@
     "name": "java",
     "cpu": 391,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /mnt/nvme0/dev/github.com/sparq"
+    "cmd": ""
    },
    {
     "pid": 10007,
     "name": "code",
     "cpu": 42,
     "rss_gb": 0.4,
-    "cmd": "/usr/share/code/code --type=renderer --crashpad-handler-pid=9937 --enable-crash-"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -262,28 +262,28 @@
     "name": "hurukai",
     "cpu": 105,
     "rss_gb": 0.1,
-    "cmd": "/opt/hurukai-agent/bin/hurukai --hierarchical-root-dir=/opt/hurukai-agent/"
+    "cmd": ""
    },
    {
     "pid": 11179,
     "name": "code",
     "cpu": 29,
     "rss_gb": 0.4,
-    "cmd": "/usr/share/code/code --type=renderer --crashpad-handler-pid=9937 --enable-crash-"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    },
    {
     "pid": 11707,
     "name": "code",
     "cpu": 0,
     "rss_gb": 1.0,
-    "cmd": "/usr/share/code/code --type=renderer --crashpad-handler-pid=9937 --enable-crash-"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -324,14 +324,14 @@
     "name": "python",
     "cpu": 101,
     "rss_gb": 4.1,
-    "cmd": "/home/lefrancois/.venvs/pysg/bin/python -m sparql_generate.cli -d /tmp/claude-10"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -372,7 +372,7 @@
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -413,7 +413,7 @@
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -454,14 +454,14 @@
     "name": "code",
     "cpu": 25,
     "rss_gb": 0.4,
-    "cmd": "/usr/share/code/code --type=renderer --crashpad-handler-pid=9937 --enable-crash-"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -502,14 +502,14 @@
     "name": "code",
     "cpu": 36,
     "rss_gb": 0.4,
-    "cmd": "/usr/share/code/code --type=renderer --crashpad-handler-pid=9937 --enable-crash-"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -550,14 +550,14 @@
     "name": "java",
     "cpu": 30,
     "rss_gb": 0.2,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -classpath /mnt/nvme0/dev/github.com"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -598,14 +598,14 @@
     "name": "java",
     "cpu": 189,
     "rss_gb": 0.8,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /tmp/claude-1001/-mnt-nvme0-dev"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -646,21 +646,21 @@
     "name": "java",
     "cpu": 102,
     "rss_gb": 0.3,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -Xmx2g -Dlog4j.configurationFile=fil"
+    "cmd": ""
    },
    {
     "pid": 1762934,
     "name": "sort",
     "cpu": 6,
     "rss_gb": 1.1,
-    "cmd": "sort -u -S 2G -T /tmp/claude-1001/-mnt-nvme0-dev-github-com-sparql-generate/3e24"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -701,14 +701,14 @@
     "name": "grep",
     "cpu": 100,
     "rss_gb": 0.0,
-    "cmd": "grep -vc ^@\\|^[[:space:]]*$ /tmp/claude-1001/-mnt-nvme0-dev-github-com-sparql-ge"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -749,84 +749,84 @@
     "name": "java",
     "cpu": 361,
     "rss_gb": 0.4,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /mnt/nvme0/dev/github.com/sparq"
+    "cmd": ""
    },
    {
     "pid": 1919498,
     "name": "java",
     "cpu": 325,
     "rss_gb": 0.4,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar ../../engines/mappingweaver-0.3"
+    "cmd": ""
    },
    {
     "pid": 1918534,
     "name": "java",
     "cpu": 175,
     "rss_gb": 0.4,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /mnt/nvme0/dev/github.com/sparq"
+    "cmd": ""
    },
    {
     "pid": 1918635,
     "name": "java",
     "cpu": 138,
     "rss_gb": 0.3,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /mnt/nvme0/dev/github.com/sparq"
+    "cmd": ""
    },
    {
     "pid": 1916120,
     "name": "java",
     "cpu": 117,
     "rss_gb": 0.3,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -classpath /mnt/nvme0/dev/github.com"
+    "cmd": ""
    },
    {
     "pid": 1916313,
     "name": "java",
     "cpu": 111,
     "rss_gb": 0.3,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -classpath /mnt/nvme0/dev/github.com"
+    "cmd": ""
    },
    {
     "pid": 1920901,
     "name": "java",
     "cpu": 70,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /mnt/nvme0/dev/github.com/sparq"
+    "cmd": ""
    },
    {
     "pid": 2998,
     "name": "hurukai",
     "cpu": 35,
     "rss_gb": 0.1,
-    "cmd": "/opt/hurukai-agent/bin/hurukai --hierarchical-root-dir=/opt/hurukai-agent/"
+    "cmd": ""
    },
    {
     "pid": 11179,
     "name": "code",
     "cpu": 29,
     "rss_gb": 0.5,
-    "cmd": "/usr/share/code/code --type=renderer --crashpad-handler-pid=9937 --enable-crash-"
+    "cmd": ""
    },
    {
     "pid": 1919287,
     "name": "java",
     "cpu": 26,
     "rss_gb": 0.2,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java --add-opens=java.base/java.nio=ALL-U"
+    "cmd": ""
    },
    {
     "pid": 1909569,
     "name": "zstd",
     "cpu": 24,
     "rss_gb": 0.0,
-    "cmd": "zstd -d"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 1,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -867,98 +867,98 @@
     "name": "java",
     "cpu": 191,
     "rss_gb": 0.3,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java --add-opens=java.base/java.nio=ALL-U"
+    "cmd": ""
    },
    {
     "pid": 2005593,
     "name": "java",
     "cpu": 158,
     "rss_gb": 0.4,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -classpath /mnt/nvme0/dev/github.com"
+    "cmd": ""
    },
    {
     "pid": 2006959,
     "name": "java",
     "cpu": 141,
     "rss_gb": 0.2,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -classpath /mnt/nvme0/dev/github.com"
+    "cmd": ""
    },
    {
     "pid": 2010154,
     "name": "java",
     "cpu": 131,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java --add-opens=java.base/java.nio=ALL-U"
+    "cmd": ""
    },
    {
     "pid": 2009663,
     "name": "java",
     "cpu": 114,
     "rss_gb": 0.3,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /mnt/nvme0/dev/github.com/sparq"
+    "cmd": ""
    },
    {
     "pid": 2009295,
     "name": "java",
     "cpu": 101,
     "rss_gb": 0.3,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /mnt/nvme0/dev/github.com/sparq"
+    "cmd": ""
    },
    {
     "pid": 2010443,
     "name": "java",
     "cpu": 96,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java --add-opens=java.base/java.nio=ALL-U"
+    "cmd": ""
    },
    {
     "pid": 1963955,
     "name": "python",
     "cpu": 91,
     "rss_gb": 2.8,
-    "cmd": "/home/lefrancois/.venvs/pysg/bin/python -m sparql_generate.cli -d /tmp/claude-10"
+    "cmd": ""
    },
    {
     "pid": 10007,
     "name": "code",
     "cpu": 66,
     "rss_gb": 0.5,
-    "cmd": "/usr/share/code/code --type=renderer --crashpad-handler-pid=9937 --enable-crash-"
+    "cmd": ""
    },
    {
     "pid": 2998,
     "name": "hurukai",
     "cpu": 59,
     "rss_gb": 0.1,
-    "cmd": "/opt/hurukai-agent/bin/hurukai --hierarchical-root-dir=/opt/hurukai-agent/"
+    "cmd": ""
    },
    {
     "pid": 9954,
     "name": "code",
     "cpu": 45,
     "rss_gb": 0.2,
-    "cmd": "/usr/share/code/code --type=gpu-process --ozone-platform=x11 --crashpad-handler-"
+    "cmd": ""
    },
    {
     "pid": 10404,
     "name": "code",
     "cpu": 41,
     "rss_gb": 0.7,
-    "cmd": "/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --"
+    "cmd": ""
    },
    {
     "pid": 7611,
     "name": "Xorg",
     "cpu": 22,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/xorg/Xorg vt2 -displayfd 3 -auth /run/user/1001/gdm/Xauthority -noliste"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 1,
     "rss_gb": 1.8,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -999,70 +999,70 @@
     "name": "java",
     "cpu": 342,
     "rss_gb": 0.2,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -classpath /mnt/nvme0/dev/github.com"
+    "cmd": ""
    },
    {
     "pid": 2232190,
     "name": "java",
     "cpu": 220,
     "rss_gb": 0.2,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /mnt/nvme0/dev/github.com/sparq"
+    "cmd": ""
    },
    {
     "pid": 2232512,
     "name": "java",
     "cpu": 198,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /mnt/nvme0/dev/github.com/sparq"
+    "cmd": ""
    },
    {
     "pid": 2232795,
     "name": "java",
     "cpu": 150,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java --add-opens=java.base/java.nio=ALL-U"
+    "cmd": ""
    },
    {
     "pid": 2230521,
     "name": "java",
     "cpu": 145,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -classpath /mnt/nvme0/dev/github.com"
+    "cmd": ""
    },
    {
     "pid": 2998,
     "name": "hurukai",
     "cpu": 91,
     "rss_gb": 0.1,
-    "cmd": "/opt/hurukai-agent/bin/hurukai --hierarchical-root-dir=/opt/hurukai-agent/"
+    "cmd": ""
    },
    {
     "pid": 2213197,
     "name": "java",
     "cpu": 89,
     "rss_gb": 3.3,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java --add-opens=java.base/java.nio=ALL-U"
+    "cmd": ""
    },
    {
     "pid": 2170512,
     "name": "java",
     "cpu": 83,
     "rss_gb": 0.4,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -Xmx2g -Dlog4j.configurationFile=fil"
+    "cmd": ""
    },
    {
     "pid": 2170500,
     "name": "sort",
     "cpu": 3,
     "rss_gb": 2.0,
-    "cmd": "sort -u -S 2G -T /tmp/claude-1001/-mnt-nvme0-dev-github-com-sparql-generate/3e24"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.8,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -1103,77 +1103,77 @@
     "name": "java",
     "cpu": 361,
     "rss_gb": 0.6,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /mnt/nvme0/dev/github.com/sparq"
+    "cmd": ""
    },
    {
     "pid": 2457624,
     "name": "java",
     "cpu": 231,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /mnt/nvme0/dev/github.com/sparq"
+    "cmd": ""
    },
    {
     "pid": 2457618,
     "name": "java",
     "cpu": 200,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /mnt/nvme0/dev/github.com/sparq"
+    "cmd": ""
    },
    {
     "pid": 2453418,
     "name": "java",
     "cpu": 172,
     "rss_gb": 0.3,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -classpath /mnt/nvme0/dev/github.com"
+    "cmd": ""
    },
    {
     "pid": 2457420,
     "name": "java",
     "cpu": 112,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java --add-opens=java.base/java.nio=ALL-U"
+    "cmd": ""
    },
    {
     "pid": 2458090,
     "name": "java",
     "cpu": 103,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /tmp/claude-1001/-mnt-nvme0-dev"
+    "cmd": ""
    },
    {
     "pid": 2458136,
     "name": "java",
     "cpu": 83,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /mnt/nvme0/dev/github.com/sparq"
+    "cmd": ""
    },
    {
     "pid": 2416684,
     "name": "java",
     "cpu": 81,
     "rss_gb": 3.3,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java --add-opens=java.base/java.nio=ALL-U"
+    "cmd": ""
    },
    {
     "pid": 2458176,
     "name": "java",
     "cpu": 80,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /mnt/nvme0/dev/github.com/sparq"
+    "cmd": ""
    },
    {
     "pid": 2458008,
     "name": "java",
     "cpu": 68,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /mnt/nvme0/dev/github.com/sparq"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.8,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -1214,63 +1214,63 @@
     "name": "java",
     "cpu": 354,
     "rss_gb": 0.2,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /tmp/claude-1001/-mnt-nvme0-dev"
+    "cmd": ""
    },
    {
     "pid": 2567293,
     "name": "java",
     "cpu": 274,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -classpath /mnt/nvme0/dev/github.com"
+    "cmd": ""
    },
    {
     "pid": 2568476,
     "name": "java",
     "cpu": 217,
     "rss_gb": 0.4,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /tmp/claude-1001/-mnt-nvme0-dev"
+    "cmd": ""
    },
    {
     "pid": 2568764,
     "name": "java",
     "cpu": 198,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /tmp/claude-1001/-mnt-nvme0-dev"
+    "cmd": ""
    },
    {
     "pid": 2567830,
     "name": "python",
     "cpu": 122,
     "rss_gb": 0.4,
-    "cmd": "/home/lefrancois/.venvs/pysg/bin/python -m sparql_generate.cli -d /tmp/claude-10"
+    "cmd": ""
    },
    {
     "pid": 2501902,
     "name": "java",
     "cpu": 94,
     "rss_gb": 2.6,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java --add-opens=java.base/java.nio=ALL-U"
+    "cmd": ""
    },
    {
     "pid": 2998,
     "name": "hurukai",
     "cpu": 30,
     "rss_gb": 0.1,
-    "cmd": "/opt/hurukai-agent/bin/hurukai --hierarchical-root-dir=/opt/hurukai-agent/"
+    "cmd": ""
    },
    {
     "pid": 965567,
     "name": "gnome-system-monitor",
     "cpu": 24,
     "rss_gb": 0.3,
-    "cmd": "/usr/bin/gnome-system-monitor"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.8,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -1311,105 +1311,105 @@
     "name": "java",
     "cpu": 213,
     "rss_gb": 0.5,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /tmp/claude-1001/-mnt-nvme0-dev"
+    "cmd": ""
    },
    {
     "pid": 2786233,
     "name": "java",
     "cpu": 193,
     "rss_gb": 0.3,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -classpath /mnt/nvme0/dev/github.com"
+    "cmd": ""
    },
    {
     "pid": 2785000,
     "name": "java",
     "cpu": 142,
     "rss_gb": 0.3,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -classpath /mnt/nvme0/dev/github.com"
+    "cmd": ""
    },
    {
     "pid": 2784282,
     "name": "java",
     "cpu": 141,
     "rss_gb": 0.4,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -classpath /mnt/nvme0/dev/github.com"
+    "cmd": ""
    },
    {
     "pid": 2793511,
     "name": "java",
     "cpu": 112,
     "rss_gb": 0.5,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /tmp/claude-1001/-mnt-nvme0-dev"
+    "cmd": ""
    },
    {
     "pid": 2784899,
     "name": "java",
     "cpu": 110,
     "rss_gb": 0.4,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -classpath /mnt/nvme0/dev/github.com"
+    "cmd": ""
    },
    {
     "pid": 2793257,
     "name": "java",
     "cpu": 87,
     "rss_gb": 0.2,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /mnt/nvme0/dev/github.com/sparq"
+    "cmd": ""
    },
    {
     "pid": 2792870,
     "name": "java",
     "cpu": 79,
     "rss_gb": 0.6,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /tmp/claude-1001/-mnt-nvme0-dev"
+    "cmd": ""
    },
    {
     "pid": 2998,
     "name": "hurukai",
     "cpu": 74,
     "rss_gb": 0.1,
-    "cmd": "/opt/hurukai-agent/bin/hurukai --hierarchical-root-dir=/opt/hurukai-agent/"
+    "cmd": ""
    },
    {
     "pid": 2793477,
     "name": "java",
     "cpu": 61,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java --add-opens=java.base/java.nio=ALL-U"
+    "cmd": ""
    },
    {
     "pid": 9954,
     "name": "code",
     "cpu": 50,
     "rss_gb": 0.2,
-    "cmd": "/usr/share/code/code --type=gpu-process --ozone-platform=x11 --crashpad-handler-"
+    "cmd": ""
    },
    {
     "pid": 1979939,
     "name": "code",
     "cpu": 38,
     "rss_gb": 0.2,
-    "cmd": "/usr/share/code/code --type=renderer --crashpad-handler-pid=9937 --enable-crash-"
+    "cmd": ""
    },
    {
     "pid": 2793592,
     "name": "java",
     "cpu": 26,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java --add-opens=java.base/java.nio=ALL-U"
+    "cmd": ""
    },
    {
     "pid": 7886,
     "name": "gnome-shell",
     "cpu": 24,
     "rss_gb": 0.3,
-    "cmd": "/usr/bin/gnome-shell"
+    "cmd": ""
    },
    {
     "pid": 7611,
     "name": "Xorg",
     "cpu": 22,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/xorg/Xorg vt2 -displayfd 3 -auth /run/user/1001/gdm/Xauthority -noliste"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -1450,105 +1450,105 @@
     "name": "java",
     "cpu": 259,
     "rss_gb": 0.2,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /tmp/claude-1001/-mnt-nvme0-dev"
+    "cmd": ""
    },
    {
     "pid": 2834023,
     "name": "java",
     "cpu": 206,
     "rss_gb": 0.6,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /tmp/claude-1001/-mnt-nvme0-dev"
+    "cmd": ""
    },
    {
     "pid": 2804278,
     "name": "python",
     "cpu": 116,
     "rss_gb": 0.2,
-    "cmd": "/home/lefrancois/.venvs/pysg/bin/python -m sparql_generate.cli -d /tmp/claude-10"
+    "cmd": ""
    },
    {
     "pid": 2835723,
     "name": "java",
     "cpu": 113,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /tmp/claude-1001/-mnt-nvme0-dev"
+    "cmd": ""
    },
    {
     "pid": 2831692,
     "name": "java",
     "cpu": 84,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -classpath /mnt/nvme0/dev/github.com"
+    "cmd": ""
    },
    {
     "pid": 2998,
     "name": "hurukai",
     "cpu": 78,
     "rss_gb": 0.1,
-    "cmd": "/opt/hurukai-agent/bin/hurukai --hierarchical-root-dir=/opt/hurukai-agent/"
+    "cmd": ""
    },
    {
     "pid": 2833091,
     "name": "java",
     "cpu": 76,
     "rss_gb": 0.3,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /mnt/nvme0/dev/github.com/sparq"
+    "cmd": ""
    },
    {
     "pid": 2833961,
     "name": "java",
     "cpu": 71,
     "rss_gb": 0.2,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java --add-opens=java.base/java.nio=ALL-U"
+    "cmd": ""
    },
    {
     "pid": 2832196,
     "name": "java",
     "cpu": 68,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -classpath /mnt/nvme0/dev/github.com"
+    "cmd": ""
    },
    {
     "pid": 2832410,
     "name": "bash",
     "cpu": 66,
     "rss_gb": 0.0,
-    "cmd": "bash /mnt/nvme0/dev/github.com/sparql-generate/kgc-bench-ceur/engines/jbang-0.14"
+    "cmd": ""
    },
    {
     "pid": 2832883,
     "name": "bash",
     "cpu": 54,
     "rss_gb": 0.0,
-    "cmd": "bash /mnt/nvme0/dev/github.com/sparql-generate/kgc-bench-ceur/engines/jbang-0.14"
+    "cmd": ""
    },
    {
     "pid": 9954,
     "name": "code",
     "cpu": 45,
     "rss_gb": 0.2,
-    "cmd": "/usr/share/code/code --type=gpu-process --ozone-platform=x11 --crashpad-handler-"
+    "cmd": ""
    },
    {
     "pid": 1979939,
     "name": "code",
     "cpu": 28,
     "rss_gb": 0.2,
-    "cmd": "/usr/share/code/code --type=renderer --crashpad-handler-pid=9937 --enable-crash-"
+    "cmd": ""
    },
    {
     "pid": 7886,
     "name": "gnome-shell",
     "cpu": 23,
     "rss_gb": 0.3,
-    "cmd": "/usr/bin/gnome-shell"
+    "cmd": ""
    },
    {
     "pid": 7611,
     "name": "Xorg",
     "cpu": 22,
     "rss_gb": 0.1,
-    "cmd": "/usr/lib/xorg/Xorg vt2 -displayfd 3 -auth /run/user/1001/gdm/Xauthority -noliste"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -1589,21 +1589,21 @@
     "name": "java",
     "cpu": 542,
     "rss_gb": 0.3,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /mnt/nvme0/dev/github.com/sparq"
+    "cmd": ""
    },
    {
     "pid": 2891766,
     "name": "python",
     "cpu": 139,
     "rss_gb": 1.0,
-    "cmd": "/home/lefrancois/.venvs/pysg/bin/python -m sparql_generate.cli -d /tmp/claude-10"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.7,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -1644,14 +1644,14 @@
     "name": "python",
     "cpu": 245,
     "rss_gb": 0.4,
-    "cmd": "/home/lefrancois/.venvs/pysg/bin/python -m sparql_generate.cli -d /tmp/claude-10"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.7,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -1692,14 +1692,14 @@
     "name": "grep",
     "cpu": 100,
     "rss_gb": 0.0,
-    "cmd": "grep -vc ^@\\|^[[:space:]]*$ /mnt/nvme0/dev/github.com/sparql-generate/kgc-bench-"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 1,
     "rss_gb": 1.7,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -1740,7 +1740,7 @@
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.1,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -1781,7 +1781,7 @@
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.1,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -1822,7 +1822,7 @@
     "name": "java",
     "cpu": 1,
     "rss_gb": 1.1,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -1863,14 +1863,14 @@
     "name": "python3",
     "cpu": 86,
     "rss_gb": 0.0,
-    "cmd": "python3 -I harness/ntnormalise.py"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.1,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -1911,14 +1911,14 @@
     "name": "python3",
     "cpu": 84,
     "rss_gb": 0.0,
-    "cmd": "python3 -I harness/ntnormalise.py"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.1,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -1959,14 +1959,14 @@
     "name": "python3",
     "cpu": 97,
     "rss_gb": 0.0,
-    "cmd": "python3 -I harness/ntnormalise.py"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.1,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -2007,7 +2007,7 @@
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.1,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -2048,14 +2048,14 @@
     "name": "python3",
     "cpu": 96,
     "rss_gb": 0.0,
-    "cmd": "python3 -I harness/ntnormalise.py"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.1,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -2096,7 +2096,7 @@
     "name": "code",
     "cpu": 28,
     "rss_gb": 0.8,
-    "cmd": "/usr/share/code/code --type=renderer --crashpad-handler-pid=9937 --enable-crash-"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -2137,7 +2137,7 @@
     "name": "code",
     "cpu": 50,
     "rss_gb": 0.5,
-    "cmd": "/usr/share/code/code --type=renderer --crashpad-handler-pid=9937 --enable-crash-"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -2178,7 +2178,7 @@
     "name": "code",
     "cpu": 42,
     "rss_gb": 0.5,
-    "cmd": "/usr/share/code/code --type=renderer --crashpad-handler-pid=9937 --enable-crash-"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -2252,28 +2252,28 @@
     "name": "hurukai",
     "cpu": 112,
     "rss_gb": 0.1,
-    "cmd": "/opt/hurukai-agent/bin/hurukai --hierarchical-root-dir=/opt/hurukai-agent/"
+    "cmd": ""
    },
    {
     "pid": 3610119,
     "name": "aiclustering",
     "cpu": 100,
     "rss_gb": 0.6,
-    "cmd": "/home/lefrancois/dev/none/ai-clustering/.venv/bin/python3.12 .venv/bin/aicluster"
+    "cmd": ""
    },
    {
     "pid": 3610631,
     "name": "find",
     "cpu": 100,
     "rss_gb": 0.0,
-    "cmd": "find /home/lefrancois /mnt/nvme0/dev -name .git -printf %h\nn -prune -o ( -name n"
+    "cmd": ""
    },
    {
     "pid": 10007,
     "name": "code",
     "cpu": 47,
     "rss_gb": 0.5,
-    "cmd": "/usr/share/code/code --type=renderer --crashpad-handler-pid=9937 --enable-crash-"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -2314,14 +2314,14 @@
     "name": "hurukai",
     "cpu": 60,
     "rss_gb": 0.1,
-    "cmd": "/opt/hurukai-agent/bin/hurukai --hierarchical-root-dir=/opt/hurukai-agent/"
+    "cmd": ""
    },
    {
     "pid": 11179,
     "name": "code",
     "cpu": 44,
     "rss_gb": 0.5,
-    "cmd": "/usr/share/code/code --type=renderer --crashpad-handler-pid=9937 --enable-crash-"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -2362,7 +2362,7 @@
     "name": "code",
     "cpu": 0,
     "rss_gb": 1.2,
-    "cmd": "/usr/share/code/code /home/lefrancois/.vscode/extensions/ms-python.vscode-pylanc"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -2403,7 +2403,7 @@
     "name": "code",
     "cpu": 0,
     "rss_gb": 1.2,
-    "cmd": "/usr/share/code/code /home/lefrancois/.vscode/extensions/ms-python.vscode-pylanc"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -2444,7 +2444,7 @@
     "name": "code",
     "cpu": 1,
     "rss_gb": 1.2,
-    "cmd": "/usr/share/code/code /home/lefrancois/.vscode/extensions/ms-python.vscode-pylanc"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",

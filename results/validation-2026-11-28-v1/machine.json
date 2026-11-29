@@ -22,14 +22,14 @@
     "name": "python3",
     "cpu": 100,
     "rss_gb": 0.0,
-    "cmd": "python3 -I scripts/gtfs_france.py stats"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -70,14 +70,14 @@
     "name": "python3",
     "cpu": 100,
     "rss_gb": 0.0,
-    "cmd": "python3 -I scripts/gtfs_france_facts.py"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -118,7 +118,7 @@
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -159,7 +159,7 @@
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -200,7 +200,7 @@
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -241,14 +241,14 @@
     "name": "java",
     "cpu": 474,
     "rss_gb": 0.2,
-    "cmd": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /mnt/nvme0/dev/github.com/sparq"
+    "cmd": ""
    },
    {
     "pid": 5682,
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
@@ -289,7 +289,7 @@
     "name": "java",
     "cpu": 0,
     "rss_gb": 1.9,
-    "cmd": "/opt/java/openjdk/bin/java --add-exports jdk.management.agent/jdk.internal.agent"
+    "cmd": ""
    }
   ],
   "cpus_allowed": "all",
