@@ -1,0 +1,68 @@
+# The results site of GTFS France on GitHub Pages: the directory site/ of the repository.
+# The workflow rebuilds site/ from results/ and snapshot/ (scripts/build_site.py), so that a push of
+# new CSV files is enough, then deploys it. The committed site/ is the site as served; the workflow
+# warns when the committed copy differs from the rebuilt one (rebuild it with
+# `python3 scripts/build_site.py` and commit it).
+#
+# Repository settings: Pages, "Build and deployment", source "GitHub Actions".
+# Action versions are pinned to release tags; pinning them to commit hashes is stricter.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "results/**"
+      - "snapshot/**"
+      - "maps/**"
+      - "site/**"
+      - "scripts/build_site.py"
+      - "scripts/site_model.py"
+      - "scripts/site_figures.py"
+      - "scripts/site_assets/**"
+      - "CITATION.cff"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-python@v5.3.0
+        with:
+          python-version: "3.12"
+      - name: Install matplotlib
+        run: python -m pip install --disable-pip-version-check "matplotlib==3.11.2"
+      - name: Build the site from the results
+        run: python scripts/build_site.py --out site
+      - name: Compare with the committed site
+        run: |
+          # pages and data only: the figures depend on the fonts of the machine that draws them
+          if ! git diff --quiet -- 'site/*.html' 'site/campaigns' 'site/data'; then
+            echo "::warning::the pages of site/ as committed differ from those rebuilt from the results; the rebuilt ones are deployed"
+            git diff --stat -- 'site/*.html' 'site/campaigns' 'site/data' | tail -n 20
+          fi
+      - uses: actions/configure-pages@v5.0.0
+      - uses: actions/upload-pages-artifact@v3.0.1
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4.0.5

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · GTFS France</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site"><div class="wrap"><a class="brand" href="index.html">GTFS France</a><nav aria-label="Site"><ul><li><a href="index.html" aria-current="page">Overview</a></li><li><a href="results.html">Results</a></li><li><a href="engines.html">Engines</a></li><li><a href="campaigns.html">Campaigns</a></li><li><a href="submit.html">Submit an engine</a></li></ul></nav></div></header>
+<main id="main" class="wrap">
+
+<h1>GTFS France: real transport feeds for knowledge graph construction</h1>
+<p>GTFS France is a benchmark of knowledge graph construction built from the real GTFS feeds of the French National Access
+Point for transport data, <a href="https://transport.data.gouv.fr">transport.data.gouv.fr</a>. Its tables, columns and
+official RML mapping are those of <a href="https://github.com/oeg-upm/gtfs-bench">GTFS-Madrid-Bench</a>, so that the two can
+be compared; its data are hundreds of real feeds as published, in place of N copies of one feed, with ten challenges (C1 to
+C10) that the real feeds raise.</p>
+<p class="notice"><strong>Status: provisional.</strong> Snapshot of the catalogue of 2026-11-28. The results come from runs on a
+shared workstation (campaign 2026-11-28); the campaign of the dedicated server will replace them, then one campaign each
+quarter.</p>
+<ul>
+<li><a href="results.html">Results</a>: every engine on every workload and level, with filters, a sortable table and figures.</li>
+<li><a href="engines.html">Engines</a>: the versions measured, the patches applied, the machine and the limits.</li>
+<li><a href="campaigns.html">Campaigns</a>: the history, one page per campaign.</li>
+<li><a href="submit.html">Submit an engine</a> or a new version of an engine.</li>
+</ul>
+<h2 id="scales">The scales</h2>
+<p>Three series: the rail core, ten cities and the whole territory (levels ordered by the triples of the official mapping),
+and the k smallest regional or urban feeds with shapes. Rows and megabytes: the normalised tables of the scale. Triples:
+distinct triples of the official mapping (reference engine), when a run finished. Madrid-equivalent: the scale of
+GTFS-Madrid-Bench with as many triples (395,953 triples per unit).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Series</th><th class="num">Level</th><th>Name</th><th class="num">Feeds</th><th class="num">Rows</th><th class="num">MB</th><th class="num">Triples</th><th class="num">Madrid-equivalent</th></tr></thead>
+<tbody><tr><td>cities</td><td class="num">1</td><td><code>gtfs-bastia</code><br><span class="small muted">Bastia (Via Bastia)</span></td><td class="num">1</td><td class="num">42,885</td><td class="num">3.1</td><td class="num">292,797</td><td class="num">×0.7</td></tr><tr><td>cities</td><td class="num">2</td><td><code>gtfs-niort</code><br><span class="small muted">Niort (Tanlib)</span></td><td class="num">1</td><td class="num">131,600</td><td class="num">11.9</td><td class="num">927,767</td><td class="num">×2.3</td></tr><tr><td>cities</td><td class="num">3</td><td><code>gtfs-saint-etienne</code><br><span class="small muted">Saint-Étienne (STAS)</span></td><td class="num">1</td><td class="num">863,157</td><td class="num">39.2</td><td class="num">5,903,489</td><td class="num">×14.9</td></tr><tr><td>cities</td><td class="num">4</td><td><code>gtfs-lille</code><br><span class="small muted">Lille (Ilévia)</span></td><td class="num">1</td><td class="num">1,675,362</td><td class="num">67.1</td><td class="num">–</td><td class="num">–</td></tr><tr><td>cities</td><td class="num">5</td><td><code>gtfs-toulouse</code><br><span class="small muted">Toulouse (Tisséo)</span></td><td class="num">1</td><td class="num">1,575,583</td><td class="num">91.0</td><td class="num">–</td><td class="num">–</td></tr><tr><td>cities</td><td class="num">6</td><td><code>gtfs-rennes</code><br><span class="small muted">Rennes (STAR)</span></td><td class="num">1</td><td class="num">2,505,052</td><td class="num">150.3</td><td class="num">–</td><td class="num">–</td></tr><tr><td>cities</td><td class="num">7</td><td><code>gtfs-lyon</code><br><span class="small muted">Lyon (TCL)</span></td><td class="num">1</td><td class="num">3,670,145</td><td class="num">212.6</td><td class="num">–</td><td class="num">–</td></tr><tr><td>cities</td><td class="num">8</td><td><code>gtfs-nantes</code><br><span class="small muted">Nantes (Naolib)</span></td><td class="num">1</td><td class="num">4,171,202</td><td class="num">517.6</td><td class="num">–</td><td class="num">–</td></tr><tr><td>cities</td><td class="num">9</td><td><code>gtfs-auvergne-rhone-alpes</code><br><span class="small muted">Auvergne-Rhône-Alpes (regional aggregate)</span></td><td class="num">1</td><td class="num">9,604,878</td><td class="num">605.4</td><td class="num">60,370,136</td><td class="num">×152</td></tr><tr><td>cities</td><td class="num">10</td><td><code>gtfs-paris</code><br><span class="small muted">Paris (Île-de-France Mobilités)</span></td><td class="num">1</td><td class="num">16,020,951</td><td class="num">1,085.6</td><td class="num">–</td><td class="num">–</td></tr><tr><td>cities</td><td class="num">11</td><td><code>gtfs-france-territory</code><br><span class="small muted">the whole territory (T1)</span></td><td class="num">420</td><td class="num">115,746,958</td><td class="num">7,289.1</td><td class="num">–</td><td class="num">–</td></tr><tr><td>k feeds</td><td class="num">10</td><td><code>gtfs-france-k10</code><br><span class="small muted">the 10 smallest candidates (uncompressed size)</span></td><td class="num">10</td><td class="num">4,104</td><td class="num">0.2</td><td class="num">28,187</td><td class="num">×0.1</td></tr><tr><td>k feeds</td><td class="num">50</td><td><code>gtfs-france-k50</code><br><span class="small muted">the 50 smallest candidates (uncompressed size)</span></td><td class="num">50</td><td class="num">137,799</td><td class="num">7.7</td><td class="num">849,439</td><td class="num">×2.1</td></tr><tr><td>k feeds</td><td class="num">100</td><td><code>gtfs-france-k100</code><br><span class="small muted">the 100 smallest candidates (uncompressed size)</span></td><td class="num">100</td><td class="num">668,624</td><td class="num">37.8</td><td class="num">4,201,046</td><td class="num">×10.6</td></tr><tr><td>rail core</td><td class="num">3</td><td><code>gtfs-france-rail</code><br><span class="small muted">the rail core</span></td><td class="num">3</td><td class="num">1,567,277</td><td class="num">167.9</td><td class="num">11,275,586</td><td class="num">×28.5</td></tr></tbody></table></div>
+<h2 id="maps">Maps</h2>
+<figure class="maps"><a href="maps/scales-cities.png"><img src="maps/scales-cities.png" alt="Map of metropolitan France with the cities series: each city in a magnifying circle at its own scale, the rail core and the regional aggregate of Auvergne-Rhône-Alpes." loading="lazy"></a><figcaption>The cities series (levels 1 to 8 and 10), each city in a magnifying circle at its own scale, drawn from the shapes of its feed; the rail core (3) on the tracks, and the regional aggregate of Auvergne-Rhône-Alpes (9).</figcaption></figure><figure class="maps"><a href="maps/scales-cities-coaches.png"><img src="maps/scales-cities-coaches.png" alt="The same map, with the coaches of the rail core drawn on the roads." loading="lazy"></a><figcaption>The same map with the coaches of the rail core, routed on the roads of ROUTE 500 (IGN).</figcaption></figure><figure class="maps"><a href="maps/scales-territory.png"><img src="maps/scales-territory.png" alt="Map of every stop of the whole territory and of the k series, with the overseas feeds in insets." loading="lazy"></a><figcaption>The whole territory (11), every stop of its feeds, and the k series by tier of size; the overseas feeds in insets.</figcaption></figure>
+<p class="small muted">The maps are produced works of the feeds of transport.data.gouv.fr (snapshot of 2026-11-28) under the ODbL, the
+Licence Ouverte or the Licence Mobilités, and of the other sources listed in the
+<a href="https://github.com/sparql-generate/gtfs-france#maps">README</a> (SNCF Réseau, Train Nomade after OpenStreetMap, IGN, Natural Earth).</p>
+<h2 id="licences">Licences of the data</h2>
+<p>The code is under the Apache License 2.0. The feeds keep the licences of their producers (ODbL 1.0, Licence Ouverte 1.0 and
+2.0, Licence Mobilités), given per feed by <a href="https://github.com/sparql-generate/gtfs-france/blob/main/snapshot/manifest.csv">snapshot/manifest.csv</a>; the
+feeds under the Licence Mobilités are measured and never redistributed. The measurements are produced works of the feeds;
+the conditions are in <a href="https://github.com/sparql-generate/gtfs-france/blob/main/DATA-LICENCES.md">DATA-LICENCES.md</a>.</p>
+<h2 id="cite">How to cite</h2>
+<p>The repository has a <a href="https://github.com/sparql-generate/gtfs-france/blob/main/CITATION.cff">CITATION.cff</a>; in BibTeX:</p>
+<pre>@software{gtfs_france_2026,
+  author  = {Lefrançois, Maxime},
+  title   = {GTFS France: Real Transport Feeds and Ten Challenges for Knowledge Graph Construction with RML},
+  version = {0.1.0},
+  year    = {2026},
+  url     = {https://github.com/sparql-generate/gtfs-france},
+  license = {Apache-2.0}
+}</pre>
+<h2 id="submit">Submit an engine</h2>
+<p>Engine authors ask for a new engine or a new version through the <a href="https://github.com/sparql-generate/gtfs-france/issues/new?template=engine-submission.yml">engine submission form</a>; the
+maintainer measures the accepted submissions in the campaign of the next quarter. <a href="submit.html">How it works</a>.</p>
+
+</main>
+<footer><div class="wrap">GTFS France, a knowledge graph construction benchmark on the real feeds of <a href="https://transport.data.gouv.fr">transport.data.gouv.fr</a>. Code: Apache-2.0. Data: the licences of their producers (<a href="https://github.com/sparql-generate/gtfs-france/blob/main/DATA-LICENCES.md">DATA-LICENCES.md</a>). Source of this site: <a href="https://github.com/sparql-generate/gtfs-france">the repository</a>, <code>scripts/build_site.py</code>.</div></footer>
+</body>
+</html>

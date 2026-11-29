@@ -53,7 +53,9 @@ the data (about 25 GB once built) on another file system.
 | `results/` | the `perf.csv` of the runs of GTFS France |
 | `maps/` | maps of the scales (`gtfs_france/maps.py`) |
 | `scripts/runs.sh` | the engines one at a time, with their patches (`scripts/patched_runs.sh` of kgc-bench) |
-| `tests/` | tests of the package |
+| `tests/` | tests of the package, of the site and of the quarterly cycle |
+| `site/` | the results site, served by GitHub Pages: built from `results/`, `snapshot/` and `maps/` by `scripts/build_site.py` (`scripts/site_model.py`, `scripts/site_figures.py`, `scripts/site_assets/`) |
+| `MAINTENANCE.md`, `scripts/quarterly.py`, `scripts/campaign.sh`, `scripts/campaign-plan.tsv`, `submissions/` | the quarterly cycle: submissions of engines, incremental campaigns on the dedicated server, publication |
 
 The data are **not** in git (`data/` is ignored). `python3 -m gtfs_france.snapshot` rebuilds
 them under `data/`. The base mapping is that of GTFS-Madrid-Bench (Apache-2.0), read from the
@@ -257,6 +259,19 @@ snapshot (Zenodo) are in [DATA-LICENCES.md](DATA-LICENCES.md).
 | `gtfs-france-cities-fn-subject`, controls `-fn-subject0`, `-nojoin` | C9: a function in a subject map |
 | `gtfs-france-cities-raw` | C10: the raw codes of real feeds (RML-FNML) |
 | `gtfs_france/expected.py` | C1 to C3, which no RML mapping expresses: their expected outputs |
+
+## Results site and maintenance
+
+The site in `site/` lists every run, with filters by challenge, engine, version, level, status and
+campaign, the figures and the maps; it is rebuilt from the CSV files of `results/` by
+`python3 scripts/build_site.py` (matplotlib), and deployed by `.github/workflows/pages.yml`. To
+preview it locally: `python3 -m http.server -d site 8000`, then <http://localhost:8000/>.
+
+Engine authors submit a new engine or a new version with the
+[engine submission form](.github/ISSUE_TEMPLATE/engine-submission.yml); the maintainer measures
+the accepted ones every quarter (cut-off dates 1 March, 1 June, 1 September, 1 December), under the rules of
+[MAINTENANCE.md](MAINTENANCE.md); [CONTRIBUTING.md](CONTRIBUTING.md) lists the other ways
+to contribute.
 
 ## Design notes
 

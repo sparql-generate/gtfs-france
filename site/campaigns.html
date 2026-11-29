@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campaigns · GTFS France</title>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site"><div class="wrap"><a class="brand" href="index.html">GTFS France</a><nav aria-label="Site"><ul><li><a href="index.html">Overview</a></li><li><a href="results.html">Results</a></li><li><a href="engines.html">Engines</a></li><li><a href="campaigns.html" aria-current="page">Campaigns</a></li><li><a href="submit.html">Submit an engine</a></li></ul></nav></div></header>
+<main id="main" class="wrap">
+
+<h1>Campaigns</h1>
+<p class="notice"><strong>Provisional numbers.</strong> The runs listed here were made on a shared workstation, one run per configuration; the campaign of the dedicated server replaces them. Do not cite them as final.</p>
+<p>One campaign each quarter, after the cut-off dates of 1 March, 1 June, 1 September and 1 December, in
+<code>results/&lt;YYYY-Qn&gt;/</code>; the runs before the quarterly cycle are grouped by their date. When the measurement
+context (machine, data snapshot, harness, campaign plan) is unchanged, a campaign measures only the new engines and versions
+and carries the other rows forward; otherwise it measures everything, for the reasons listed. The rules are in
+<a href="https://github.com/sparql-generate/gtfs-france/blob/main/MAINTENANCE.md">MAINTENANCE.md</a>.</p>
+<div class="table-wrap"><table><thead><tr><th>Campaign</th><th>Mode</th><th class="num">Rows measured</th><th class="num">Rows carried forward</th><th>Reasons for a full run</th></tr></thead>
+<tbody><tr><td><a href="campaigns/2026-11-28.html">2026-11-28</a> (latest)</td><td>provisional runs</td><td class="num">266</td><td class="num">0</td><td>–</td></tr></tbody></table></div>
+
+</main>
+<footer><div class="wrap">GTFS France, a knowledge graph construction benchmark on the real feeds of <a href="https://transport.data.gouv.fr">transport.data.gouv.fr</a>. Code: Apache-2.0. Data: the licences of their producers (<a href="https://github.com/sparql-generate/gtfs-france/blob/main/DATA-LICENCES.md">DATA-LICENCES.md</a>). Source of this site: <a href="https://github.com/sparql-generate/gtfs-france">the repository</a>, <code>scripts/build_site.py</code>.</div></footer>
+</body>
+</html>
