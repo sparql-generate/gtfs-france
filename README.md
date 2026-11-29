@@ -108,14 +108,21 @@ already cited do not change.
 | `cities` | 1 | `gtfs-bastia` | Bastia (Via Bastia) |
 | `cities` | 2 | `gtfs-niort` | Niort (Tanlib) |
 | `cities` | 3 | `gtfs-saint-etienne` | Saint-Étienne (STAS) |
-| `cities` | 4 | `gtfs-toulouse` | Toulouse (Tisséo) |
-| `cities` | 5 | `gtfs-lille` | Lille (Ilévia) |
+| `cities` | 4 | `gtfs-lille` | Lille (Ilévia) |
+| `cities` | 5 | `gtfs-toulouse` | Toulouse (Tisséo) |
 | `cities` | 6 | `gtfs-rennes` | Rennes (STAR) |
 | `cities` | 7 | `gtfs-lyon` | Lyon (TCL, Licence Mobilités) |
 | `cities` | 8 | `gtfs-nantes` | Nantes (Naolib) |
-| `cities` | 9 | `gtfs-paris` | Paris (Île-de-France Mobilités, Licence Mobilités) |
-| `cities` | 10 | `gtfs-auvergne-rhone-alpes` | the regional aggregate of Auvergne-Rhône-Alpes |
+| `cities` | 9 | `gtfs-auvergne-rhone-alpes` | the regional aggregate of Auvergne-Rhône-Alpes |
+| `cities` | 10 | `gtfs-paris` | Paris (Île-de-France Mobilités, Licence Mobilités) |
 | `cities` | 11 | `gtfs-france-territory` | the whole territory (rule T1, 420 feeds) |
+
+The levels of the cities follow the number of triples generated with the official mapping (the
+sizes of the normalised tables are in the same order): Lille
+(11.86 M) and Toulouse (12.12 M) are 2 % apart, and the regional aggregate of
+Auvergne-Rhône-Alpes (60 M) comes before Paris (118 M). For the challenges on shapes (C5, C7),
+the aggregate, with 8.2 M shape points against 3.5 M for Paris, weighs more: no single order
+fits every challenge.
 | `k` | 10, 50, 100 | `gtfs-france-k10`, `-k50`, `-k100` | the K smallest regional or urban feeds with shapes, by the uncompressed size of their archive: at K = 100, the volume of Saint-Étienne |
 
 **The whole territory (T1)**: every GTFS resource of the catalogue of 2026-11-28 (566
@@ -133,7 +140,7 @@ are not in the rail core (364); ordered by the uncompressed size of their archiv
 
 ### Maps
 
-![The cities series (1 to 9) in magnifying circles, the rail core (3) and the regional aggregate of Auvergne-Rhône-Alpes (10)](maps/scales-cities.png)
+![The cities series (1 to 8 and 10) in magnifying circles, the rail core (3) and the regional aggregate of Auvergne-Rhône-Alpes (9)](maps/scales-cities.png)
 
 The cities series, each city in a magnifying circle at its own scale, drawn from the shapes of
 its feed, with its rows of stop times and of shape points. Lille and Lyon have no shapes: for
@@ -150,7 +157,7 @@ that their operators publish, Licence Ouverte 2.0, fetched on 2026-11-28 by WFS 
 | Lyon | `sytral:tcl_sytral.tcllignetram_2_0_0` (tram) | idem, [Lignes de tramway du réseau TCL (v2)](https://data.grandlyon.com/portail/fr/jeux-de-donnees/lignes-tramway-reseau-transports-commun-lyonnais-v2/info) | `2c9dd817f2ab6b1dfc3f156207ca633182189bf470c29401aa38b77f2d682fc9` |
 | Lyon | `sytral:tcl_sytral.tcllignemf_2_0_0` (metro and funiculars, fetched at 19:25) | idem, [Lignes de métro et funiculaire du réseau TCL (v2)](https://data.grandlyon.com/portail/fr/jeux-de-donnees/lignes-metro-funiculaire-reseau-transports-commun-lyonnais-v2/info) | `57aa82e59bd33d008ffbcaefd05883cc83533d5be5fdfc070a0a8e35f6cabb93` |
 
-Then, the regional aggregate of Auvergne-Rhône-Alpes (10), drawn in
+Then, the regional aggregate of Auvergne-Rhône-Alpes (9), drawn in
 place from its shapes; and the rail core (3), which has no shapes. Its rail trips are laid on
 the tracks, pair of consecutive stations by pair, and the width of a track is the number of
 trips that pass on it (1-49, 50-199, 200-799, 800 and more):
