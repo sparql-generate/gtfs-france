@@ -286,8 +286,10 @@ catalogue was taken on %(date)s.</p>
 <h2 id="scales">The scales</h2>
 <p>In the table, the rows and megabytes are those of the normalised tables of the scale, and the triples are the distinct
 triples of the official mapping when a run of the reference engine finished. The Madrid-equivalent scale is the scale of
-GTFS-Madrid-Bench with as many triples, at %(madrid)s triples per unit. The inhabitants are those of the territories that
-the transport authorities of the feeds serve, and they read n/a until their source is added.</p>
+GTFS-Madrid-Bench with as many triples, at %(madrid)s triples per unit. The inhabitants are those of the territories of
+the transport authorities that own the feeds, from the base of the transport authorities of Cerema on 1 January 2026,
+and each authority is counted once in a scale. Only the feeds of transport authorities have inhabitants, so a scale with
+a feed of the State or of a region, such as the national rail feeds of the rail core, reads n/a.</p>
 <div class="table-wrap"><table class="sortable">
 <thead><tr>%(th)s</tr></thead>
 <tbody>%(trs)s</tbody></table></div>
@@ -296,7 +298,11 @@ the transport authorities of the feeds serve, and they read n/a until their sour
 %(interactive)s
 <p class="small muted">The maps are produced works of the feeds of transport.data.gouv.fr, made available under the ODbL, the
 Licence Ouverte or the Licence Mobilités, and of the other sources that the <a href="%(repo)s#maps">README</a> lists:
-SNCF Réseau, Train Nomade after OpenStreetMap, IGN and Natural Earth.</p>
+SNCF Réseau, Train Nomade after OpenStreetMap, IGN and Natural Earth. The inhabitants come from Cerema,
+<a href="https://www.data.gouv.fr/datasets/liste-et-composition-des-autorites-organisatrices-de-la-mobilite-aom">Liste et
+composition des autorités organisatrices de la mobilité</a>, edition of 1 January 2026, under the ODbL, and
+<code>snapshot/population.csv</code>, which is derived from it, is under the ODbL too. The background of the interactive
+map is © OpenStreetMap contributors.</p>
 <h2 id="feeds">What the real feeds have</h2>
 %(feeds)s
 <h2 id="licences">Licences of the data</h2>

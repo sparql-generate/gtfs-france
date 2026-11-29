@@ -30,6 +30,18 @@ is kept next to the earlier ones, under its date; the scales keep their stable n
 added later takes a new level. A new snapshot changes the measurement context: the campaign of
 that quarter is a full run.
 
+**Inhabitants.** Once a year, when Cerema publishes the base of the transport authorities on
+1 January of the year (« Liste et composition des AOM », data.gouv.fr, ODbL; the edition of
+2026 came out in July), the maintainer downloads it into `data/manual/` (not in git), runs
+`python3 scripts/population.py data/manual/base-rt-<year>.ods`, writes its URL, date and SHA-256
+in DATA-LICENCES.md, redraws the city maps (`python3 -m gtfs_france.maps --only cities`,
+`--only coaches`, `--only web`) and rebuilds the site. The inhabitants are not part of the
+measurement context: a new edition changes no run. Each yearly snapshot keeps its own
+`population.csv`, small and derived, with the edition of the base it comes from, so that the
+inhabitants published with an earlier snapshot stay as they were; the base itself is not copied
+into the repository, and it goes with the snapshot when the snapshot is deposited (Zenodo,
+under the ODbL).
+
 ## Submitting an engine or a new version
 
 1. **The authors** open an issue with the form

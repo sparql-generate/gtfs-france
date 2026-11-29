@@ -139,3 +139,18 @@ def test_traces_lines(tmp_path):
     path.write_text(json.dumps(f))
     lines = M.traces_lines([(str(path), True)])
     assert len(lines) == 2 and all(h for h, _ in lines)
+
+
+def test_choose_place_and_overlaps():
+    """The label of a city goes to the first free side of its circle, and two blocks that meet are
+    reported."""
+    from shapely.geometry import box
+    frame = box(0, 0, 100, 100)
+    taken = box(60, 40, 80, 60)                       # another label, right of the circle
+    cands = [("right", box(55, 45, 75, 55)), ("left", box(5, 45, 25, 55)), ("above", box(30, 90, 50, 110))]
+    assert M.choose_place(cands, taken, frame)[0] == "left"
+    assert M.choose_place([cands[0], cands[2]], taken, frame) is None    # one meets, one leaves the frame
+    assert M.overlaps([box(0, 0, 10, 10), box(5, 5, 15, 15), box(50, 50, 60, 60)]) == [(0, 1)]
+    assert M.overlaps([box(0, 0, 10, 10)], [box(9, 9, 20, 20)]) == [(0, "other 0")]
+    with pytest.raises(AssertionError):
+        M.check_overlaps([box(0, 0, 10, 10), box(5, 5, 15, 15)], [])

@@ -568,13 +568,24 @@ def population(root=ROOT):
     if os.path.exists(p):
         for r in read_csv(p):
             if r.get("population"):
-                out[r["feed"]] = (int(float(r["population"])), r.get("source", ""))
+                sirens = (r.get("sirens") or "").split()
+                pops = [int(float(x)) for x in (r.get("populations") or "").split()]
+                by_siren = dict(zip(sirens, pops)) if len(pops) == len(sirens) and sirens else {}
+                out[r["feed"]] = (int(float(r["population"])), r.get("source", ""), by_siren)
     return out
 
 
 def scale_population(pop, feeds):
-    """The population of a scale: the sum over its feeds, or None when one is unknown."""
+    """The population of a scale, or None when a feed of it is unknown: each transport authority
+    counted once, so that two feeds of one authority (a bus and a tram feed, a region and its
+    aggregate) do not count its inhabitants twice; the sum over the feeds when a feed has no
+    population per authority."""
     vals = [pop.get(f) for f in feeds]
     if not vals or any(v is None for v in vals):
         return None
+    if all(len(v) > 2 and v[2] for v in vals):
+        union = {}
+        for v in vals:
+            union.update(v[2])
+        return sum(union.values())
     return sum(v[0] for v in vals)

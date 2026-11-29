@@ -51,3 +51,39 @@ def test_owners_from_the_catalogue():
     owned = P.owners()
     if owned:                                   # the records of the snapshot are in the repository
         assert any(owned.values())
+
+
+# The header row and two data rows of the sheet RT_2026_AOM of base-rt-2026.ods (Cerema, ODbL),
+# as they are, with the double space and the typographic apostrophes of the real headers.
+REAL_HEADER = ["N° SIREN AOM", "Nom de l’AOM", "Commune principale De l’AOM", "N° SIREN Groupement", "Département",
+               "Région", "Code INSEE Region", "Forme juridique De l’AOM", "Bassin de mobilité", "Nombre de membre De l’AOM",
+               "Nombre de commune De l’AOM", "Population totale de  L’AOM 2026 (DGCL)", "Surface (km²)", "Lien Banatic",
+               "Id réseau", "Adresse mail", "Offres sur le territoire de l’AOM", "Offres sur le territoire de l’AOM",
+               "VM_Taux_max", "Plan de mobilité"]
+REAL_ROWS = [["200000438", "CC du Pays de Pontchâteau St-Gildas-des-Bois", "Pontchâteau", "200000438", "44 - Loire-Atlantique",
+              "Pays de la Loire", "52", "CC", "PDL-Nord Ouest Atlantique", "9", "9", "37415", "333,20", "Voir la fiche", "1258",
+              "", "", "Voir les offres", "", "PDMS En cours d'élaboration"],
+             ["200000545", "CC des Portes de Romilly sur Seine", "Romilly-sur-Seine", "200000545", "10 - Aube", "Grand Est",
+              "44", "CC", "GE-Sud Champagne", "6", "6", "19206", "106,71", "Voir la fiche", "445", "", "", "Voir les offres",
+              "", "PDM Approuvé"]]
+
+
+def ods_of(sheets):
+    from xml.sax.saxutils import escape
+
+    def row(cells):
+        return "<table:table-row>%s</table:table-row>" % "".join(
+            "<table:table-cell><text:p>%s</text:p></table:table-cell>" % escape(c) if c else "<table:table-cell/>" for c in cells)
+    tables = "".join('<table:table table:name="%s">%s</table:table>' % (n, "".join(row(r) for r in rows)) for n, rows in sheets)
+    return CONTENT.split("<office:spreadsheet>")[0] + "<office:spreadsheet>" + tables + "</office:spreadsheet></office:body></office:document-content>"
+
+
+def test_real_headers(tmp_path):
+    ods = tmp_path / "base-rt-2026.ods"
+    with zipfile.ZipFile(ods, "w") as z:
+        z.writestr("mimetype", "application/vnd.oasis.opendocument.spreadsheet")
+        z.writestr("content.xml", ods_of([("RT_2026_AOM", [REAL_HEADER] + REAL_ROWS),
+                                          ("RT_2026_composition_communale", [["N° SIREN commune", "Population municipale"]])]))
+    auth = P.authorities(P.ods_sheets(str(ods)))
+    assert auth == {"200000438": ("CC du Pays de Pontchâteau St-Gildas-des-Bois", 37415),
+                    "200000545": ("CC des Portes de Romilly sur Seine", 19206)}

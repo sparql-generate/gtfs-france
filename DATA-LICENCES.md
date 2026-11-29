@@ -43,3 +43,26 @@ the licence of each one, and `publisher` and `page_url` its producer and its pag
 This section records our reading of the two licences, to be checked by the depositor; the
 licence texts are at <https://opendatacommons.org/licenses/odbl/1-0/> and
 <https://www.etalab.gouv.fr/licence-ouverte-open-licence/>.
+
+## The inhabitants of the networks (Cerema, ODbL)
+
+The inhabitants that each network serves come from the base of the transport authorities of
+Cerema:
+
+- **Source**: Cerema, « Liste et composition des Autorités Organisatrices de la Mobilité (AOM) »,
+  <https://www.data.gouv.fr/datasets/liste-et-composition-des-autorites-organisatrices-de-la-mobilite-aom>;
+- **file**: « Liste et composition des AOM au 1/1/26 » (situation on 1 January 2026, resource
+  `20260716-092939`), `base-rt-2026.ods`,
+  <https://static.data.gouv.fr/resources/liste-et-composition-des-autorites-organisatrices-de-la-mobilite-aom/20260716-092939/base-rt-2026.ods>,
+  6,255,273 bytes, SHA-256 `b399fe7b8c8948f4f4d19bce452760b55084b56450daf2b4bd8431c099507711`;
+- **licence**: Open Database License (ODbL 1.0);
+- **what is used**: the sheet `RT_2026_AOM`, its columns « N° SIREN AOM », « Nom de l'AOM » and
+  « Population totale de l'AOM 2026 (DGCL) ».
+
+The file itself is not in the repository (`data/manual/`, ignored). What is derived from it is
+under the ODbL, with this attribution: `snapshot/population.csv` (the inhabitants per feed, a
+derived database, written by `scripts/population.py`), and, as produced works, the inhabitants
+on the maps (`maps/scales-cities*.png`) and on the site (the scales table and the popups of the
+interactive map). A feed gets the inhabitants of the transport authorities that own its
+dataset, each authority counted once in a scale; the feeds owned by the State or the regions
+(the national rail feeds) get none.

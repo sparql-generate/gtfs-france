@@ -798,6 +798,91 @@ def place_labels(fig, ax, world, extent, avoid):
             taken = taken.union(_text_box(fig, ax, t))
 
 
+# ---------------------------------------------------------------- labels of the cities
+
+SIDES = ("right", "left", "above", "below")
+
+
+def label_anchor(side, px, py, r):
+    """(x, y, ha) of the first line of the label block of a circle at (px, py) of radius r."""
+    gap, line = 14 * KM, 25 * KM
+    if side == "below":
+        return px, py - r - gap - 6 * KM, "center"
+    if side == "above":
+        return px, py + r + gap + 1.8 * line + 2 * KM, "center"
+    if side == "left":
+        return px - r - gap, py + 8 * KM, "right"
+    return px + r + gap, py + 8 * KM, "left"
+
+
+def choose_place(candidates, taken, frame):
+    """The first candidate (side, box) whose box lies inside the frame and meets nothing taken;
+    None when every candidate collides."""
+    for side, b in candidates:
+        if frame.contains(b) and not b.intersects(taken):
+            return side, b
+    return None
+
+
+def place_city_labels(fig, ax, labels, avoid, extent):
+    """The label block of every city (name, network, inhabitants, size), on the side of its circle
+    that it prefers when the block meets no other block, circle, leader, legend or text there, else
+    on the first free side. Returns the boxes of the blocks."""
+    x0, x1, y0, y1 = extent
+    frame = box(x0 + 4 * KM, y0 + 4 * KM, x1 - 4 * KM, y1 - 4 * KM)
+    fig.canvas.draw()
+    taken = shapely.union_all(list(avoid) + [_text_box(fig, ax, t, pad=2 * KM) for t in ax.texts
+                                             if t.get_visible() and t.get_text().strip()])
+    blocks = []
+    for lab in labels:
+        sides = [lab["prefer"]] + [x for x in SIDES if x != lab["prefer"]]
+        tried = []
+        for side in sides:
+            arts = draw_label_block(ax, lab["lines"], *label_anchor(side, lab["px"], lab["py"], lab["r"]))
+            b = shapely.union_all([_text_box(fig, ax, t, pad=3 * KM) for t in arts])
+            tried.append((side, b, arts))
+            if choose_place([(side, b)], taken, frame):
+                break
+            for t in arts:
+                t.remove()
+        else:
+            side, b, arts = tried[0]       # no free side: the preferred one, which check_overlaps reports
+            arts = draw_label_block(ax, lab["lines"], *label_anchor(side, lab["px"], lab["py"], lab["r"]))
+        taken = taken.union(b)
+        blocks.append(b)
+    return blocks
+
+
+def draw_label_block(ax, lines, tx, ty, ha):
+    line = 25 * KM
+    name, sub, size = lines
+    return [ax.text(tx, ty, name, fontsize=8, fontweight="bold", color=LOUPE_EDGE, ha=ha, va="center", zorder=12,
+                    path_effects=HALO),
+            ax.text(tx, ty - line, sub, fontsize=5.8, color=INK, ha=ha, va="center", zorder=12, path_effects=HALO),
+            ax.text(tx, ty - 1.8 * line, size, fontsize=5.8, color=INK, ha=ha, va="center", zorder=12,
+                    path_effects=HALO)]
+
+
+def overlaps(blocks, others=()):
+    """The pairs (i, j) of label blocks that meet, and (i, 'other k') for a block that meets one of
+    the other shapes (circles, leaders)."""
+    out = []
+    for i, a in enumerate(blocks):
+        for j in range(i + 1, len(blocks)):
+            if a.intersects(blocks[j]):
+                out.append((i, j))
+        for k, o in enumerate(others):
+            if a.intersects(o):
+                out.append((i, "other %d" % k))
+    return out
+
+
+def check_overlaps(blocks, others):
+    bad = overlaps(blocks, others)
+    if bad:
+        raise AssertionError("label blocks of the cities overlap: %s" % bad)
+
+
 # ---------------------------------------------------------------- inhabitants (optional)
 
 POPULATION_SOURCE = ("Cerema, Liste et composition des autorités organisatrices de la mobilité "
@@ -872,7 +957,11 @@ def fig_cities(dpi, coaches=False):
             ha="right", va="center", zorder=12, path_effects=HALO)
     ax.text(cx - 34 * KM, cy - 95 * KM, spaced("AUVERGNE-RHÔNE-ALPES"), fontsize=6, color=REGION_TEXT,
             ha="left", va="center", zorder=12, path_effects=HALO)
-    ax.text(cx - 34 * KM, cy - 113 * KM, "regional aggregate (shapes)", fontsize=5.5,
+    ara_sub = "regional aggregate (shapes)"
+    ara_pop = population().get(region_scale(sc)[1]["feeds"])
+    if ara_pop:
+        ara_sub += " · %s inhabitants" % sig2(ara_pop)
+    ax.text(cx - 34 * KM, cy - 113 * KM, ara_sub, fontsize=5.5,
             style="italic", color=REGION_TEXT, ha="left", va="center", zorder=12, path_effects=HALO)
 
     # 3 (rail series): the rail core, on the tracks
@@ -880,7 +969,8 @@ def fig_cities(dpi, coaches=False):
     if coaches:
         draw_coaches(ax, sc[("rail", "3")]["feeds"].split())
 
-    # 1..8: the cities, magnified
+    # 1..8: the cities, magnified (their labels are placed once everything else is drawn)
+    labels = []
     for feed, spec in CITIES.items():
         k, row = city_scales(sc)[feed]
         lon, lat = spec["centre"]
@@ -920,24 +1010,8 @@ def fig_cities(dpi, coaches=False):
         pop = population().get(row["feeds"])
         if pop:
             sub += " · %s inhabitants" % sig2(pop)
-        size = size_line(row["feeds"])
-        pos = spec["label"]
-        gap = 14 * KM
-        line = 25 * KM            # from the name to the line below it
-        if pos == "below":
-            tx, ty, ha = px, py - r - gap - 6 * KM, "center"
-        elif pos == "above":
-            tx, ty, ha = px, py + r + gap + 1.8 * line + 2 * KM, "center"
-        elif pos == "left":
-            tx, ty, ha = px - r - gap, py + 8 * KM, "right"
-        else:
-            tx, ty, ha = px + r + gap, py + 8 * KM, "left"
-        ax.text(tx, ty, "%s  %s" % (k, city.upper()), fontsize=8, fontweight="bold",
-                color=LOUPE_EDGE, ha=ha, va="center", zorder=12, path_effects=HALO)
-        ax.text(tx, ty - line, sub, fontsize=5.8, color=INK, ha=ha, va="center",
-                zorder=12, path_effects=HALO)
-        ax.text(tx, ty - 1.8 * line, size, fontsize=5.8, color=INK, ha=ha, va="center",
-                zorder=12, path_effects=HALO)
+        labels.append(dict(lines=("%s  %s" % (k, city.upper()), sub, size_line(row["feeds"])),
+                           px=px, py=py, r=r, prefer=spec["label"]))
 
     # legend
     lx, ly = -280 * KM, 6215 * KM
@@ -972,7 +1046,9 @@ def fig_cities(dpi, coaches=False):
         sources += "\nInhabitants: %s." % POPULATION_SOURCE
     ax.text(1410 * KM, 5968 * KM, sources,
             fontsize=4.8, color="#6b6b6b", ha="right", va="bottom", zorder=20, linespacing=1.0)
-    place_labels(fig, ax, world, extent, avoid)
+    blocks = place_city_labels(fig, ax, labels, avoid[1:], extent)     # avoid[0] is the land of France
+    check_overlaps(blocks, avoid[1:])
+    place_labels(fig, ax, world, extent, avoid + blocks)
     out = os.path.join(OUT, "scales-cities-coaches.png" if coaches else "scales-cities.png")
     fig.savefig(out, dpi=dpi)
     plt.close(fig)

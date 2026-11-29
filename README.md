@@ -57,7 +57,7 @@ the data (about 25 GB once built) on another file system.
 | `site/` | the results site, served by GitHub Pages: built from `results/`, `snapshot/` and `maps/` by `scripts/build_site.py` (`scripts/site_model.py`, `scripts/site_figures.py`, `scripts/site_assets/` with Leaflet 1.9.4) |
 | `maps/web/` | the layers of the interactive map of the site, simplified GeoJSON (`python3 -m gtfs_france.maps --only web`) |
 | `results/madrid-*` | GTFS-Madrid-Bench on the same workstation: the reference of the Madrid fit of the main figure, not a campaign of GTFS France |
-| `scripts/population.py` | the inhabitants that each feed serves (`snapshot/population.csv`, optional), from the base of the transport authorities of Cerema |
+| `scripts/population.py`, `snapshot/population.csv` | the inhabitants that each feed serves, from the base of the transport authorities of Cerema (« Liste et composition des AOM au 1/1/26 », ODbL; attribution in [DATA-LICENCES.md](DATA-LICENCES.md)) |
 | `MAINTENANCE.md`, `scripts/quarterly.py`, `scripts/campaign.sh`, `scripts/campaign-plan.tsv`, `submissions/` | the quarterly cycle: submissions of engines, incremental campaigns on the dedicated server, publication |
 
 The data are **not** in git (`data/` is ignored). `python3 -m gtfs_france.snapshot` rebuilds
@@ -183,6 +183,10 @@ The same map with the coaches of the rail core (SNCF and Transilien, route type 
 passages between consecutive stops), routed by the shortest path on the roads of ROUTE 500
 (IGN, 2021, its last edition).
 
+The inhabitants in the circles are those of the territories of the transport authorities that
+own the feed, from the base of the transport authorities of Cerema on 1 January 2026 (ODbL;
+`scripts/population.py`, `snapshot/population.csv`).
+
 ![The whole territory (11) and the k series, with the overseas feeds in insets](maps/scales-territory.png)
 
 The whole territory (11), every stop of its feeds, and the k series, each feed at its stop
@@ -211,7 +215,7 @@ Mobilités (TCL), made available under the Licence Mobilités; of the line trace
 Métropole Européenne de Lille and of SYTRAL Mobilités (Licence Ouverte 2.0); of the « Fichier de formes des
 lignes du Réseau Ferré National » of SNCF Réseau (ODbL); and of the traces of Train Nomade
 (https://trainnomade.fr), after © the contributors of OpenStreetMap and the timetables of SNCF
-Voyageurs (ODbL). Roads: IGN ROUTE 500 (Licence Ouverte). Boundaries: IGN ADMIN EXPRESS
+Voyageurs (ODbL). Roads: IGN ROUTE 500 (Licence Ouverte). Inhabitants: Cerema, Liste et composition des AOM au 1/1/26 (ODbL). Boundaries: IGN ADMIN EXPRESS
 (Licence Ouverte, via [france-geojson](https://github.com/gregoiredavid/france-geojson)),
 Natural Earth (public domain).
 

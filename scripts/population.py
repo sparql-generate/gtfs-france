@@ -5,14 +5,19 @@
 
 BASE_RT.ods is the base of the transport authorities of Cerema, "Liste et composition des
 autorités organisatrices de la mobilité (AOM)" (data.gouv.fr, ODbL), downloaded by hand once the
-maintainer has approved it. Its list of authorities gives, for each one, its SIREN and the
-municipal population of its territory. The records of the catalogue of the snapshot
+maintainer has approved it (data/manual/, not in git; the 2026 edition is base-rt-2026.ods,
+SHA-256 b399fe7b8c8948f4f4d19bce452760b55084b56450daf2b4bd8431c099507711). Its sheet of the
+authorities (RT_2026_AOM) gives, for each one, its SIREN ("N° SIREN AOM") and the population of
+its territory ("Population totale de L'AOM 2026 (DGCL)", the total population that the DGCL
+uses; a municipal population column is taken when an edition has one). The records of the catalogue of the snapshot
 (snapshot/catalog/datasets-*.tar.xz) give the legal owners of each dataset, with the SIREN of
 each transport authority. A feed gets the sum of the populations of the authorities that own its
 dataset; a feed owned by regions or by the State (the rail core) gets none.
 
 Standard library only (the ODS file is a zip of XML). Writes feed, sirens, authorities,
-population, source.
+populations (one per SIREN, so that a set of feeds counts each authority once), population,
+source. snapshot/population.csv is a database derived from an ODbL database: it is under the
+ODbL, with the attribution of DATA-LICENCES.md.
 """
 import argparse
 import csv
@@ -64,13 +69,13 @@ def norm(s):
 
 
 def authorities(sheets):
-    """{siren: (name, municipal population)} from the sheet of the list of authorities: the
-    first sheet with a header row that has a SIREN column and a municipal population column."""
+    """{siren: (name, population)} from the sheet of the list of authorities: the first sheet with
+    a header row that has a SIREN column and a population column (municipal or total)."""
     for name, rows in sheets.items():
         for i, row in enumerate(rows[:30]):
             h = [norm(c) for c in row]
             si = next((k for k, c in enumerate(h) if "siren" in c and "membre" not in c and "commune" not in c), None)
-            pi = next((k for k, c in enumerate(h) if "population" in c and "municipale" in c), None)
+            pi = next((k for k, c in enumerate(h) if "population" in c and ("municipale" in c or "totale" in c)), None)
             ni = next((k for k, c in enumerate(h) if c.startswith("nom") and "commune" not in c), None)
             if si is None or pi is None:
                 continue
@@ -87,7 +92,7 @@ def authorities(sheets):
                     out[siren] = (r[ni] if ni is not None and ni < len(r) else "", pop)
             if out:
                 return out
-    raise SystemExit("no sheet with a SIREN and a municipal population column")
+    raise SystemExit("no sheet with a SIREN and a population column")
 
 
 def owners(root=ROOT):
@@ -125,9 +130,12 @@ def main(argv=None):
     rows = feeds_population(manifest, owners(), auth)
     with open(a.out, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["feed", "sirens", "authorities", "population", "source"])
+        w.writerow(["feed", "sirens", "authorities", "populations", "population", "source"])
         for feed, sirens, names, pop in rows:
-            w.writerow([feed, " ".join(sirens), "; ".join(names), pop, "%s (%s)" % (SOURCE, os.path.basename(a.ods))])
+            # populations: one per SIREN, in the order of sirens, so that a set of feeds counts
+            # each authority once (site_model.scale_population)
+            w.writerow([feed, " ".join(sirens), "; ".join(names), " ".join(str(auth[s][1]) for s in sirens),
+                        pop, "%s (%s)" % (SOURCE, os.path.basename(a.ods))])
     print("%d authorities, %d feeds with a population -> %s" % (len(auth), len(rows), a.out))
 
 
