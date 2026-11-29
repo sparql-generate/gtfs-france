@@ -1,0 +1,448 @@
+"""The results model of the GTFS France site: the perf.csv files of results/ read into one list
+of records, one per measured (campaign, workload, scale, engine, version).
+
+Standard library only. Used by scripts/build_site.py (pages, results.json), scripts/site_figures.py
+(static renders) and scripts/quarterly.py (the summaries posted on the submission issues).
+
+Campaigns
+---------
+A directory of results/ belongs to a campaign by its name:
+
+* ``results/<YYYY-Qn>/`` is the quarterly campaign of that quarter (MAINTENANCE.md). Its
+  ``perf.csv`` holds the rows measured in the quarter; its ``carried.csv`` (written by
+  scripts/quarterly.py when the measurement context did not change) holds the rows carried
+  forward from earlier quarters, each with the campaign it was measured in (``measured_in``);
+  ``campaign.json`` records the context, the mode (full or incremental) and its reasons.
+* any other directory whose name contains a date ``YYYY-MM-DD`` belongs to the provisional
+  campaign of that date (the runs before the quarterly cycle); its directories are merged.
+
+The unit of the data is the pair (engine, version): one engine may have several versions in a
+campaign or across campaigns. In each campaign, a (workload, scale, engine, version) keeps its
+latest row. The default view keeps, for each (campaign, workload, scale, engine), the row of the
+latest version of the engine (the version measured last) that has one.
+"""
+import csv
+import glob
+import json
+import os
+import re
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+# ---------------------------------------------------------------------------------- engines
+# The fixed order of the figures: the seven RML engines, then the engines of C1 to C3.
+ENGINES = ["morph-kgc", "flexrml", "sdm-rdfizer", "burp", "rmlmapper", "sg-java-translated",
+           "pysparql-generate-translated", "sg-java", "pysparql-generate", "sparql-anything", "shexml"]
+RML_ENGINES = ENGINES[:7]
+NAME = {"morph-kgc": "Morph-KGC", "flexrml": "FlexRML", "sdm-rdfizer": "SDM-RDFizer", "burp": "BURP",
+        "rmlmapper": "RMLMapper", "sg-java-translated": "SG<sup>t</sup>",
+        "pysparql-generate-translated": "pySG<sup>t</sup>", "sg-java": "SPARQL-Generate",
+        "pysparql-generate": "pysparql-generate", "sparql-anything": "SPARQL Anything", "shexml": "ShExML"}
+TEXT_NAME = {e: n.replace("<sup>t</sup>", "^t") for e, n in NAME.items()}
+MPL_NAME = {e: n.replace("<sup>t</sup>", "$^t$") for e, n in NAME.items()}
+LONG = {"sg-java-translated": "SPARQL-Generate on the RML mapping translated by rml2sparql-generate",
+        "pysparql-generate-translated": "pysparql-generate on the RML mapping translated by rml2sparql-generate",
+        "sg-java": "SPARQL-Generate, queries written by hand (C1 to C3)",
+        "pysparql-generate": "pysparql-generate, queries written by hand (C1 to C3)"}
+COLOR = dict(zip(ENGINES, ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2",
+                           "#0b5d3b", "#3b2a8c", "#9a4f00", "#6b6b6b"]))
+EXTRA_COLORS = ["#1b9aaa", "#c0392b", "#7f8c8d", "#8e44ad"]   # engines not listed above
+
+# The engines that do not read a mapping of a workload (no RML-LV, no RML-CC): their cells are
+# "mapping not read", whatever the harness recorded. RMLMapper (8.1.0 and development 86e961d7):
+# "The Logical Source does not have a source" on the 31 test cases of RML-LV, as on C6 and C8.
+NOT_READ = {"morph-kgc": ("lv-join", "lists", "catalog"), "flexrml": ("lv-join", "lists", "catalog"),
+            "rmlmapper": ("lv-join", "catalog")}
+
+# Fingerprints of a conformant output checked by hand where the reference engine (Morph-KGC)
+# has a triple that RML-Core does not give: at k 100, the agency_url "www.caprovenceverte.fr" of
+# r83429, which Morph-KGC writes as a relative IRI and RML-Core prepends with the base IRI; the
+# other 4,201,045 triples are equal after normalisation. One fingerprint per version of the
+# canonical forms of kgc-bench (before and since its datatype-aware forms).
+ADJUDICATED = {(w, "100"): {"828b163d04afd44f8144447c3857b1dab2e97cf2604976646ac22dd5e259ac53",
+                            "886cadd4bb2e2f0748b6c247db11bc3b3e4ccefe530837f41ae81f79c8c41cfb"}
+               for w in ("gtfs-france-k", "gtfs-france-k-feeds")}
+
+# ---------------------------------------------------------------------------------- statuses
+# symbol id -> (label, description); the symbols are drawn by figures.py and results.js
+STATUSES = [
+    ("finished", "finished", "filled circle: finished, output equal to the reference output"),
+    ("differs", "output differs", "hollow circle: finished, output differs from the reference output"),
+    ("timeout", "over time limit", "right-pointing triangle at the limit: over the time limit"),
+    ("oom", "out of memory", "thick cross: out of memory"),
+    ("error", "engine error", "letter e: the engine stopped with an error"),
+    ("notread", "mapping not read", "dash: the engine does not read this mapping (RML-LV, RML-CC)"),
+    ("notrun", "not run", "small dot: not run (over a limit at a smaller scale of the same workload)"),
+]
+STATUS_LABEL = {s: lab for s, lab, _ in STATUSES}
+TEXT_SYMBOL = {"finished": "●", "differs": "○", "timeout": "▶", "oom": "✖", "error": "e", "notread": "–",
+               "notrun": "·"}
+# raw status of perf.csv -> symbol (DNF and OOM "at a smaller scale" are not run, see symbol())
+RAW_STATUS = {"ok": "finished", "wrong-output": "differs", "DNF": "timeout", "OOM": "oom", "error": "error",
+              "interrupted": "notrun", "not-run": "notrun", "": "notrun"}
+
+# ---------------------------------------------------------------------------------- challenges
+CHALLENGES = [
+    ("official", "official mapping and controls"),
+    ("C1", "C1 a source named by a value"), ("C2", "C2 order of rows (geometry, trip bounds)"),
+    ("C3", "C3 nested JSON of the catalogue (quality)"), ("C4", "C4 one mapping per feed"),
+    ("C5", "C5 shape join"), ("C6", "C6 view join (RML-LV)"), ("C7", "C7 lists (RML-CC)"),
+    ("C8", "C8 nested records (RML-LV)"), ("C9", "C9 function in a subject"), ("C10", "C10 raw codes (RML-FNML)"),
+    ("madrid", "GTFS-Madrid-Bench (reference)"),
+]
+CHALLENGE_LABEL = dict(CHALLENGES)
+MADRID_WORKLOADS = {"gtfs", "gtfs-inverted", "gtfs-denorm-k6"}
+
+
+def classify(workload):
+    """-> (challenge, role, series) of a workload; role: official, control, challenge."""
+    if workload in MADRID_WORKLOADS:
+        return "madrid", "official", "madrid"
+    w = workload[len("gtfs-france-"):] if workload.startswith("gtfs-france-") else workload
+    if w == "catalog":
+        return "C8", "challenge", "catalog"
+    series, _, rest = w.partition("-")
+    if rest == "":
+        return "official", "official", series
+    table = {"feeds": ("C4", "challenge"), "shapes": ("C5", "challenge"), "shapes0": ("official", "control"),
+             "lv-join": ("C6", "challenge"), "lists": ("C7", "challenge"), "fn-subject": ("C9", "challenge"),
+             "fn-subject-nojoin": ("C9", "challenge"), "fn-subject0": ("official", "control"),
+             "fn-subject0-nojoin": ("official", "control"), "raw": ("C10", "challenge"),
+             "stops": ("C1", "challenge"), "geometry": ("C2", "challenge"), "trip-bounds": ("C2", "challenge"),
+             "issues": ("C3", "challenge")}
+    ch, role = table.get(rest, ("other", "challenge"))
+    return ch, role, series
+
+
+SERIES_LABEL = {"cities": "cities", "k": "k feeds", "rail": "rail core", "catalog": "catalogue",
+                "madrid": "GTFS-Madrid-Bench"}
+SHORT_CITY = {1: "Bastia", 2: "Niort", 3: "Saint-Étienne", 4: "Lille", 5: "Toulouse", 6: "Rennes", 7: "Lyon",
+              8: "Nantes", 9: "Auvergne-Rhône-Alpes", 10: "Paris", 11: "whole territory"}
+
+
+def level_label(series, scale):
+    s = str(scale)
+    if series == "cities":
+        try:
+            return "cities %s %s" % (s, SHORT_CITY[int(s)])
+        except (ValueError, KeyError):
+            return "cities %s" % s
+    if series == "k":
+        return "k %s" % s
+    if series == "rail":
+        return "rail core"
+    if series == "catalog":
+        return "catalogue ×%s" % s
+    if series == "madrid":
+        return "Madrid ×%s" % s
+    return "%s %s" % (series, s)
+
+
+def level_key(series, scale):
+    order = {"cities": 0, "k": 1, "rail": 2, "catalog": 3, "madrid": 4}
+    try:
+        n = float(scale)
+    except ValueError:
+        n = 0.0
+    return (order.get(series, 9), n)
+
+
+# ---------------------------------------------------------------------------------- versions
+def short_version(engine, version):
+    """A short label of a version string of perf.csv (the full string stays in the data)."""
+    v = (version or "").strip()
+    patched = False
+    m = re.match(r"^(.*?)\s*\[patches:.*$", v, re.S)
+    if m:
+        v, patched = m.group(1).strip(), True
+    if v.startswith("pysparql-generate "):
+        v = v[len("pysparql-generate "):]
+    v = v.replace(" (release)", "").replace("rml2sparql-generate ", "rml2sg ")
+    if patched:
+        v += " + patches"
+    return v or "unknown"
+
+
+def patches_of(version):
+    """The subjects of the patches recorded in a version string, as written (may be cut)."""
+    m = re.search(r"\[patches:\s*(.*)\]\s*$", version or "", re.S)
+    return m.group(1).strip() if m else ""
+
+
+# ---------------------------------------------------------------------------------- campaigns
+QUARTER = re.compile(r"^(\d{4})-Q([1-4])$")
+DATE = re.compile(r"(\d{4}-\d{2}-\d{2})")
+CUTOFF = {1: "03-01", 2: "06-01", 3: "09-01", 4: "12-01"}
+
+
+def campaign_of(dirname):
+    """-> (campaign id, kind, sort key) of a directory name of results/, or None."""
+    m = QUARTER.match(dirname)
+    if m:
+        y, q = int(m.group(1)), int(m.group(2))
+        return dirname, "quarterly", "%d-%s" % (y, CUTOFF[q])
+    m = DATE.search(dirname)
+    if m:
+        return m.group(1), "provisional", m.group(1)
+    return None
+
+
+def read_csv(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def _num(x):
+    try:
+        return float(x) if x not in (None, "") else None
+    except ValueError:
+        return None
+
+
+def read_json(path):
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+MACHINE_KEYS = ("cpu", "cpus", "ram_gb", "os", "kernel", "java", "python")
+
+
+def machine_summary(entries):
+    """The machine of a list of machine.json entries: the fields that do not name a host, a user
+    or a path; and the limits seen."""
+    if not entries:
+        return None
+    if isinstance(entries, dict):
+        entries = [entries]
+    out = {k: entries[0].get(k) for k in MACHINE_KEYS if entries[0].get(k) is not None}
+    lim = []
+    for e in entries:
+        li = e.get("limits") or {}
+        t = (li.get("memory"), li.get("time_s"), tuple(li.get("time_s_at") or ()))
+        if t not in lim:
+            lim.append(t)
+    out["limits"] = [{"memory": m, "time_s": t, "time_s_at": list(a)} for m, t, a in lim]
+    dates = sorted(e.get("date", "") for e in entries if e.get("date"))
+    out["first"], out["last"] = (dates[0], dates[-1]) if dates else (None, None)
+    return out
+
+
+def discover(results_dir):
+    """-> {campaign id: dict(id, kind, sort, dirs, record, machine, control)}"""
+    camps = {}
+    for d in sorted(glob.glob(os.path.join(results_dir, "*"))):
+        if not os.path.isdir(d):
+            continue
+        name = os.path.basename(d)
+        c = campaign_of(name)
+        if c is None or not (os.path.exists(os.path.join(d, "perf.csv")) or os.path.exists(os.path.join(d, "carried.csv"))):
+            continue
+        cid, kind, key = c
+        camp = camps.setdefault(cid, dict(id=cid, kind=kind, sort=key, dirs=[], record=None, machine=[],
+                                          control=None))
+        camp["dirs"].append(name)
+        m = read_json(os.path.join(d, "machine.json"))
+        if m:
+            camp["machine"] += m if isinstance(m, list) else [m]
+        if kind == "quarterly":
+            camp["record"] = read_json(os.path.join(d, "campaign.json"))
+            cp = os.path.join(d, "control", "perf.csv")
+            if os.path.exists(cp):
+                camp["control"] = read_csv(cp)
+    for c in camps.values():
+        c["machine"] = machine_summary(c["machine"])
+    return camps
+
+
+# ---------------------------------------------------------------------------------- the rows
+def reference_counts(rows, scales, facts):
+    """triples per (workload, scale): the reference engine (Morph-KGC) first, else the first engine
+    that finished; expected: the counts known from the data (C7: one ex:points per shape, and
+    rdf:first, rdf:rest per point; RML-CC lists have blank nodes, compared by count)."""
+    triples, expected = {}, {}
+    for r in rows:
+        if r.get("status") == "ok" and r.get("triples"):
+            k = (r["workload"], r["scale"])
+            if k not in triples or r["engine"] == "morph-kgc":
+                triples[k] = int(r["triples"])
+    if facts:
+        for sc in scales:
+            fs = [facts.get("shapes", {}).get(f, {}) for f in sc["feeds"].split()]
+            n = sum(x.get("shapes", 0) + 2 * x.get("points", 0) for x in fs)
+            k = ("gtfs-france-%s-lists" % sc["series"], sc["scale"])
+            expected[k] = n
+            triples[k] = n
+    return triples, expected
+
+
+def correct(r, expected):
+    """An output equal to the reference after normalisation (the adjudicated fingerprint, the
+    expected count)."""
+    ok = r["status"] == "ok" and r.get("equivalent") in ("yes", "reference", "")
+    k = (r["workload"], r["scale"])
+    if k in ADJUDICATED and r["status"] in ("ok", "wrong-output"):
+        ok = r.get("digest") in ADJUDICATED[k]
+    if k in expected and int(r.get("triples") or 0) != expected[k]:
+        ok = False
+    return ok
+
+
+def symbol(r, expected):
+    """The status symbol of a row of perf.csv (KeyError on a status that has no symbol)."""
+    st, note = r.get("status", ""), r.get("note") or ""
+    if any(x in r["workload"] for x in NOT_READ.get(r["engine"], ())):
+        return "notread"
+    if st in ("DNF", "OOM") and "smaller scale" in note:
+        return "notrun"
+    sym = RAW_STATUS[st]
+    if sym in ("finished", "differs") and _num(r.get("wall_s")) is not None:
+        return "finished" if correct(r, expected) else "differs"
+    if sym in ("finished", "differs"):
+        return "error"     # finished without a time: nothing to place
+    return sym
+
+
+def load(root=ROOT):
+    """-> dict(campaigns=[...] latest last, rows=[...], versions=[...], engines=[...])"""
+    results = os.path.join(root, "results")
+    scales = read_csv(os.path.join(root, "snapshot", "scales.csv"))
+    facts = read_json(os.path.join(root, "snapshot", "facts.json"))
+    feeds_of = {(s["series"], s["scale"]): len(s["feeds"].split()) for s in scales}
+    camps = discover(results)
+    rows = []
+    for cid, camp in camps.items():
+        raw = []
+        for name in camp["dirs"]:
+            d = os.path.join(results, name)
+            for fname, carried in (("perf.csv", False), ("carried.csv", True)):
+                p = os.path.join(d, fname)
+                if not os.path.exists(p):
+                    continue
+                for r in read_csv(p):
+                    r = dict(r)
+                    r["_measured_in"] = (r.get("measured_in") or cid) if carried else cid
+                    r["_dir"] = name
+                    raw.append(r)
+        # one row per (workload, scale, engine, version): the latest
+        latest = {}
+        for r in raw:
+            k = (r["workload"], r["scale"], r["engine"], r.get("version", ""))
+            if k not in latest or (r.get("date") or "") >= (latest[k].get("date") or ""):
+                latest[k] = r
+        sel = list(latest.values())
+        triples, expected = reference_counts(sel, scales, facts)
+        for r in sel:
+            ch, role, series = classify(r["workload"])
+            limit = _num(r.get("time_limit_s"))
+            sym = symbol(r, expected)
+            wall = _num(r.get("wall_median_s")) or _num(r.get("wall_s"))
+            t = wall if sym in ("finished", "differs") else (limit or 180.0) if sym == "timeout" else None
+            n = triples.get((r["workload"], r["scale"]))
+            single = series in ("cities",) and ch == "C4" and feeds_of.get((series, r["scale"])) == 1
+            rows.append(dict(
+                campaign=cid, measured_in=r["_measured_in"], carried=r["_measured_in"] != cid,
+                date=(r.get("date") or "")[:19], workload=r["workload"], scale=r["scale"],
+                engine=r["engine"], version=r.get("version", ""), vlabel=short_version(r["engine"], r.get("version", "")),
+                raw_status=r.get("status", ""), status=sym, t=t, limit=limit, rss=_num(r.get("rss_mb")),
+                cap=r.get("mem_cap") or None, triples=int(r["triples"]) if r.get("triples") else None,
+                n=n, runs=int(r["runs"]) if (r.get("runs") or "").isdigit() else None,
+                translation_s=_num(r.get("translation_s")), challenge=ch, role=role, series=series,
+                level=level_label(series, r["scale"]), lkey=list(level_key(series, r["scale"])),
+                fig=not single, source=r["_dir"]))
+        # cells of the engines that do not read a mapping, where the harness has no row
+        have = {(r["workload"], r["scale"], r["engine"]) for r in rows if r["campaign"] == cid}
+        tasks = sorted({(r["workload"], r["scale"]) for r in rows if r["campaign"] == cid})
+        engs = {r["engine"] for r in rows if r["campaign"] == cid}
+        for w, s in tasks:
+            ch, role, series = classify(w)
+            for e, pats in NOT_READ.items():
+                if e in engs and (w, s, e) not in have and any(x in w for x in pats):
+                    rows.append(dict(
+                        campaign=cid, measured_in=cid, carried=False, date="", workload=w, scale=s, engine=e,
+                        version="", vlabel="", raw_status="", status="notread", t=None, limit=None, rss=None,
+                        cap=None, triples=None, n=triples.get((w, s)), runs=None, translation_s=None,
+                        challenge=ch, role=role, series=series, level=level_label(series, s),
+                        lkey=list(level_key(series, s)), fig=True, source=""))
+    # versions: id, rank (measured last = highest) per (campaign, engine)
+    vmap = {}
+    for r in rows:
+        if not r["version"]:
+            continue
+        k = (r["engine"], r["version"])
+        v = vmap.setdefault(k, dict(engine=r["engine"], version=r["version"], label=r["vlabel"],
+                                    patches=patches_of(r["version"]), campaigns=set(), last=""))
+        v["campaigns"].add(r["campaign"])
+        v["last"] = max(v["last"], r["date"])
+    ids = {}
+    for (e, ver), v in sorted(vmap.items(), key=lambda kv: (kv[1]["last"], kv[0])):
+        base = "%s@%s" % (e, v["label"])
+        vid, i = base, 2
+        while vid in ids.values():
+            vid, i = "%s#%d" % (base, i), i + 1
+        ids[(e, ver)] = vid
+        v["id"] = vid
+    for r in rows:
+        r["vid"] = ids.get((r["engine"], r["version"]), "")
+    # a "not read" cell without a version takes the version of the engine with the most rows in
+    # its campaign (the version measured on the whole plan)
+    count = {}
+    for r in rows:
+        if r["vid"]:
+            k = (r["campaign"], r["engine"], r["vid"], r["vlabel"])
+            count[k] = count.get(k, 0) + 1
+    best = {}
+    for (c, e, vid, lab), n in count.items():
+        if (c, e) not in best or (n, vid) > best[(c, e)][0]:
+            best[(c, e)] = ((n, vid), vid, lab)
+    for r in rows:
+        if not r["vid"] and (r["campaign"], r["engine"]) in best:
+            _, r["vid"], r["vlabel"] = best[(r["campaign"], r["engine"])]
+    versions = sorted(vmap.values(), key=lambda v: (engine_order(v["engine"]), v["last"]))
+    for v in versions:
+        v["campaigns"] = sorted(v["campaigns"], key=lambda c: camps[c]["sort"])
+    campaigns = sorted(camps.values(), key=lambda c: c["sort"])
+    engines = sorted({r["engine"] for r in rows}, key=engine_order)
+    rows.sort(key=lambda r: (camps[r["campaign"]]["sort"], challenge_order(r["challenge"]), r["workload"],
+                             r["lkey"], engine_order(r["engine"]), r["date"]))
+    return dict(campaigns=campaigns, rows=rows, versions=versions, engines=engines, scales=scales, facts=facts)
+
+
+def engine_order(e):
+    return (ENGINES.index(e), e) if e in ENGINES else (len(ENGINES), e)
+
+
+def challenge_order(c):
+    keys = [k for k, _ in CHALLENGES]
+    return keys.index(c) if c in keys else len(keys)
+
+
+def color(e, engines=()):
+    if e in COLOR:
+        return COLOR[e]
+    extra = [x for x in engines if x not in COLOR]
+    return EXTRA_COLORS[extra.index(e) % len(EXTRA_COLORS)] if e in extra else "#7f8c8d"
+
+
+def default_view(rows, campaign):
+    """The rows of the default view of a campaign: for each (workload, scale, engine), the row of
+    the latest version of the engine (measured last in the campaign) that has one."""
+    last = {}
+    for r in rows:
+        if r["campaign"] == campaign and r["date"]:
+            k = (r["engine"], r["vid"])
+            last[k] = max(last.get(k, ""), r["date"])
+    best = {}
+    for r in rows:
+        if r["campaign"] != campaign:
+            continue
+        k = (r["workload"], r["scale"], r["engine"])
+        rk = (last.get((r["engine"], r["vid"]), ""), r["vid"])
+        if k not in best or rk > best[k][0]:
+            best[k] = (rk, r)
+    return [r for _, r in best.values()]
+
+
+def latest_campaign(data):
+    return data["campaigns"][-1]["id"] if data["campaigns"] else None
