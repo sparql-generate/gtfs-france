@@ -33,7 +33,7 @@ turns the campaign into a full run.
 
 Environment:
     KGC_BENCH_ROOT          the local checkout of kgc-bench (default ../kgc-bench)
-    KGC_BENCH_SERVER        the SSH alias of the dedicated server (default iot)
+    KGC_BENCH_SERVER        the SSH alias of the dedicated server (default bench-server)
     GTFS_FRANCE_SERVER_DIR  the checkout of this repository on the server (default gtfs-france, in its home)
     KGC_BENCH_SERVER_ROOT   the checkout of kgc-bench on the server (default kgc-bench, in its home)
     GTFS_FRANCE_SITE_URL    the URL of the published site (for the comments on the issues)
@@ -503,7 +503,7 @@ class Server:
 
     def __init__(self, run, host=None):
         self.run = run
-        self.host = host or env("KGC_BENCH_SERVER", "iot")
+        self.host = host or env("KGC_BENCH_SERVER", "bench-server")
         self.ctl = os.path.join(tempfile.gettempdir(), "gtfs-france-ssh-%s" % os.getuid())
         self.opts = ["-o", "ControlPath=%s" % self.ctl]
 
@@ -556,7 +556,7 @@ def launch(campaign, run):
         s.ssh(cmd)
     if not run.dry_run:
         print("launched %s on %s (systemd unit %s); `quarterly.py status` to follow it"
-              % (campaign, env("KGC_BENCH_SERVER", "iot"), unit_name(campaign)))
+              % (campaign, env("KGC_BENCH_SERVER", "bench-server"), unit_name(campaign)))
 
 
 def status(campaign, run):

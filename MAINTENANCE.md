@@ -126,7 +126,7 @@ Configuration (environment of the workstation):
 
 | Variable | Default | |
 |---|---|---|
-| `KGC_BENCH_SERVER` | `iot` | SSH alias of the dedicated server (`~/.ssh/config`) |
+| `KGC_BENCH_SERVER` | `bench-server` | SSH alias of the dedicated server (`~/.ssh/config`) |
 | `GTFS_FRANCE_SERVER_DIR` | `gtfs-france` | this repository on the server, from its home |
 | `KGC_BENCH_SERVER_ROOT` | `kgc-bench` | kgc-bench on the server, at the pinned tag |
 | `KGC_BENCH_ROOT` | `../kgc-bench` | kgc-bench on the workstation (harness tree, pins, adapters) |
