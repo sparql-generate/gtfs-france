@@ -115,9 +115,9 @@ already cited do not change.
 | `cities` | 6 | `gtfs-rennes` | Rennes (STAR) |
 | `cities` | 7 | `gtfs-lyon` | Lyon (TCL, Licence Mobilités) |
 | `cities` | 8 | `gtfs-nantes` | Nantes (Naolib) |
-| `cities` | 9 | `gtfs-auvergne-rhone-alpes` | the regional aggregate of Auvergne-Rhône-Alpes |
+| `cities` | 9 | `gtfs-aura` | the regional aggregate of Auvergne-Rhône-Alpes |
 | `cities` | 10 | `gtfs-paris` | Paris (Île-de-France Mobilités, Licence Mobilités) |
-| `cities` | 11 | `gtfs-france-territory` | the whole territory (rule T1, 420 feeds) |
+| `cities` | 11 | `gtfs-france-all` | the whole territory (rule T1, 420 feeds) |
 
 The levels of the cities follow the number of triples generated with the official mapping (the
 sizes of the normalised tables are in the same order): Lille

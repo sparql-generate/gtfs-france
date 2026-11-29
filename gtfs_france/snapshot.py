@@ -335,8 +335,8 @@ NAMES = {("rail", 3): "gtfs-france-rail",
          ("cities", 1): "gtfs-bastia", ("cities", 2): "gtfs-niort",
          ("cities", 3): "gtfs-saint-etienne", ("cities", 4): "gtfs-lille",
          ("cities", 5): "gtfs-toulouse", ("cities", 6): "gtfs-rennes", ("cities", 7): "gtfs-lyon",
-         ("cities", 8): "gtfs-nantes", ("cities", 9): "gtfs-auvergne-rhone-alpes",
-         ("cities", 10): "gtfs-paris", ("cities", 11): "gtfs-france-territory",
+         ("cities", 8): "gtfs-nantes", ("cities", 9): "gtfs-aura",
+         ("cities", 10): "gtfs-paris", ("cities", 11): "gtfs-france-all",
          ("k", 10): "gtfs-france-k10", ("k", 50): "gtfs-france-k50", ("k", 100): "gtfs-france-k100"}
 
 
