@@ -5,20 +5,19 @@ engine, and one symbol per status (filled circle: finished; hollow circle: outpu
 right-pointing triangle at the limit: over the time limit; thick cross: out of memory; letter e:
 engine error; dash: mapping not read; small dot: not run).
 
-    panels   one panel per engine, time against distinct triples (as c06 of the paper)
-    lanes    one lane per challenge, one sub-row per engine (as c01 of the paper, in seconds:
-             GTFS-Madrid-Bench reference times are not in the results of this repository, so
-             there is no Madrid fit to divide by)
+    lanes    the main figure, as c01 of the paper: one lane per challenge, one sub-row per engine,
+             time divided by the time of the engine's Madrid fit (GTFS-Madrid-Bench, results/madrid-*)
     largest  per series, the largest task finished and the smallest over a limit (as b06)
     feeds    what the real feeds have that the copies of GTFS-Madrid-Bench do not (as b07,
-             without the Madrid row)
+             without the Madrid row), for the Data page
     key      the status symbols
 
-These renders are the figures of the pages without JavaScript; results.js draws the filterable
-panels and lanes in the browser from results.json, with the same encodings.
+The renders are the figures of the pages without JavaScript; results.js draws the main figure
+in the browser from results.json, with the same encodings, and it follows the filters.
 """
 import collections
 import os
+import textwrap
 
 import matplotlib
 matplotlib.use("Agg")
@@ -29,12 +28,6 @@ import site_model as M  # noqa: E402
 
 W = 7.2
 INK, INK2, INK3, GRID = "#191919", "#666666", "#9c9c9c", "#e6e6e6"
-GCOL = {"official": "#257de0", "C4": "#f47230", "C6": "#00b894", "C7": "#6a4ce2", "C1": "#0b5d3b", "C2": "#0b5d3b",
-        "C3": "#0b5d3b", "madrid": INK}
-GOTHER = "#8a8a8a"
-GROUP_LABEL = [("official", "official mapping, controls"), ("C4", "C4 one mapping per feed"), ("C6", "C6 view join"),
-               ("C7", "C7 lists"), ("C1", "C1 to C3 (hand-written queries)"), ("other", "C5, C8, C9, C10")]
-
 plt.rcParams.update({
     "font.family": "sans-serif", "font.sans-serif": ["Liberation Sans", "DejaVu Sans"], "font.size": 8,
     "axes.labelsize": 8, "axes.titlesize": 8.5, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "legend.fontsize": 7.5,
@@ -43,10 +36,6 @@ plt.rcParams.update({
     "svg.hashsalt": "gtfs-france",      # the same SVG for the same data (stable ids)
 })
 TOK = matplotlib.ticker.NullLocator
-
-
-def gcol(ch):
-    return GCOL.get(ch, GOTHER)
 
 
 def sym(ax, x, y, st, col, ms=4.2, shape="o", zorder=5):
@@ -111,72 +100,6 @@ def fmt_n(n):
     return "%d" % n
 
 
-# ---------------------------------------------------------------------------------- panels
-def panels(rows, engines, out, name="panels"):
-    """One panel per engine: seconds against the distinct triples of the task (log axes)."""
-    rows = [r for r in rows if r["fig"] and r["n"]]
-    engines = [e for e in engines if any(r["engine"] == e for r in rows)]
-    if not engines:
-        return []
-    nc = 3
-    nr = (len(engines) + 1 + nc - 1) // nc
-    fig, axes = plt.subplots(nr, nc, figsize=(W, 2.05 * nr + 0.6), sharex=True, sharey=True, squeeze=False)
-    ns = [r["n"] for r in rows]
-    x0, x1 = min(ns) / 2.5, max(ns) * 2.5
-    ts = [r["t"] for r in rows if r["t"]] + [r["limit"] for r in rows if r["limit"]]
-    y0, y1 = max(min(ts) / 2.5, 0.01), max(ts) * 12
-    top, bot = y1 / 2.2, y0 * 1.5
-    for ax, e in zip(axes.flat, engines):
-        ax.set_xscale("log")
-        ax.set_yscale("log")
-        ax.set_xlim(x0, x1)
-        ax.set_ylim(y0, y1)
-        clean(ax)
-        ax.set_title(M.MPL_NAME.get(e, e), loc="left", fontweight="bold", pad=2)
-        mine = [r for r in rows if r["engine"] == e]
-        vids = sorted({r["vid"] for r in mine})
-        shapes = dict(zip(vids, ["o", "s", "D", "^", "v", "P"]))
-        lim = collections.defaultdict(list)
-        for r in mine:
-            if r["limit"]:
-                lim[r["limit"]].append(r["n"])
-        for L, nn in sorted(lim.items()):
-            ax.plot([min(nn) / 1.4, max(nn) * 1.4], [L, L], color=INK, linewidth=0.8, linestyle=(0, (4, 1.6)), zorder=1.5)
-            ax.text(min(nn) / 1.4, L * 1.15, "%g s" % L, fontsize=7, color=INK2, ha="left", va="bottom")
-        for r in mine:
-            st, col = r["status"], gcol(r["challenge"])
-            if r["t"] is not None:
-                sym(ax, r["n"], r["t"], st, col, shape=shapes.get(r["vid"], "o"))
-            elif st in ("oom", "error"):
-                sym(ax, r["n"], top, st, col)
-            else:
-                sym(ax, r["n"], bot, st, col)
-        if len(vids) > 1:
-            h = [plt.Line2D([], [], marker=shapes[v], linestyle="none", markersize=4, color=INK2) for v in vids]
-            ax.legend(h, [v.split("@", 1)[1][:28] for v in vids], loc="lower right", fontsize=6.5, frameon=False,
-                      handletextpad=0.2, borderaxespad=0.1)
-        ax.xaxis.set_minor_locator(TOK())
-        ax.yaxis.set_minor_locator(TOK())
-    for ax in list(axes.flat)[len(engines):]:
-        ax.axis("off")
-    lax = list(axes.flat)[len(engines)] if len(engines) < nr * nc else None
-    h = [plt.Line2D([], [], marker="o", markersize=5, linestyle="none", color=gcol(g)) for g, _ in GROUP_LABEL]
-    h.append(plt.Line2D([], [], color=INK, linewidth=0.8, linestyle=(0, (4, 1.6))))
-    labs = [lab for _, lab in GROUP_LABEL] + ["time limit"]
-    if lax is not None:
-        lax.legend(h, labs, loc="upper left", frameon=False, borderaxespad=0)
-        lax.text(0, 0.02, "top strip: out of memory, engine error;\nbottom strip: mapping not read, not run",
-                 fontsize=7, color=INK2, transform=lax.transAxes, va="bottom")
-    for ax in axes[-1]:
-        if ax.axison:
-            ax.set_xlabel("distinct triples of the task")
-    for ax in axes[:, 0]:
-        ax.set_ylabel("seconds")
-    fig.subplots_adjust(left=0.09, right=0.99, top=0.96, bottom=0.11 if nr > 2 else 0.17, hspace=0.32, wspace=0.08)
-    status_key(fig)
-    return save(fig, out, name)
-
-
 # ---------------------------------------------------------------------------------- lanes
 def lane_of(r):
     if r["challenge"] == "official":
@@ -186,75 +109,109 @@ def lane_of(r):
     return r["challenge"]
 
 
-LANES = [("official: cities", "official, cities"), ("official: k, rail", "official, k and rail"),
-         ("controls", "controls of C5, C9"), ("C1", "C1 source named by a value"), ("C2", "C2 order of rows"),
-         ("C3", "C3 nested JSON"), ("C4", "C4 one mapping per feed"), ("C5", "C5 shape join"),
-         ("C6", "C6 view join"), ("C7", "C7 lists"), ("C8", "C8 nested records"), ("C9", "C9 function"),
-         ("C10", "C10 raw codes"), ("madrid", "GTFS-Madrid-Bench")]
+# (key, label, family of engines): the lanes of the main figure, in this order
+LANES = [("official: cities", "official mapping, cities", "rml"), ("official: k, rail", "official mapping, k and rail", "rml"),
+         ("controls", "controls of C5 and C9", "rml"), ("C4", "C4 one mapping per feed", "rml"),
+         ("C5", "C5 shape join", "rml"), ("C6", "C6 view join", "rml"), ("C7", "C7 lists", "rml"),
+         ("C8", "C8 nested records", "rml"), ("C9", "C9 function in a subject", "rml"), ("C10", "C10 raw codes", "rml"),
+         ("C1", "C1 source named by a value", "own"), ("C2", "C2 order of rows", "own"), ("C3", "C3 nested JSON", "own")]
 NOTIME = ("oom", "error", "notread", "notrun")
+RLO, RHI = 0.25, 120.0
 
 
-def lanes(rows, engines, out, name="lanes"):
-    """One lane per challenge, one sub-row per (engine, version) of the lane, in the fixed order:
-    seconds (log), and the runs without a time in slots at the right."""
+def family(e):
+    return "rml" if e in M.RML_ENGINES or e not in M.ENGINES else "own"
+
+
+def lanes(rows, engines, fits, out, name="lanes"):
+    """The main figure, as c01 of the paper: one lane per challenge, one sub-row per engine in the
+    fixed order. Left: time divided by the time of the engine's Madrid fit at the same triples
+    (log; line at 1; grey band: a factor 2). Middle: the engines without a fit, time divided by
+    the time limit. Right: the runs without a time, one slot per task of the lane. In a sub-row,
+    a thin line joins the runs of one workload in the order of its levels (the points go down
+    with the level)."""
     rows = [r for r in rows if r["fig"]]
-    present = [(k, lab) for k, lab in LANES if any(lane_of(r) == k for r in rows)]
+    present = [ln for ln in LANES if any(lane_of(r) == ln[0] for r in rows)]
     if not present:
         return []
+    used = [e for e in engines if any(r["engine"] == e for r in rows)]
     layout, y = [], 0.0
-    for k, lab in present:
-        units = sorted({(r["engine"], r["vid"]) for r in rows if lane_of(r) == k},
-                       key=lambda u: (M.engine_order(u[0]), u[1]))
+    for k, lab, fam in present:
+        units = [e for e in used if family(e) == fam]
         layout.append((k, lab, units, y))
-        y += len(units) + 1.2
-    H = 1.2 + 0.12 * y
+        y += len(units) + 1.0
+    H = 1.3 + 0.115 * y
     fig = plt.figure(figsize=(W, H))
-    axA = fig.add_axes([0.26, 0.8 / H, 0.5, 1 - 1.1 / H])
-    axC = fig.add_axes([0.79, 0.8 / H, 0.19, 1 - 1.1 / H], sharey=axA)
-    ts = [r["t"] for r in rows if r["t"]] + [r["limit"] for r in rows if r["limit"]]
+    L = 0.19
+    axA = fig.add_axes([L, 0.75 / H, 0.45, 1 - 1.2 / H])
+    axB = fig.add_axes([L + 0.47, 0.75 / H, 0.12, 1 - 1.2 / H], sharey=axA)
+    axC = fig.add_axes([L + 0.61, 0.75 / H, 0.17, 1 - 1.2 / H], sharey=axA)
     axA.set_xscale("log")
-    axA.set_xlim(max(min(ts) / 2, 0.01), max(ts) * 2)
-    axA.set_ylim(y - 0.6, -0.8)
+    axA.set_xlim(RLO, RHI)
+    axB.set_xlim(-0.05, 1.12)
+    axA.set_ylim(y - 0.5, -0.7)
+    axA.axvspan(0.5, 2, color="#e9e9e9", zorder=0.2, linewidth=0)
+    axA.axvline(1, color=INK, linewidth=0.8, zorder=1)
+    axB.axvline(1, color=INK, linewidth=0.8, zorder=1)
     maxslot = 1
     for i, (k, lab, units, y0) in enumerate(layout):
         if i % 2 == 0:
-            for a in (axA, axC):
-                a.axhspan(y0 - 0.6, y0 + len(units) - 0.4, color="#f5f5f5", zorder=0, linewidth=0)
-        axA.text(-0.02, y0 + (len(units) - 1) / 2, lab, transform=axA.get_yaxis_transform(), ha="right", va="center",
-                 fontsize=7.5, fontweight="bold")
-        tasks = sorted({(r["workload"], r["scale"]) for r in rows if lane_of(r) == k},
-                       key=lambda t: (t[0], M.level_key(M.classify(t[0])[2], t[1])))
+            for a in (axA, axB, axC):
+                a.axhspan(y0 - 0.5, y0 + len(units) - 0.5, color="#f6f6f6", zorder=0, linewidth=0)
+        axA.text(-0.05, y0 + (len(units) - 1) / 2, textwrap.fill(lab, 18), transform=axA.get_yaxis_transform(), ha="right",
+                 va="center", fontsize=7.5, fontweight="bold", linespacing=1.0)
+        lr = [r for r in rows if lane_of(r) == k]
+        tasks = sorted({(r["workload"], r["scale"]) for r in lr}, key=lambda t: (t[0], M.level_key(M.classify(t[0])[2], t[1])))
         maxslot = max(maxslot, len(tasks))
-        for j, (e, vid) in enumerate(units):
+        for j, e in enumerate(units):
             yy = y0 + j
             col = M.color(e, engines)
-            axA.axhline(yy, color="#e8e8e8", linewidth=0.3, zorder=0.5)
-            axA.plot([0.005], [yy], marker="o", markersize=3, color=col, transform=axA.get_yaxis_transform(), clip_on=False)
-            if sum(1 for u in units if u[0] == e) > 1:
-                axA.text(0.015, yy, vid.split("@", 1)[1][:30], transform=axA.get_yaxis_transform(), fontsize=6,
-                         color=INK2, va="center", ha="left")
-            for r in rows:
-                if lane_of(r) != k or r["engine"] != e or r["vid"] != vid:
-                    continue
-                if r["status"] in NOTIME or r["t"] is None:
-                    sym(axC, tasks.index((r["workload"], r["scale"])), yy, r["status"], col)
-                else:
-                    sym(axA, r["t"], yy, r["status"], col)
-    for L in sorted({r["limit"] for r in rows if r["limit"]}):
-        axA.axvline(L, color=INK, linewidth=0.6, linestyle=(0, (4, 1.6)), zorder=1)
-    axA.set_yticks([])
+            for a in (axA, axB, axC):
+                a.axhline(yy, color="#e8e8e8", linewidth=0.3, zorder=0.5)
+            axA.plot([-0.015], [yy], marker="o", markersize=3, color=col, transform=axA.get_yaxis_transform(), clip_on=False)
+            series = collections.defaultdict(list)
+            for r in lr:
+                if r["engine"] == e:
+                    series[r["workload"]].append(r)
+            for w, pts in series.items():
+                pts.sort(key=lambda r: r["lkey"])
+                m = len(pts)
+                path = {"A": [], "B": []}
+                for q, r in enumerate(pts):
+                    dy = (q / (m - 1) - 0.5) * 0.62 if m > 1 else 0
+                    f = fits.get(e)
+                    pred = f[0] + f[1] * r["n"] if f and r["n"] else None
+                    if r["t"] is not None and pred:
+                        x = min(max(r["t"] / pred, RLO), RHI)
+                        sym(axA, x, yy + dy, r["status"], col, ms=3.4)
+                        path["A"].append((x, yy + dy))
+                    elif r["t"] is not None and r["limit"]:
+                        x = min(r["t"] / r["limit"], 1.05)
+                        sym(axB, x, yy + dy, r["status"], col, ms=3.4)
+                        path["B"].append((x, yy + dy))
+                    else:
+                        sym(axC, tasks.index((r["workload"], r["scale"])), yy, r["status"], col, ms=3.4)
+                for zone, ax in (("A", axA), ("B", axB)):
+                    if len(path[zone]) > 1:
+                        xs, ys = zip(*path[zone])
+                        ax.plot(xs, ys, color="#b5b5b5", linewidth=0.6, zorder=2)
     axC.set_xlim(-0.6, maxslot - 0.4)
-    axC.set_xticks([])
-    for a in (axA, axC):
-        for s in ("top", "right", "left"):
-            a.spines[s].set_visible(False)
+    for a in (axA, axB, axC):
+        for sp in ("top", "right", "left"):
+            a.spines[sp].set_visible(False)
         a.tick_params(axis="y", length=0, labelleft=False)
+        a.set_yticks([])
+    axA.set_xticks([0.3, 1, 3, 10, 30, 100])
+    axA.set_xticklabels(["0.3", "1", "3", "10", "30", "100"])
     axA.xaxis.set_minor_locator(TOK())
-    axA.set_xlabel("seconds (dashed: time limits)", loc="left")
-    axC.set_xlabel("no time: one slot per task", loc="left")
-    used = [e for e in engines if any(r["engine"] == e for r in rows)]
+    axA.set_xlabel("time ÷ time of the Madrid fit", loc="left")
+    axB.set_xticks([0, 1])
+    axB.set_xticklabels(["0", "limit"])
+    axB.set_xlabel("time ÷ limit", loc="left")
+    axC.set_xticks([])
+    axC.set_xlabel("no time", loc="left")
     h = [plt.Line2D([], [], marker="o", markersize=4.5, linestyle="none", color=M.color(e, engines)) for e in used]
-    fig.legend(h, ["%d %s" % (i + 1, M.MPL_NAME.get(e, e)) for i, e in enumerate(used)], loc="upper center",
+    fig.legend(h, ["%s%s" % (M.MPL_NAME.get(e, e), "" if e in fits else " (no fit)") for e in used], loc="upper center",
                bbox_to_anchor=(0.5, 0.999), ncol=min(len(used), 6), frameon=False, handletextpad=0.1,
                columnspacing=0.8, borderaxespad=0)
     status_key(fig)

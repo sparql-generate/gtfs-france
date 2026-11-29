@@ -87,3 +87,12 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
   h1 { font-size: 1.4rem; }
   dl.kv { grid-template-columns: 1fr; }
 }
+svg.fig .lane { fill: var(--band); }
+svg.fig .band-soft { fill: none; }
+svg.fig .band { fill: var(--grid); opacity: .55; }
+svg.fig .axis-strong { stroke: var(--fg); stroke-width: 1; }
+svg.fig .series { fill: none; stroke: var(--faint); stroke-width: .9; opacity: .75; }
+.map { height: min(70vh, 560px); border: 1px solid var(--line); margin: 1rem 0; }
+.leaflet-container { font: inherit; }
+.leaflet-popup-content table { font-size: .85rem; }
+.leaflet-popup-content th, .leaflet-popup-content td { padding: .1rem .4rem; position: static; background: none; }

@@ -19,8 +19,8 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_site as B  # noqa: E402
 import site_model as M  # noqa: E402
 
-PAGES = ["index.html", "results.html", "engines.html", "campaigns.html", "submit.html", "data/results.json",
-         "assets/style.css", "assets/results.js", "assets/table.js"]
+PAGES = ["index.html", "data.html", "results.html", "engines.html", "data/results.json", "assets/style.css",
+         "assets/results.js", "assets/table.js", "assets/map.js", "assets/leaflet/leaflet.js", "assets/leaflet/leaflet.css"]
 FIELDS = ["workload", "scale", "engine", "version", "status", "viable", "runs", "wall_s", "wall_median_s", "rss_mb",
           "mem_cap", "triples", "equivalent", "note", "date", "campaign", "digest", "time_limit_s"]
 
@@ -51,14 +51,81 @@ def test_every_referenced_file_exists(built):
             assert os.path.exists(target), "%s: %s" % (os.path.relpath(page, out), ref)
 
 
-def test_figures_referenced(built):
+def test_figures(built):
+    """One main figure (lanes by challenge) and the largest size; no panel per engine."""
     out, data = built
     latest = M.latest_campaign(data)
-    for name in ("panels", "lanes", "largest"):
+    for name in ("lanes", "largest"):
         for ext in ("svg", "png"):
             assert os.path.exists(os.path.join(out, "figures", latest, "%s.%s" % (name, ext)))
+    assert not glob.glob(os.path.join(out, "figures", "*", "panels.*"))
     text = open(os.path.join(out, "results.html"), encoding="utf-8").read()
-    assert "figures/%s/panels.svg" % latest in text and "figures/real-feeds.svg" in text
+    assert "figures/%s/lanes.svg" % latest in text and "panels" not in text and "real-feeds" not in text
+    assert "figures/real-feeds.svg" in open(os.path.join(out, "data.html"), encoding="utf-8").read()
+
+
+def test_every_table_is_sortable(built):
+    out, _ = built
+    for page in glob.glob(os.path.join(out, "**", "*.html"), recursive=True):
+        text = open(page, encoding="utf-8").read()
+        tables = re.findall(r"<table[^>]*>", text)
+        assert all('class="sortable"' in t for t in tables), page
+        for head in re.findall(r"<thead><tr>(.*?)</tr></thead>", text, re.S):
+            assert head.count("<th") == head.count("<button"), page
+        if tables:
+            assert "assets/table.js" in text, page
+
+
+def test_versions_by_release_name(built):
+    _, data = built
+    labels = {v["engine"]: [] for v in data["versions"]}
+    for v in data["versions"]:
+        labels[v["engine"]].append(v["label"])
+    assert labels["pysparql-generate-translated"] == ["0.4.4 + rml2sg 0.5.4"]
+    assert labels["sg-java-translated"] == ["2.6.4 + rml2sg 0.5.4"]
+    assert labels["pysparql-generate"] == ["0.4.4"] and labels["sg-java"] == ["2.6.4"]
+    assert not any(re.search(r"\b[0-9a-f]{10}\b", lab) for v in labels.values() for lab in v if "development" not in lab)
+    # our own engines: one version per campaign, nothing older in the rows
+    for e in M.OWN:
+        assert len({r["version"] for r in data["rows"] if r["engine"] == e and r["version"]}) <= 1
+
+
+def test_madrid_reference_is_not_a_campaign(built):
+    _, data = built
+    assert all(c["kind"] != "reference" and not c["id"].startswith("madrid") for c in data["campaigns"])
+    assert {"sg-java-translated", "pysparql-generate-translated", "morph-kgc", "flexrml", "sdm-rdfizer"} <= set(data["fits"])
+    assert "burp" not in data["fits"]
+    a, b, n = data["fits"]["flexrml"]
+    assert n == 3 and b > 0
+
+
+def test_fit_on_relative_error():
+    a, b, n = M.fit([(1e5, 2.0), (1e6, 11.0), (1e7, 101.0)])
+    assert n == 3 and abs(b * 1e6 - 10.0) < 0.5 and abs(a - 1.0) < 0.5
+    assert M.fit([(1e5, 2.0)]) is None
+
+
+def test_map_layers_within_budget():
+    web = os.path.join(ROOT, "maps", "web")
+    files = glob.glob(os.path.join(web, "*.geojson"))
+    assert files, "maps/web/ has no layer"
+    assert sum(os.path.getsize(f) for f in files) <= 4_000_000
+    for f in files:
+        d = json.load(open(f, encoding="utf-8"))
+        assert d["type"] == "FeatureCollection" and d["features"]
+
+
+def test_leaflet_integrity(built):
+    import base64
+    import hashlib
+    out, _ = built
+    text = open(os.path.join(out, "data.html"), encoding="utf-8").read()
+    for name, sri in B.LEAFLET_SRI.items():
+        raw = open(os.path.join(out, "assets", "leaflet", name), "rb").read()
+        assert sri == "sha256-" + base64.b64encode(hashlib.sha256(raw).digest()).decode()
+        assert 'integrity="%s"' % sri in text
+    assert "tile.openstreetmap.org" in open(os.path.join(out, "assets", "map.js"), encoding="utf-8").read()
+    assert "OpenStreetMap</a> contributors" in open(os.path.join(out, "assets", "map.js"), encoding="utf-8").read()
 
 
 def test_every_status_has_a_symbol():
@@ -86,7 +153,7 @@ def test_results_json(built):
 
 def test_provisional_on_results_pages(built):
     out, data = built
-    for p in ["results.html", "engines.html", "campaigns.html"] + ["campaigns/%s.html" % c["id"] for c in data["campaigns"]]:
+    for p in ["results.html", "engines.html"] + ["campaigns/%s.html" % c["id"] for c in data["campaigns"]]:
         assert "Provisional numbers" in open(os.path.join(out, p), encoding="utf-8").read(), p
 
 
@@ -173,6 +240,39 @@ def test_carried_rows_keep_their_campaign(tmp_path):
 
 def test_campaign_of():
     assert M.campaign_of("2027-Q1") == ("2027-Q1", "quarterly", "2027-03-01")
-    assert M.campaign_of("validation-2026-11-28-v1") == ("2026-11-28", "provisional", "2026-11-28")
+    assert M.campaign_of("validation-2026-11-28-v1") == ("provisional", "provisional", "2026-11-28")
+    assert M.campaign_of("madrid-2026-11-29") == ("madrid", "reference", "2026-11-29")
     assert M.campaign_of("tmp") is None
-    assert M.campaign_of("2026-11-28")[2] < M.campaign_of("2026-Q4")[2]
+    assert M.campaign_of("gtfs-france-2026-11-28")[2] < M.campaign_of("2026-Q4")[2]
+
+
+def test_short_version():
+    rel = M.releases()
+    assert M.short_version("pysparql-generate-translated", "pysparql-generate 53e856329b + rml2sparql-generate d81cdee", rel) == "0.4.4 + rml2sg 0.5.4"
+    assert M.short_version("sg-java-translated", "2.6.4 (release) + rml2sparql-generate d81cdee", rel) == "2.6.4 + rml2sg 0.5.4"
+    assert M.short_version("pysparql-generate", "pysparql-generate 0123456789", rel) == "0123456789"   # no tag: the commit
+    assert M.short_version("sdm-rdfizer", "4.7 [patches: Add a base_iri option, Fix join conditions]", rel) == "4.7 + 2 patches"
+    assert M.short_version("morph-kgc", "2.10.0 [patches: main 979ade7, Read RML-IO (x, Accept y]", rel) == "2.10.0 + 2 patches"
+
+
+def test_own_engines_latest_version_only(tmp_path):
+    root = fixture_root(tmp_path, {"gtfs-france-2026-11-28": ([
+        row("gtfs-france-cities", "1", "sg-java-translated", "2.6.3 (release) + rml2sparql-generate 634b2fa", "5.0", "2026-11-28T10:00:00"),
+        row("gtfs-france-cities", "2", "sg-java-translated", "2.6.3 (release) + rml2sparql-generate 634b2fa", "6.0", "2026-11-28T10:01:00"),
+        row("gtfs-france-cities", "1", "sg-java-translated", "2.6.4 (release) + rml2sparql-generate d81cdee", "4.0", "2026-11-29T10:00:00"),
+        row("gtfs-france-cities", "1", "morph-kgc", "2.10.0", "3.0", "2026-11-28T09:00:00")], None)})
+    data = M.load(root)
+    sg = [r for r in data["rows"] if r["engine"] == "sg-java-translated"]
+    assert [r["vlabel"] for r in sg] == ["2.6.4 + rml2sg 0.5.4"]
+
+
+def test_population_optional(tmp_path):
+    root = fixture_root(tmp_path, {"2027-Q1": ([row("gtfs-france-cities", "1", "morph-kgc", "2.10.0", "5.0", "2027-03-02T10:00:00")], None)})
+    out = str(tmp_path / "site")
+    B.build(out, root=root)
+    assert "n/a" in open(os.path.join(out, "data.html"), encoding="utf-8").read()
+    with open(os.path.join(root, "snapshot", "population.csv"), "w", encoding="utf-8") as f:
+        f.write("feed,sirens,authorities,population,source\nr83962,242000354,CA de Bastia,61234,test\n")
+    out2 = str(tmp_path / "site2")
+    B.build(out2, root=root)
+    assert "61,234" in open(os.path.join(out2, "data.html"), encoding="utf-8").read()

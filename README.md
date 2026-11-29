@@ -54,7 +54,10 @@ the data (about 25 GB once built) on another file system.
 | `maps/` | maps of the scales (`gtfs_france/maps.py`) |
 | `scripts/runs.sh` | the engines one at a time, with their patches (`scripts/patched_runs.sh` of kgc-bench) |
 | `tests/` | tests of the package, of the site and of the quarterly cycle |
-| `site/` | the results site, served by GitHub Pages: built from `results/`, `snapshot/` and `maps/` by `scripts/build_site.py` (`scripts/site_model.py`, `scripts/site_figures.py`, `scripts/site_assets/`) |
+| `site/` | the results site, served by GitHub Pages: built from `results/`, `snapshot/` and `maps/` by `scripts/build_site.py` (`scripts/site_model.py`, `scripts/site_figures.py`, `scripts/site_assets/` with Leaflet 1.9.4) |
+| `maps/web/` | the layers of the interactive map of the site, simplified GeoJSON (`python3 -m gtfs_france.maps --only web`) |
+| `results/madrid-*` | GTFS-Madrid-Bench on the same workstation: the reference of the Madrid fit of the main figure, not a campaign of GTFS France |
+| `scripts/population.py` | the inhabitants that each feed serves (`snapshot/population.csv`, optional), from the base of the transport authorities of Cerema |
 | `MAINTENANCE.md`, `scripts/quarterly.py`, `scripts/campaign.sh`, `scripts/campaign-plan.tsv`, `submissions/` | the quarterly cycle: submissions of engines, incremental campaigns on the dedicated server, publication |
 
 The data are **not** in git (`data/` is ignored). `python3 -m gtfs_france.snapshot` rebuilds

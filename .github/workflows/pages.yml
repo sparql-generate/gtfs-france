@@ -20,6 +20,7 @@ on:
       - "scripts/site_model.py"
       - "scripts/site_figures.py"
       - "scripts/site_assets/**"
+      - "scripts/site_releases.csv"
       - "CITATION.cff"
       - ".github/workflows/pages.yml"
   workflow_dispatch:

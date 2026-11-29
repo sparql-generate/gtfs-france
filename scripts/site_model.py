@@ -148,18 +148,48 @@ def level_key(series, scale):
 
 
 # ---------------------------------------------------------------------------------- versions
-def short_version(engine, version):
-    """A short label of a version string of perf.csv (the full string stays in the data)."""
+# Commits of our own components named by their release tag (scripts/site_releases.csv, checked
+# with `git tag --points-at`); a commit without a tag keeps its short hash.
+RELEASES_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site_releases.csv")
+
+
+def releases(path=RELEASES_CSV):
+    out = {}
+    if os.path.exists(path):
+        with open(path, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                out[(r["component"], r["commit"])] = r["release"]
+    return out
+
+
+def _release(component, commit, rel):
+    for (c, h), v in rel.items():
+        if c == component and (h.startswith(commit) or commit.startswith(h)):
+            return v
+    return commit[:10]
+
+
+def count_patches(text):
+    """The number of patches in the patch list of a version string ('main <hash>' is the base,
+    not a patch); the subjects are cut, so they are split before a capital letter."""
+    items = [x for x in re.split(r",\s+(?=[A-Z])", text) if x.strip() and not re.match(r"^main [0-9a-f]{7,}", x.strip())]
+    return len(items)
+
+
+def short_version(engine, version, rel=None):
+    """A short label of a version string of perf.csv, by release name (the full string stays in
+    the data): '2.6.4 (release) + rml2sparql-generate d81cdee' -> '2.6.4 + rml2sg 0.5.4'."""
+    rel = releases() if rel is None else rel
     v = (version or "").strip()
-    patched = False
-    m = re.match(r"^(.*?)\s*\[patches:.*$", v, re.S)
+    npatch = None
+    m = re.match(r"^(.*?)\s*\[patches:\s*(.*?)\]?\s*$", v, re.S)
     if m:
-        v, patched = m.group(1).strip(), True
-    if v.startswith("pysparql-generate "):
-        v = v[len("pysparql-generate "):]
-    v = v.replace(" (release)", "").replace("rml2sparql-generate ", "rml2sg ")
-    if patched:
-        v += " + patches"
+        v, npatch = m.group(1).strip(), count_patches(m.group(2))
+    v = re.sub(r"^pysparql-generate ([0-9a-f]{7,40})\b", lambda m: _release("pysparql-generate", m.group(1), rel), v)
+    v = re.sub(r"rml2sparql-generate ([0-9a-f]{7,40})\b", lambda m: "rml2sg " + _release("rml2sparql-generate", m.group(1), rel), v)
+    v = v.replace(" (release)", "")
+    if npatch is not None:
+        v += " + %d patch%s" % (npatch, "" if npatch == 1 else "es")
     return v or "unknown"
 
 
@@ -169,21 +199,32 @@ def patches_of(version):
     return m.group(1).strip() if m else ""
 
 
+# Our own engines (SPARQL-Generate, pysparql-generate): only their latest version is shown.
+OWN = ("sg-java", "sg-java-translated", "pysparql-generate", "pysparql-generate-translated")
+
+
 # ---------------------------------------------------------------------------------- campaigns
 QUARTER = re.compile(r"^(\d{4})-Q([1-4])$")
 DATE = re.compile(r"(\d{4}-\d{2}-\d{2})")
 CUTOFF = {1: "03-01", 2: "06-01", 3: "09-01", 4: "12-01"}
+PROVISIONAL = "provisional"
 
 
 def campaign_of(dirname):
-    """-> (campaign id, kind, sort key) of a directory name of results/, or None."""
+    """-> (campaign id, kind, sort key) of a directory name of results/, or None.
+
+    results/<YYYY-Qn>/: a quarterly campaign; results/madrid-*: the GTFS-Madrid-Bench reference
+    (kind "reference", never a campaign of GTFS France); any other directory with a date: the
+    provisional runs made before the quarterly cycle, one campaign for all of them."""
     m = QUARTER.match(dirname)
     if m:
         y, q = int(m.group(1)), int(m.group(2))
         return dirname, "quarterly", "%d-%s" % (y, CUTOFF[q])
     m = DATE.search(dirname)
+    if m and dirname.startswith("madrid-"):
+        return "madrid", "reference", m.group(1)
     if m:
-        return m.group(1), "provisional", m.group(1)
+        return PROVISIONAL, "provisional", m.group(1)
     return None
 
 
@@ -243,6 +284,8 @@ def discover(results_dir):
         camp = camps.setdefault(cid, dict(id=cid, kind=kind, sort=key, dirs=[], record=None, machine=[],
                                           control=None))
         camp["dirs"].append(name)
+        camp["sort"] = min(camp["sort"], key)
+        camp.setdefault("dates", []).append(key)
         m = read_json(os.path.join(d, "machine.json"))
         if m:
             camp["machine"] += m if isinstance(m, list) else [m]
@@ -311,6 +354,8 @@ def load(root=ROOT):
     facts = read_json(os.path.join(root, "snapshot", "facts.json"))
     feeds_of = {(s["series"], s["scale"]): len(s["feeds"].split()) for s in scales}
     camps = discover(results)
+    reference = camps.pop("madrid", None)
+    rel = releases()
     rows = []
     for cid, camp in camps.items():
         raw = []
@@ -344,7 +389,7 @@ def load(root=ROOT):
             rows.append(dict(
                 campaign=cid, measured_in=r["_measured_in"], carried=r["_measured_in"] != cid,
                 date=(r.get("date") or "")[:19], workload=r["workload"], scale=r["scale"],
-                engine=r["engine"], version=r.get("version", ""), vlabel=short_version(r["engine"], r.get("version", "")),
+                engine=r["engine"], version=r.get("version", ""), vlabel=short_version(r["engine"], r.get("version", ""), rel),
                 raw_status=r.get("status", ""), status=sym, t=t, limit=limit, rss=_num(r.get("rss_mb")),
                 cap=r.get("mem_cap") or None, triples=int(r["triples"]) if r.get("triples") else None,
                 n=n, runs=int(r["runs"]) if (r.get("runs") or "").isdigit() else None,
@@ -365,6 +410,13 @@ def load(root=ROOT):
                         cap=None, triples=None, n=triples.get((w, s)), runs=None, translation_s=None,
                         challenge=ch, role=role, series=series, level=level_label(series, s),
                         lkey=list(level_key(series, s)), fig=True, source=""))
+    # our own engines: only the version measured last in each campaign
+    last = {}
+    for r in rows:
+        if r["engine"] in OWN and r["version"]:
+            k = (r["campaign"], r["engine"])
+            last[k] = max(last.get(k, ("", "")), (r["date"], r["version"]))
+    rows = [r for r in rows if not (r["engine"] in OWN and r["version"] and r["version"] != last[(r["campaign"], r["engine"])][1])]
     # versions: id, rank (measured last = highest) per (campaign, engine)
     vmap = {}
     for r in rows:
@@ -406,7 +458,9 @@ def load(root=ROOT):
     engines = sorted({r["engine"] for r in rows}, key=engine_order)
     rows.sort(key=lambda r: (camps[r["campaign"]]["sort"], challenge_order(r["challenge"]), r["workload"],
                              r["lkey"], engine_order(r["engine"]), r["date"]))
-    return dict(campaigns=campaigns, rows=rows, versions=versions, engines=engines, scales=scales, facts=facts)
+    madrid = madrid_rows(results, reference, rel) if reference else []
+    return dict(campaigns=campaigns, rows=rows, versions=versions, engines=engines, scales=scales, facts=facts,
+                madrid=madrid, fits=fits(madrid), reference=reference, population=population(root))
 
 
 def engine_order(e):
@@ -446,3 +500,81 @@ def default_view(rows, campaign):
 
 def latest_campaign(data):
     return data["campaigns"][-1]["id"] if data["campaigns"] else None
+
+
+# ---------------------------------------------------------------------------------- Madrid fit
+MADRID_TRIPLES = 395953    # distinct triples of GTFS-Madrid-Bench at scale 1 (official mapping)
+
+
+def madrid_rows(results, reference, rel=None):
+    """The rows of GTFS-Madrid-Bench (workload gtfs) of the reference directories: the latest per
+    (scale, engine), with the distinct triples of the scale."""
+    latest = {}
+    for name in reference["dirs"]:
+        p = os.path.join(results, name, "perf.csv")
+        if not os.path.exists(p):
+            continue
+        for r in read_csv(p):
+            if r["workload"] != "gtfs":
+                continue
+            k = (r["scale"], r["engine"])
+            if k not in latest or r.get("date", "") >= latest[k].get("date", ""):
+                latest[k] = r
+    out = []
+    for (sc, e), r in sorted(latest.items(), key=lambda kv: (float(kv[0][0]), engine_order(kv[0][1]))):
+        t = _num(r.get("wall_median_s")) or _num(r.get("wall_s"))
+        out.append(dict(scale=sc, engine=e, version=r.get("version", ""), vlabel=short_version(e, r.get("version", ""), rel),
+                        status=r.get("status"), t=t if r.get("status") == "ok" else None,
+                        n=int(float(sc) * MADRID_TRIPLES), limit=_num(r.get("time_limit_s")), rss=_num(r.get("rss_mb"))))
+    return out
+
+
+def fit(points):
+    """t = a + b n by least squares on the relative error over the finished runs: minimise
+    sum(((a + b n_i) - t_i) / t_i)^2. None with fewer than two points."""
+    pts = [(n, t) for n, t in points if t and t > 0]
+    if len(pts) < 2:
+        return None
+    w = [1.0 / (t * t) for _, t in pts]
+    s0 = sum(w)
+    s1 = sum(wi * n for wi, (n, _) in zip(w, pts))
+    s2 = sum(wi * n * n for wi, (n, _) in zip(w, pts))
+    y0 = sum(wi * t for wi, (_, t) in zip(w, pts))
+    y1 = sum(wi * n * t for wi, (n, t) in zip(w, pts))
+    det = s0 * s2 - s1 * s1
+    if det == 0:
+        return None
+    a = (y0 * s2 - y1 * s1) / det
+    b = (s0 * y1 - s1 * y0) / det
+    return (a, b, len(pts))
+
+
+def fits(madrid):
+    """{engine: (a, b, points)} of the engines with at least two finished Madrid runs."""
+    out = {}
+    for e in sorted({r["engine"] for r in madrid}):
+        f = fit([(r["n"], r["t"]) for r in madrid if r["engine"] == e and r["status"] == "ok"])
+        if f and f[1] > 0:
+            out[e] = f
+    return out
+
+
+# ---------------------------------------------------------------------------------- population
+def population(root=ROOT):
+    """{feed: (population, source)} from snapshot/population.csv when it exists (optional):
+    the population of the territory that the transport authority of the feed serves."""
+    p = os.path.join(root, "snapshot", "population.csv")
+    out = {}
+    if os.path.exists(p):
+        for r in read_csv(p):
+            if r.get("population"):
+                out[r["feed"]] = (int(float(r["population"])), r.get("source", ""))
+    return out
+
+
+def scale_population(pop, feeds):
+    """The population of a scale: the sum over its feeds, or None when one is unknown."""
+    vals = [pop.get(f) for f in feeds]
+    if not vals or any(v is None for v in vals):
+        return None
+    return sum(v[0] for v in vals)
