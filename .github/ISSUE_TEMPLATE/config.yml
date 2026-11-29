@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Engines, adapters and the harness (kgc-bench)
+    url: https://github.com/sparql-generate/kgc-bench/issues
+    about: Questions on the harness, the engine adapters, the fingerprint of the outputs, and pull requests with an adapter.
+  - name: The RML specifications
+    url: https://github.com/kg-construct
+    about: Questions on RML itself go to the W3C Knowledge Graph Construction Community Group.
+  - name: The data of the National Access Point
+    url: https://transport.data.gouv.fr
+    about: Questions on a feed go to its producer, through the page of its dataset.

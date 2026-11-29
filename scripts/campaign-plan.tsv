@@ -1,0 +1,32 @@
+# The campaign plan of GTFS France: the runs of a quarterly campaign, in this order.
+# Tab-separated. Read by scripts/quarterly.py (plan) and run by scripts/campaign.sh (server).
+# Its SHA-256 is part of the measurement context: changing a line makes the next campaign a full run.
+#
+# kind      defaults: the environment of every run; control: the control set, run every quarter
+#           (drift of the machine); run: a step of the campaign
+# engines   explicit engine names of the harness, or groups: @rml (the RML engines, and the
+#           accepted RML submissions of submissions/adapters.csv), @own (the engines of the
+#           hand-written queries of C1 to C3, and the accepted ones of that group); -name
+#           removes an engine (Morph-KGC and FlexRML do not read RML-LV and RML-CC)
+# env       VAR=value words added to the environment of the step (no spaces in a value)
+#
+# A run over the time limit or over the memory limit is not tried at the larger scales of the
+# same workload for that engine (the first-failure rule of the harness).
+id	kind	challenge	workloads	scales	engines	env
+DEFAULTS	defaults	-	-	-	-	RUNS=3 TIMEOUT=600 MEM_CAP=24G KGC_BENCH_MEM_CAP=24G KGC_BENCH_MEM_TOTAL=24G
+K1	control	Madrid	gtfs	1 10	morph-kgc	RUNS=5
+K2	control	official	gtfs-france-cities	3	morph-kgc	RUNS=5
+R1	run	official	gtfs-france-rail gtfs-france-rail-feeds	3	@rml	-
+R2	run	official	gtfs-france-cities	1 2 3 4 5 6 7 8 9 10	@rml	-
+R3	run	official, C4	gtfs-france-cities gtfs-france-cities-feeds	11	@rml	TIMEOUT=3600
+R4	run	C4	gtfs-france-k gtfs-france-k-feeds	10 50 100	@rml	-
+R5	run	C5	gtfs-france-cities-shapes gtfs-france-cities-shapes0	1 2 3 5 6 8 9 10	@rml	-
+R6	run	C6	gtfs-france-cities-lv-join	1 2 3 4 5 6 7 8 9 10	@rml -morph-kgc -flexrml	-
+R7	run	C7	gtfs-france-cities-lists	1 2 3 5 6 8 9 10	@rml -morph-kgc -flexrml	-
+R8	run	C9	gtfs-france-cities-fn-subject gtfs-france-cities-fn-subject0 gtfs-france-cities-fn-subject-nojoin gtfs-france-cities-fn-subject0-nojoin	1 2 3 4 5 6 7 8 9 10	@rml	-
+R9	run	C10	gtfs-france-cities-raw	1 2 3 4 5 6 7 8 9 10	@rml	-
+R10	run	C8	gtfs-france-catalog	1 3 10 30 100	@rml -morph-kgc -flexrml	-
+R0a	run	C1, C2, C3	gtfs-france-cities-stops gtfs-france-cities-trip-bounds gtfs-france-cities-issues	1 2 3 4 5 6 7 8 9 10	@own	-
+R0b	run	C2	gtfs-france-cities-geometry	1 2 3 5 6 8 9 10	@own	-
+R0c	run	C1, C2, C3	gtfs-france-k-stops gtfs-france-k-geometry gtfs-france-k-trip-bounds gtfs-france-k-issues	10 50 100	@own	-
+R11	run	Madrid	gtfs gtfs-inverted gtfs-denorm-k6	1 10 100	@rml	-

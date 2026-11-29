@@ -1,0 +1,6 @@
+# Code owners of GTFS France: they review the pull requests that touch these paths.
+# The current maintainer only, for now. Co-maintainers (for instance members of the W3C Knowledge
+# Graph Construction Community Group, see MAINTENANCE.md, Governance) are added here, e.g.
+#   *            @maximelefrancois86 @<co-maintainer>
+#   /results/    @<co-maintainer>
+*       @maximelefrancois86

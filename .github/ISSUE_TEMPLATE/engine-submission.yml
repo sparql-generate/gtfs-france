@@ -1,0 +1,127 @@
+name: Engine submission
+description: Ask for a new engine, or a new version of a listed engine, to be measured in the next quarterly campaign of GTFS France.
+title: "[engine] <name> <version>"
+labels: ["engine-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for submitting an engine. The maintainer measures the submissions accepted before the
+        cut-off date of a quarter (1 March, 1 June, 1 September, 1 December) in the campaign of that quarter,
+        under the rules of [MAINTENANCE.md](../blob/main/MAINTENANCE.md).
+
+        The maintainer never runs the commands of this form as written: they are read, reviewed, and turned
+        into an engine adapter and a version pin committed to
+        [kgc-bench](https://github.com/sparql-generate/kgc-bench) (or to this repository). Only then is the submission measured in a campaign. A pull request to kgc-bench with the adapter is welcome: with it, the review is quicker.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Submission type
+      options:
+        - New engine
+        - New version of a listed engine
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Engine name
+      description: The name of the engine, as its authors write it (for a listed engine, as on the Engines page of the site).
+      placeholder: e.g. Morph-KGC
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version, tag or commit
+      description: An immutable reference. A branch name is not enough; give a tag, a release version or a full commit hash.
+      placeholder: e.g. 2.11.0, or v1.2.0, or 3f9c2a1e…
+    validations:
+      required: true
+  - type: input
+    id: release_url
+    attributes:
+      label: Release URL
+      description: Where this version is published (release page, package index, archive with a DOI).
+      placeholder: https://…
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Licence
+      description: The licence of the engine, as an SPDX identifier when there is one. The engine must be redistributable or downloadable by anyone, so that the campaign can be reproduced.
+      placeholder: e.g. Apache-2.0
+    validations:
+      required: true
+  - type: textarea
+    id: install
+    attributes:
+      label: How to build or install it (pinned and reproducible)
+      description: |
+        The commands that fetch and build this exact version on Linux (x86-64), with the versions of the
+        toolchain (JDK, Python, Node…) and a checksum of every downloaded artefact. No `latest`, no unpinned
+        dependency. The maintainer reviews them; they are not executed as written.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: run
+    attributes:
+      label: Command line
+      description: |
+        The command that runs one RML mapping and writes N-Triples (or N-Quads) to a file: how the mapping,
+        the base IRI and the output are given, and the options you recommend for large inputs (threads,
+        memory). The harness gives every engine the same memory and time limits.
+      render: shell
+    validations:
+      required: true
+  - type: checkboxes
+    id: modules
+    attributes:
+      label: RML modules supported
+      description: The modules of the RML specifications (W3C KG-Construct CG) that this version reads.
+      options:
+        - label: RML-Core
+        - label: RML-IO (sources and targets)
+        - label: RML-LV (logical views; C6, C8)
+        - label: RML-CC (collections and containers; C7)
+        - label: RML-FNML (functions; C9, C10)
+        - label: RML-star
+        - label: R2RML / legacy RML (rml.io namespace)
+  - type: textarea
+    id: features
+    attributes:
+      label: Other features or known limitations
+      description: Anything that affects the measurement, e.g. parts of a module not supported, a streaming mode, a known issue.
+  - type: textarea
+    id: contact
+    attributes:
+      label: Contact and maintainer
+      description: Who maintains this engine and answers about its results (names, GitHub handles, an e-mail address if you wish).
+    validations:
+      required: true
+  - type: dropdown
+    id: preview
+    attributes:
+      label: Results before publication
+      description: The maintainer can post the results in this issue before they are published, so that you can check them and answer (two weeks).
+      options:
+        - Yes, show us the results before publication
+        - No, publish them with the campaign
+    validations:
+      required: true
+  - type: checkboxes
+    id: agreement
+    attributes:
+      label: Measurement rules
+      description: The rules of MAINTENANCE.md, the same for every engine.
+      options:
+        - label: I accept the limits of a run (the same memory and time limits for every engine, stated with the results).
+          required: true
+        - label: I accept the first-failure rule (an engine over a limit at one scale is not run at the larger scales of the same workload).
+          required: true
+        - label: I accept that outputs are checked by fingerprint against the reference output, and that an output that differs is reported as such (it can be contested with a result dispute).
+          required: true
+        - label: I accept that the results, the version measured and the adapter are public.
+          required: true

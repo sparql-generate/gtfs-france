@@ -1,0 +1,55 @@
+name: Result dispute
+description: Contest the status of a published result (output differs, engine error, time-out, out of memory, mapping not read).
+title: "[dispute] <engine> <workload> <scale>"
+labels: ["result-dispute"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when a status of the results page looks wrong to you, for instance an output reported as
+        different from the reference output that you consider equivalent. The maintainer answers in this issue;
+        a corrected status is published with the next build of the site, and the correction is recorded in the
+        history of `results/`.
+  - type: input
+    id: campaign
+    attributes:
+      label: Campaign
+      placeholder: e.g. 2027-Q1
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Engine and version
+      placeholder: e.g. SDM-RDFizer 4.7.5.15.4.1 + patches
+    validations:
+      required: true
+  - type: input
+    id: task
+    attributes:
+      label: Workload and scale
+      description: As in the table of the results page.
+      placeholder: e.g. gtfs-france-k, 100
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status contested
+      options:
+        - output differs
+        - engine error
+        - over time limit
+        - out of memory
+        - mapping not read
+        - not run
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why the status should change
+      description: For an output that differs, the triples that differ and why they are equivalent (or why the reference output is wrong), with references to the RML specifications.
+    validations:
+      required: true
