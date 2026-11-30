@@ -96,3 +96,7 @@ svg.fig .series { fill: none; stroke: var(--faint); stroke-width: .9; opacity: .
 .leaflet-container { font: inherit; }
 .leaflet-popup-content table { font-size: .85rem; }
 .leaflet-popup-content th, .leaflet-popup-content td { padding: .1rem .4rem; position: static; background: none; }
+.stop-popup .routes { margin-top: .3rem; line-height: 1.7; }
+.stop-popup .mode { color: #555; font-size: .8rem; margin-right: .2rem; }
+.route { display: inline-block; min-width: 1.4em; padding: 0 .3em; border-radius: .25em; font-size: .8rem; font-weight: 600; text-align: center; line-height: 1.4; }
+.leaflet-control-layers .swatch { display: inline-block; width: .8em; height: .8em; border-radius: 50%; margin-right: .3em; vertical-align: -.05em; }

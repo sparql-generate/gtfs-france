@@ -258,10 +258,8 @@ def data_page(data, made, networks):
            num(r["rows"]), num(r["mb"], 1), num(r["triples"]) if r["triples"] else "–",
            ("×%s" % num(r["madrid"], 1 if r["madrid"] < 100 else 0)) if r["madrid"] else "–",
            num(r["population"]) if r["population"] else "n/a") for r in rows)
-    maps = [("maps/scales-cities.png", "Map of metropolitan France with each city of the series in a magnifying circle, the rail core on the tracks and the regional aggregate of Auvergne-Rhône-Alpes.",
-             "Each city of the series is drawn in a magnifying circle at its own scale, from the shapes of its feed. The rail core runs on the tracks, and the regional aggregate of Auvergne-Rhône-Alpes is drawn in place."),
-            ("maps/scales-cities-coaches.png", "The same map with the coaches of the rail core drawn on the roads.",
-             "On this version of the map, the coaches of the rail core are routed on the roads of IGN ROUTE 500."),
+    maps = [("maps/scales-cities-coaches.png", "Map of metropolitan France with each city of the series in a magnifying circle, the rail core with its trains on the tracks and its coaches on the roads, and the regional aggregate of Auvergne-Rhône-Alpes.",
+             "Each city of the series is drawn in a magnifying circle at its own scale, from the shapes of its feed. The trains of the rail core run on the tracks and its coaches on the roads of IGN ROUTE 500, and the regional aggregate of Auvergne-Rhône-Alpes is drawn in place."),
             ("maps/scales-territory.png", "Map of every stop of the whole territory and of the k series, with the overseas feeds in insets.",
              "The whole territory is drawn with every stop of its feeds, and the feeds of the k series by tier of size, with the overseas feeds in insets.")]
     maps_html = "".join('<figure class="maps"><a href="%s"><img src="%s" alt="%s" loading="lazy"></a><figcaption>%s</figcaption></figure>'
@@ -270,9 +268,12 @@ def data_page(data, made, networks):
     if networks.get("networks"):
         interactive = """
 <h3>Interactive map</h3>
-<p>On this map the networks of the cities, the rail core and its coaches can be shown or hidden, and a click on a network
-brings up its level, feeds, trips, triples and inhabitants. The lines are simplified, so that the whole map weighs a few
-megabytes. The background tiles come from OpenStreetMap.</p>
+<p>On this map the networks of the cities, the rail core, its coaches and the feeds of k 10, k 50 and k 100 can be shown or
+hidden. A click on a network brings up its level, feeds, trips, triples and inhabitants. Each feed of the k series is a
+dot at the scale of the whole country and its lines appear when the map is zoomed in. From zoom level 13, a dot marks
+every served stop, one per station, and a click on it brings up its name and the routes whose trips call there. The
+lines are simplified, so that the map weighs a few megabytes, and the stops of a layer are fetched only when they are
+shown. The background tiles come from OpenStreetMap.</p>
 <div id="map" class="map js-only" role="region" aria-label="Interactive map of the networks of GTFS France"></div>
 <noscript><p>The interactive map needs JavaScript; the static maps above hold the same networks.</p></noscript>
 <script type="application/json" id="networks-data">%s</script>
@@ -504,13 +505,30 @@ def networks(data):
                     level_label=M.level_label(series, scale), city=M.SHORT_CITY.get(int(scale), r["label"]) if series == "cities" else r["label"],
                     feeds=r["feeds"], trips=r["trips"], triples=r["triples"], population=r["population"])
         if series == "cities" and os.path.exists(os.path.join(web, f)):
-            out["networks"].append(dict(info, layer="maps/web/" + f))
+            out["networks"].append(dict(info, layer="maps/web/" + f, stops=stops_file("stops-cities-%s.json" % scale)))
         if series == "rail":
             if os.path.exists(os.path.join(web, "rail.geojson")):
-                out["rail"] = dict(info, layer="maps/web/rail.geojson")
+                out["rail"] = dict(info, layer="maps/web/rail.geojson", stops=stops_file("stops-rail.json"))
             if os.path.exists(os.path.join(web, "coach.geojson")):
                 out["coach"] = dict(info, layer="maps/web/coach.geojson")
+    out["k"] = []
+    lo = 0
+    for tier, color in K_TIERS:
+        f = "k-%d.geojson" % tier
+        if os.path.exists(os.path.join(web, f)):
+            r = rows.get(("k", str(tier)), {})
+            out["k"].append(dict(tier=tier, first=lo + 1, color=color, layer="maps/web/" + f,
+                                 stops=stops_file("stops-k-%d.json" % tier), triples=r.get("triples"),
+                                 name=r.get("name")))
+        lo = tier
     return out
+
+
+K_TIERS = [(10, "#7a1f1f"), (50, "#d9682f"), (100, "#c99a1e")]   # the tiers of the k series on the maps
+
+
+def stops_file(name):
+    return "maps/web/" + name if os.path.exists(os.path.join(ROOT, "maps", "web", name)) else None
 
 
 # ---------------------------------------------------------------------------------- build

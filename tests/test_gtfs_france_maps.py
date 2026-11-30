@@ -154,3 +154,31 @@ def test_choose_place_and_overlaps():
     assert M.overlaps([box(0, 0, 10, 10)], [box(9, 9, 20, 20)]) == [(0, "other 0")]
     with pytest.raises(AssertionError):
         M.check_overlaps([box(0, 0, 10, 10), box(5, 5, 15, 15)], [])
+
+
+def test_mode():
+    assert [M.mode(t) for t in ("0", "1", "3", "109", "200", "700", "1400", "x")] == \
+        ["tram", "metro", "bus", "rail", "coach", "bus", "funicular", "other"]
+
+
+def test_stops_folded_into_stations_with_their_routes(feeds):
+    d = feeds / "c"
+    d.mkdir(parents=True)
+    write(d, "STOPS", "stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station\n"
+                      "S,Gare,45.0,4.0,1,\nq1,Gare quai 1,45.0001,4.0001,0,S\nq2,Gare quai 2,45.0002,4.0002,0,S\n"
+                      "p,Poste,45.1,4.1,0,\nn,Nowhere,45.2,4.2,0,\n")
+    write(d, "ROUTES", "route_id,route_short_name,route_long_name,route_type,route_color,route_text_color\n"
+                       "10,10,,3,FF0000,FFFFFF\n2,2,,3,zz,\nT,,Tram de la ville,0,,\n")
+    write(d, "TRIPS", "trip_id,route_id\nt1,10\nt2,2\nt3,T\n")
+    write(d, "STOP_TIMES", "trip_id,stop_id,stop_sequence\nt1,q1,1\nt1,p,2\nt2,q2,1\nt3,q1,1\nt3,p,2\n")
+    stops, routes = M.stop_routes("c")
+    by = {r.key: r for r in stops.itertuples()}
+    assert set(by) == {"S", "p"}                       # quays in their station, n has no trip
+    assert by["S"].name == "Gare" and set(by["S"].routes) == {"10", "2", "T"}
+    r = routes.set_index("route_id")
+    assert r.label["T"] == "Tram de la ville" and r.color["10"] == "FF0000" and r.color["2"] == ""
+    w = M.web_stops(["c"], {"c": "City"})
+    assert w["feeds"] == [["c", "City"]]
+    gare = next(s for s in w["stops"] if s[2] == "Gare")
+    # tram first, then the buses in natural order: 2 before 10
+    assert [w["routes"][i][0] for i in gare[3]] == ["Tram de la ville", "2", "10"] and gare[4] == 0

@@ -113,6 +113,12 @@ def test_map_layers_within_budget():
     for f in files:
         d = json.load(open(f, encoding="utf-8"))
         assert d["type"] == "FeatureCollection" and d["features"]
+    stops = glob.glob(os.path.join(web, "stops-*.json"))
+    assert sum(os.path.getsize(f) for f in stops) <= 8_000_000
+    for f in stops:
+        d = json.load(open(f, encoding="utf-8"))
+        assert d["stops"] and all(0 <= s[4] < len(d["feeds"]) and all(0 <= i < len(d["routes"]) for i in s[3])
+                                  for s in d["stops"])
 
 
 def test_leaflet_integrity(built):

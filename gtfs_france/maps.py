@@ -28,7 +28,9 @@ is Liberation Sans Narrow (matplotlib falls back to its default font without it)
 
   web/*.geojson         (--only web) the layers of the interactive map of the site: the network
                         of every city, the rail core on the tracks, its coaches on the roads,
-                        simplified (a few MB in all).
+                        the feeds of k 10, k 50 and k 100 by tier, simplified (a few MB in all);
+  web/stops-*.json      the served stops of each layer, one point per station, with their
+                        routes (fetched by the map only when it is zoomed in).
 
 Usage: python3 -m gtfs_france.maps [--only cities|territory|scales|coaches|web] [--out DIR] [--dpi 300]
 """
@@ -1436,6 +1438,157 @@ def _geojson(features, digits):
     return {"type": "FeatureCollection", "features": out}
 
 
+WEB_STOPS_BUDGET = 8_000_000   # bytes, all the stop files (fetched only when the map is zoomed in)
+
+MODES = [((0, 0), "tram"), ((1, 1), "metro"), ((2, 2), "rail"), ((3, 3), "bus"), ((4, 4), "ferry"),
+         ((5, 5), "cable tram"), ((6, 6), "aerial lift"), ((7, 7), "funicular"), ((11, 11), "trolleybus"),
+         ((12, 12), "monorail"), ((100, 199), "rail"), ((200, 299), "coach"), ((400, 499), "metro"),
+         ((700, 799), "bus"), ((800, 899), "trolleybus"), ((900, 999), "tram"), ((1000, 1299), "ferry"),
+         ((1300, 1399), "aerial lift"), ((1400, 1499), "funicular")]
+
+
+def mode(route_type):
+    """The mode of a GTFS route type, in a word (basic and extended types)."""
+    try:
+        t = int(route_type)
+    except (TypeError, ValueError):
+        return "other"
+    return next((m for (lo, hi), m in MODES if lo <= t <= hi), "other")
+
+
+def _calls(feed):
+    """The distinct (stop_id, route_id) pairs of the trips of a feed (DuckDB on the normalised
+    tables, pandas on an archive)."""
+    st = os.path.join(FEEDS, feed, "STOP_TIMES.csv")
+    tp = os.path.join(FEEDS, feed, "TRIPS.csv")
+    if os.path.exists(st) and os.path.exists(tp) and os.path.getsize(st) and os.path.getsize(tp):
+        import duckdb
+        con = duckdb.connect()
+        con.execute("SET memory_limit='8GB'")
+        con.execute("SET threads TO 4")
+        q = ("SELECT DISTINCT s.stop_id, t.route_id FROM read_csv(?, all_varchar=true, header=true) s "
+             "JOIN read_csv(?, all_varchar=true, header=true) t USING (trip_id)")
+        return con.execute(q, [st, tp]).df()
+    times = read_table(feed, "STOP_TIMES", ["trip_id", "stop_id"])
+    trips = read_table(feed, "TRIPS", ["trip_id", "route_id"])
+    return times.merge(trips, on="trip_id")[["stop_id", "route_id"]].drop_duplicates()
+
+
+def stop_routes(feed):
+    """The served stops of a feed for the interactive map: one point per station (a stop with a
+    parent station is folded into it), its name and the routes whose trips call there.
+    Returns (stops, routes): stops a DataFrame (key, name, lon, lat, routes: a tuple of route
+    ids), routes a DataFrame (route_id, label, mode, color, text). Cached."""
+    os.makedirs(CACHE, exist_ok=True)
+    cpath = os.path.join(CACHE, "stoproutes-%s.pkl" % feed)
+    if os.path.exists(cpath):
+        with open(cpath, "rb") as f:
+            return pickle.load(f)
+    s = read_table(feed, "STOPS", ["stop_id", "stop_name", "stop_lat", "stop_lon", "location_type", "parent_station"])
+    for c in ("stop_name", "location_type", "parent_station"):
+        if c not in s:
+            s[c] = None
+    s["lat"] = pd.to_numeric(s.stop_lat, errors="coerce")
+    s["lon"] = pd.to_numeric(s.stop_lon, errors="coerce")
+    ids = set(s.stop_id)
+    par = s.parent_station.fillna("")
+    s["key"] = np.where(par.isin(ids) & (par != ""), par, s.stop_id)
+    calls = _calls(feed)
+    calls["key"] = calls.stop_id.map(dict(zip(s.stop_id, s.key)))
+    calls = calls.dropna(subset=["key"])
+    served = calls.groupby("key").route_id.agg(lambda r: tuple(sorted(set(r))))
+    st = s.set_index("stop_id")
+    child = s[s.key != s.stop_id].groupby("key")[["lon", "lat"]].mean()
+    rows = []
+    for key, routes in served.items():
+        lon, lat = st.lon.get(key), st.lat.get(key)
+        if (pd.isna(lon) or pd.isna(lat) or (lon == 0 and lat == 0)) and key in child.index:
+            lon, lat = child.lon[key], child.lat[key]
+        if pd.isna(lon) or pd.isna(lat) or (lon == 0 and lat == 0):
+            continue
+        name = st.stop_name.get(key)
+        rows.append((key, "" if pd.isna(name) else str(name), float(lon), float(lat), routes))
+    stops = pd.DataFrame(rows, columns=["key", "name", "lon", "lat", "routes"])
+    r = read_table(feed, "ROUTES", ["route_id", "route_short_name", "route_long_name", "route_type",
+                                    "route_color", "route_text_color"])
+    for c in ("route_short_name", "route_long_name", "route_type", "route_color", "route_text_color"):
+        if c not in r:
+            r[c] = None
+    short, long_ = r.route_short_name.fillna("").str.strip(), r.route_long_name.fillna("").str.strip()
+    r["label"] = np.where(short != "", short, long_.str.slice(0, 40))
+    r["mode"] = r.route_type.map(mode)
+    hexa = r"^[0-9A-Fa-f]{6}$"
+    r["color"] = np.where(r.route_color.fillna("").str.match(hexa), r.route_color.fillna("").str.upper(), "")
+    r["text"] = np.where(r.route_text_color.fillna("").str.match(hexa), r.route_text_color.fillna("").str.upper(), "")
+    routes = r[["route_id", "label", "mode", "color", "text"]].reset_index(drop=True)
+    with open(cpath, "wb") as f:
+        pickle.dump((stops, routes), f)
+    return stops, routes
+
+
+MODE_ORDER = ["metro", "rail", "tram", "monorail", "funicular", "aerial lift", "cable tram", "trolleybus",
+              "bus", "coach", "ferry", "other"]
+
+
+def web_stops(feeds, titles=None):
+    """The stop file of a layer of the interactive map: {"feeds": [[feed, title]], "routes":
+    [[label, mode, color, text color]], "stops": [[lon, lat, name, [route...], feed]]}, the
+    routes of a stop ordered by mode, then by label."""
+    titles = titles or {}
+    out = {"feeds": [], "routes": [], "stops": []}
+    for fi, feed in enumerate(feeds):
+        out["feeds"].append([feed, titles.get(feed, feed)])
+        stops, routes = stop_routes(feed)
+        base = len(out["routes"])
+        idx = {}
+        rank = {}
+        for i, r in enumerate(routes.itertuples(index=False)):
+            idx[r.route_id] = base + i
+            rank[r.route_id] = (MODE_ORDER.index(r.mode) if r.mode in MODE_ORDER else len(MODE_ORDER),
+                                _natural(r.label))
+            out["routes"].append([r.label, r.mode, r.color, r.text])
+        for t in stops.itertuples(index=False):
+            rs = sorted((x for x in t.routes if x in idx), key=lambda x: rank[x])
+            out["stops"].append([round(t.lon, 5), round(t.lat, 5), t.name, [idx[x] for x in rs], fi])
+    return out
+
+
+def _natural(label):
+    """A sort key that puts 2 before 10."""
+    import re
+    return [(0, int(p), "") if p.isdigit() else (1, 0, p.lower()) for p in re.split(r"(\d+)", label or "") if p]
+
+
+K_LAYER = 150_000           # bytes, the feeds of one tier of the k series
+
+
+def k_lines(feeds, titles, rank):
+    """The networks of feeds of the k series, one feature per feed and kind of line, on the
+    finest grid that fits K_LAYER (as the cities, every shared stretch kept once)."""
+    nets = {f: city_lines(f)[0] for f in feeds}
+    for cell in (40.0, 80.0, 160.0, 320.0, 640.0, 1280.0, 2560.0):
+        feats = []
+        for feed in feeds:
+            if not nets[feed]:
+                continue
+            for heavy, g in _merged(_grid_edges(nets[feed], cell), cell, cell * 0.8).items():
+                feats.append(({"feed": feed, "title": titles.get(feed, feed), "rank": rank[feed] + 1,
+                               "heavy": heavy}, g))
+        fc = _geojson(feats, 5 if cell < 80 else 4 if cell < 320 else 3)
+        if len(json.dumps(fc, separators=(",", ":"))) <= K_LAYER:
+            break
+    return fc, cell
+
+
+def feed_titles():
+    """{feed: title} from snapshot/manifest.csv."""
+    p = os.path.join(WL, "manifest.csv")
+    if not os.path.exists(p):
+        return {}
+    with open(p, newline="", encoding="utf-8") as f:
+        return {r["feed"]: r["title"] for r in csv.DictReader(f)}
+
+
 def web_layers(out=None):
     """The layers of the interactive map of the site (maps/web/, GeoJSON in WGS 84, a few MB):
     the network of every city of the cities series (levels 1 to 10, the regional aggregate
@@ -1444,7 +1597,8 @@ def web_layers(out=None):
     out = out or os.path.join(BENCH, "maps", "web")
     os.makedirs(out, exist_ok=True)
     sc = scales()
-    written = {}
+    written, stops = {}, {}
+    titles_ = feed_titles()
     for (series, level), row in sorted(sc.items(), key=lambda kv: (kv[0][0], int(kv[0][1]))):
         if series != "cities" or row["feeds"].count(" ") or level == territory_scale(sc)[0]:
             continue
@@ -1457,6 +1611,7 @@ def web_layers(out=None):
                 break
         print("cities %s: grid of %d m" % (level, cell))
         written["cities-%s.geojson" % level] = fc
+        stops["stops-cities-%s.json" % level] = web_stops(row["feeds"].split(), titles_)
     rail = sc[("rail", "3")]["feeds"].split()
     for name, (acc, _, _) in (("rail", rail_on_tracks(rail)), ("coach", coaches_on_roads(rail))):
         cls = {}
@@ -1465,6 +1620,17 @@ def web_layers(out=None):
         merged = _merged(cls, GRID, GRID * 1.5)
         written["%s.geojson" % name] = _geojson([({"class": int(k), "trips_from": RAIL_CLASSES[k][0]}, g)
                                                  for k, g in merged.items()], 3)
+    stops["stops-rail.json"] = web_stops(rail, titles_)
+    k100 = sc[("k", "100")]["feeds"].split()
+    rank = {f: i for i, f in enumerate(k100)}
+    lo = 0
+    for hi, _, _ in K_TIERS:
+        tier = k100[lo:hi]
+        fc, tol = k_lines(tier, titles_, rank)
+        print("k %d: grid of %d m" % (hi, tol))
+        written["k-%d.geojson" % hi] = fc
+        stops["stops-k-%d.json" % hi] = web_stops(tier, titles_)
+        lo = hi
     total = 0
     for name, fc in written.items():
         p = os.path.join(out, name)
@@ -1475,6 +1641,16 @@ def web_layers(out=None):
     print("web layers: %d kB in all (budget %d kB)" % (total // 1000, WEB_BUDGET // 1000))
     if total > WEB_BUDGET:
         raise SystemExit("the web layers are over their budget")
+    total = 0
+    for name, d in stops.items():
+        p = os.path.join(out, name)
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
+        total += os.path.getsize(p)
+        print("wrote %s (%d stops, %d kB)" % (p, len(d["stops"]), os.path.getsize(p) // 1000))
+    print("stop files: %d kB in all (budget %d kB)" % (total // 1000, WEB_STOPS_BUDGET // 1000))
+    if total > WEB_STOPS_BUDGET:
+        raise SystemExit("the stop files are over their budget")
 
 
 def main():

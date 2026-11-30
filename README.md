@@ -145,7 +145,7 @@ are not in the rail core (364); ordered by the uncompressed size of their archiv
 
 ### Maps
 
-![The cities series (1 to 8 and 10) in magnifying circles, the rail core (3) and the regional aggregate of Auvergne-Rhône-Alpes (9)](maps/scales-cities.png)
+![The cities series (1 to 8 and 10) in magnifying circles, the rail core (3) with its trains on the tracks and its coaches on the roads, and the regional aggregate of Auvergne-Rhône-Alpes (9)](maps/scales-cities-coaches.png)
 
 The cities series, each city in a magnifying circle at its own scale, drawn from the shapes of
 its feed, with its rows of stop times and of shape points. Lille and Lyon have no shapes: for
@@ -177,11 +177,10 @@ trips that pass on it (1-49, 50-199, 200-799, 800 and more):
 - the 0.2 % left are long links without a path (between two stations abroad, a few long links
   in France), left out.
 
-![The same map with the coaches of the rail core on the roads](maps/scales-cities-coaches.png)
-
-The same map with the coaches of the rail core (SNCF and Transilien, route type 3: 58,051
-passages between consecutive stops), routed by the shortest path on the roads of ROUTE 500
-(IGN, 2021, its last edition).
+The coaches of the rail core (SNCF and Transilien, route type 3: 58,051 passages between
+consecutive stops) are routed by the shortest path on the roads of ROUTE 500 (IGN, 2021, its
+last edition). The map without the coaches, `maps/scales-cities.png`, is still drawn for the
+papers.
 
 The inhabitants in the circles are those of the territories of the transport authorities that
 own the feed, from the base of the transport authorities of Cerema on 1 January 2026 (ODbL;
