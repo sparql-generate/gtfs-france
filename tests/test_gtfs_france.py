@@ -201,6 +201,13 @@ def test_expected_geometry_and_trip_bounds(tmp_path):
     assert '#firstDeparture> "08:01:00"' in out.getvalue() and '#lastArrival> "25:00:00"' in out.getvalue()
 
 
+def test_feed_names(tmp_path):
+    # FEEDS.csv has the layout of gtfs-feeds: the feed, then the location of each table
+    write_csv(tmp_path / "FEEDS.csv", ["feed", "agency", "stops"],
+              [["r1", "/data/AGENCY-r1.csv", "/data/STOPS-r1.csv"], ["r2", "/data/AGENCY-r2.csv", "/data/STOPS-r2.csv"]])
+    assert E.feed_names(str(tmp_path)) == ["r1", "r2"]
+
+
 def test_expected_issues():
     recs = [{"id": 7, "metadata": {"issues_count": {"DuplicateStops": 3},
                                    "networks_start_end_dates": {"Le Réseau": {"start_date": "2026-01-01", "end_date": "2026-12-31"}}}}]

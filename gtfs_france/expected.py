@@ -117,7 +117,7 @@ def trip_bounds(concat, out):
 
 def stops(d, out):
     n = 0
-    feeds = [l.strip() for l in open(os.path.join(d, "FEEDS.csv"), encoding="utf-8")][1:]
+    feeds = feed_names(d)
     for feed in feeds:
         for r in rows(os.path.join(d, "STOPS-%s.csv" % feed)):
             if not r["stop_name"]:
@@ -127,6 +127,13 @@ def stops(d, out):
                       % (s, RDF_TYPE, s, lit(r["stop_name"])))
             n += 2
     return n
+
+
+def feed_names(d):
+    """The feeds of a scale: the first column of its FEEDS.csv (the other columns, since the
+    layout of gtfs-feeds, are the locations of the tables of the feed)."""
+    with open(os.path.join(d, "FEEDS.csv"), newline="", encoding="utf-8") as f:
+        return [row[0] for row in list(csv.reader(f))[1:] if row]
 
 
 def catalogue_records(feeds):
@@ -210,7 +217,7 @@ def main():
         elif challenge == "stops":
             n = stops(d, out)
         else:
-            feeds = [l.strip() for l in open(os.path.join(d, "FEEDS.csv"), encoding="utf-8")][1:]
+            feeds = feed_names(d)
             recs = catalogue_records(feeds)
             with open(os.path.join(d, "CATALOG.json"), "w", encoding="utf-8") as f:
                 json.dump(recs, f, ensure_ascii=False, indent=1)

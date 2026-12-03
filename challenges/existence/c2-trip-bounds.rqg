@@ -1,13 +1,15 @@
 # C2 (existence, not measured): the first departure and the last arrival of every trip of
 # GTFS France: the departure time of its stop time of lowest stop_sequence and the arrival
-# time of the one of highest stop_sequence, whatever the order of the rows. The minimum and
+# time of the one of highest stop_sequence, whatever the order of the rows; no triple when that
+# time is empty (1 / 0, an error, leaves the object without value). The minimum and
 # the maximum are taken over the sequence padded to ten digits, followed by the time.
 BASE <http://transport.linkeddata.es/>
 PREFIX iter: <http://w3id.org/sparql-generate/iter/>
 PREFIX ex:   <http://example.org/gtfs-france#>
 GENERATE {
-  <{?feed}/metro/trips/{?trip_id}> ex:firstDeparture ?{ STRAFTER(MIN(?dep), "|") } ;
-      ex:lastArrival ?{ STRAFTER(MAX(?arr), "|") } .
+  <{?feed}/metro/trips/{?trip_id}>
+      ex:firstDeparture ?{ IF(STRLEN(STRAFTER(MIN(?dep), "|")) > 0, STRAFTER(MIN(?dep), "|"), 1 / 0) } ;
+      ex:lastArrival ?{ IF(STRLEN(STRAFTER(MAX(?arr), "|")) > 0, STRAFTER(MAX(?arr), "|"), 1 / 0) } .
 }
 ITERATOR iter:CSV(<STOP_TIMES.csv>, "feed_id", "trip_id", "arrival_time", "departure_time", "stop_sequence")
     AS ?feed ?trip_id ?arrival ?departure ?s
