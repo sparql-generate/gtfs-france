@@ -304,8 +304,8 @@ shown. The background tiles come from OpenStreetMap.</p>
 """ % json.dumps(networks, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     body = """
 <h1>Data</h1>
-<p>The benchmark has three series of scales. The rail core has the national rail feeds, the cities series has ten cities
-and the whole territory, and the k series has the k smallest regional or urban feeds with shapes. The cities are
+<p>The benchmark has three series of scales. The rail core has the national rail feeds, the cities series has eight levels
+(seven cities from Bastia to Paris and the regional aggregate of Auvergne-Rhône-Alpes) and the whole territory, and the k series has the k smallest regional or urban feeds with shapes. The cities are
 ordered by the number of triples of the official mapping, and every scale keeps a stable name. The snapshot of the
 catalogue was taken on %(date)s.</p>
 <h2 id="scales">The scales</h2>
