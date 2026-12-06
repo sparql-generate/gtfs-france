@@ -1,7 +1,9 @@
 # C3 (existence, not measured): one DQV quality measurement per member of issues_count of
 # every resource of the catalogue (the member name is the issue type), and the period of
 # every member of networks_start_end_dates (the member name is the network). Input:
-# CATALOG.json of the scale (gtfs_france/expected.py issues).
+# CATALOG.json of the scale (gtfs_france/expected.py issues). A member name is put in a
+# JSONPath between double quotes: network names have apostrophes ("May'bus"), none has a
+# double quote.
 BASE <http://transport.linkeddata.es/>
 PREFIX iter: <http://w3id.org/sparql-generate/iter/>
 PREFIX fun:  <http://w3id.org/sparql-generate/fn/>
@@ -16,14 +18,14 @@ GENERATE {
         dqv:value ?n .
   }
   ITERATOR iter:JSONListKeys(?issues) AS ?issue
-  WHERE { BIND(STRDT(STR(fun:JSONPath(?issues, CONCAT("$['", ?issue, "']"))), xsd:integer) AS ?n) } .
+  WHERE { BIND(STRDT(STR(fun:JSONPath(?issues, CONCAT("$[\"", ?issue, "\"]"))), xsd:integer) AS ?n) } .
   GENERATE {
     <https://transport.data.gouv.fr/resources/{STR(?id)}#network-{?net}> ex:networkName ?net ;
         ex:startDate ?start ; ex:endDate ?end .
   }
   ITERATOR iter:JSONListKeys(?networks) AS ?net
   WHERE {
-    BIND(fun:JSONPath(?networks, CONCAT("$['", ?net, "']")) AS ?period)
+    BIND(fun:JSONPath(?networks, CONCAT("$[\"", ?net, "\"]")) AS ?period)
     BIND(STRDT(STR(fun:JSONPath(?period, "$.start_date")), xsd:date) AS ?start)
     BIND(STRDT(STR(fun:JSONPath(?period, "$.end_date")), xsd:date) AS ?end)
   } .

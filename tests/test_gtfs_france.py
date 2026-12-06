@@ -333,3 +333,17 @@ def test_redact_url():
     assert G.redact_url("https://a/GTFS.zip") == "https://a/GTFS.zip"
     for r in csv.DictReader(open(G.MANIFEST, encoding="utf-8")):
         assert G.redact_url(r["original_url"]) == r["original_url"], r["feed"]
+
+
+def test_member_names_between_double_quotes():
+    """A member name of the catalogue is data (network names with an apostrophe, "May'bus"):
+    a query that puts it in a JSONPath puts it between double quotes, never in $['...'], an
+    invalid path for such a name (run11 of the dedicated server: the dates of these networks
+    were lost by both SPARQL-Generate implementations)."""
+    d = os.path.join(CHALLENGES, "existence")
+    for f in os.listdir(d):
+        if f.endswith(".rqg"):
+            q = open(os.path.join(d, f), encoding="utf-8").read()
+            assert "CONCAT(\"$['\"" not in q, f
+    q = open(os.path.join(d, "c3-issues.rqg"), encoding="utf-8").read()
+    assert q.count('CONCAT("$[\\"", ') == 2
