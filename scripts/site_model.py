@@ -116,8 +116,8 @@ def classify(workload):
 
 SERIES_LABEL = {"cities": "cities", "k": "k feeds", "rail": "rail core", "catalog": "catalogue",
                 "madrid": "GTFS-Madrid-Bench"}
-SHORT_CITY = {1: "Bastia", 2: "Niort", 3: "Saint-Étienne", 4: "Lille", 5: "Toulouse", 6: "Rennes", 7: "Lyon",
-              8: "Nantes", 9: "Auvergne-Rhône-Alpes", 10: "Paris", 11: "whole territory"}
+SHORT_CITY = {1: "Bastia", 2: "Niort", 3: "Saint-Étienne", 4: "Toulouse", 5: "Rennes", 6: "Lyon",
+              7: "Auvergne-Rhône-Alpes", 8: "Paris", 9: "whole territory"}
 
 
 def level_label(series, scale):

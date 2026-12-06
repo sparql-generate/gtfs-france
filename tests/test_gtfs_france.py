@@ -88,7 +88,7 @@ def test_territory_rule():
 
 
 def test_city_ladder_and_series():
-    assert [lvl for lvl, _, _ in G.CITIES] == list(range(1, 11)) and G.TERRITORY_LEVEL == 11
+    assert [lvl for lvl, _, _ in G.CITIES] == list(range(1, 9)) and G.TERRITORY_LEVEL == 9
     assert G.K_SERIES == sorted(G.K_SERIES)
 
 
@@ -168,7 +168,7 @@ def test_gtfs_france_feeds_mapping(tmp_path, monkeypatch):
 def test_registered():
     for series in ("rail", "cities", "k"):
         assert {"gtfs-france-" + series, "gtfs-france-%s-feeds" % series} <= set(W.ALL)
-    assert W.ALL["gtfs-france-cities"].data_dir(11) == os.path.join(G.DATA, "cities", "11", "concat")
+    assert W.ALL["gtfs-france-cities"].data_dir(9) == os.path.join(G.DATA, "cities", "9", "concat")
 
 
 
@@ -303,15 +303,15 @@ def test_names_of_the_scales():
     for r in rows:
         assert G.NAMES[(r["series"], int(r["scale"]))] == r["name"]
     assert {s for (series, s) in G.NAMES if series == "cities"} == set(range(1, G.TERRITORY_LEVEL + 1))
-    assert G.NAMES[("cities", 7)] == "gtfs-lyon"
+    assert G.NAMES[("cities", 6)] == "gtfs-lyon"
 
 
 def test_link_name(tmp_path, monkeypatch):
     monkeypatch.setattr(G, "DATA", str(tmp_path))
-    (tmp_path / "cities" / "7").mkdir(parents=True)
-    G.link_name({"series": "cities", "scale": "7", "name": "gtfs-lyon"})
-    G.link_name({"series": "cities", "scale": "7", "name": "gtfs-lyon"})   # again: replaced
-    assert os.readlink(tmp_path / "names" / "gtfs-lyon") == os.path.join("..", "cities", "7")
+    (tmp_path / "cities" / "6").mkdir(parents=True)
+    G.link_name({"series": "cities", "scale": "6", "name": "gtfs-lyon"})
+    G.link_name({"series": "cities", "scale": "6", "name": "gtfs-lyon"})   # again: replaced
+    assert os.readlink(tmp_path / "names" / "gtfs-lyon") == os.path.join("..", "cities", "6")
     assert (tmp_path / "names" / "gtfs-lyon").is_dir()
 
 

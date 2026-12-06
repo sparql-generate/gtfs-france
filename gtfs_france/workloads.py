@@ -20,9 +20,9 @@ class GTFSFrance(Workload):
     (transport.data.gouv.fr), a dated snapshot rebuilt by gtfs_france/snapshot.py from
     snapshot/manifest.csv; the feeds of every scale are listed in
     snapshot/scales.csv. Three series, one workload each:
-    gtfs-france-rail (scale 3: the rail core), gtfs-france-cities (scales 1 to 10: one
-    network per level, by the triples of the official mapping, 9 being a regional aggregate;
-    11: the whole territory) and
+    gtfs-france-rail (scale 3: the rail core), gtfs-france-cities (scales 1 to 8: one
+    network per level, by the triples of the official mapping, 7 being a regional aggregate;
+    9: the whole territory) and
     gtfs-france-k (scale K: the K smallest regional or urban feeds). Every feed is
     normalised to the layout of GTFS-Madrid-Bench (its ten tables and their columns).
 

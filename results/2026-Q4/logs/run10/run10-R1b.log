@@ -1,9 +1,0 @@
-memory cap: 24G per process, 27917287424 for slice agents-kgcbench.slice
-machine: {"date": "2026-12-05T09:03:44", "host": "FAYOL-IOT-SERVEUR", "cpu": "Intel(R) Xeon(R) E-2146G CPU @ 3.50GHz", "cpus": 12, "ram_gb": 31.2, "kernel": "6.12.118+deb13-amd64", "os": "Debian GNU/Linux 13 (trixie)", "java": "openjdk version \"21.0.13.1\" 2026-11-17", "python": "3.13.5", "loadavg": ["1.25", "4.06", "3.84"], "mem_available_gb": 28.3, "mem_cap": "24G", "busy": [], "cpus_allowed": "2-11", "limits": {"memory": "24G", "time_s": 600, "time_s_at": [], "xmx": "18432m"}}
-== gtfs-france-rail scale 3
-  morph-kgc
-    run 1: ok 22.84s 7841.0 MB
-    run 2: ok 22.15s 6459.3 MB
-    run 3: ok 21.16s 7637.1 MB
-  morph-kgc            ok    best 21.163s  peak 7637.1 MB  11275586 triples  
-results/perf.csv, results/machine.json written

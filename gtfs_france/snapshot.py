@@ -19,8 +19,8 @@ Steps (each one reads the output of the previous one; data under data/):
   select      the scales of the three series and the feeds they need (manifest.csv,
               one row per feed; scales.csv, the feeds of every scale):
                 rail 3      the rail core (SNCF TGV-Intercités-TER, Transilien, Trenitalia)
-                cities 1-11 one network per level, by the triples of the official mapping
-                            (CITIES): eight cities, a region (one regional aggregate), Paris,
+                cities 1-9  one network per level, by the triples of the official mapping
+                            (CITIES): six cities, a region (one regional aggregate), Paris,
                             then the whole territory
                 k 10-100    the K smallest regional or urban feeds with shapes, by the
                             uncompressed size of their archive: the number of feeds grows
@@ -309,23 +309,20 @@ def exclusion(row, dataset, date):
 
 # The city ladder (Maxime's choice, 2026-11-28; order of 2026-11-29): one network per level,
 # ordered by the number of triples generated with the official mapping (the sizes in MB are
-# in the same order): Lille (11.86 M) before Toulouse (12.12 M), the
-# regional aggregate of Auvergne-Rhône-Alpes (60 M) before Paris (118 M); then the whole
-# territory. For the challenges on shapes (C6, C7), the aggregate, with more shape points than
+# in the same order): the regional aggregate of Auvergne-Rhône-Alpes (60 M) before Paris
+# (118 M); then the whole territory. For the challenges on shapes (C6, C7), the aggregate, with more shape points than
 # Paris, weighs more: no single order fits every challenge.
 CITIES = [
     (1, "Bastia (Via Bastia)", 83962),
     (2, "Niort (Tanlib)", 82352),
     (3, "Saint-Étienne (STAS)", 81023),
-    (4, "Lille (Ilévia)", 81995),
-    (5, "Toulouse (Tisséo)", 81678),
-    (6, "Rennes (STAR)", 83281),
-    (7, "Lyon (TCL)", "tcl"),
-    (8, "Nantes (Naolib)", 84101),
-    (9, "Auvergne-Rhône-Alpes (regional aggregate)", 78904),
-    (10, "Paris (Île-de-France Mobilités)", 80921),
+    (4, "Toulouse (Tisséo)", 81678),
+    (5, "Rennes (STAR)", 83281),
+    (6, "Lyon (TCL)", "tcl"),
+    (7, "Auvergne-Rhône-Alpes (regional aggregate)", 78904),
+    (8, "Paris (Île-de-France Mobilités)", 80921),
 ]
-TERRITORY_LEVEL = 11
+TERRITORY_LEVEL = 9
 K_SERIES = [10, 50, 100]
 # The stable name of every scale (Maxime, 2026-11-28): a city or a region is named, as
 # GTFS-Madrid-Bench is named after Madrid; the levels stay the scales of the harness, and
@@ -333,10 +330,9 @@ K_SERIES = [10, 50, 100]
 # new level, and the names already cited do not change.
 NAMES = {("rail", 3): "gtfs-france-rail",
          ("cities", 1): "gtfs-bastia", ("cities", 2): "gtfs-niort",
-         ("cities", 3): "gtfs-saint-etienne", ("cities", 4): "gtfs-lille",
-         ("cities", 5): "gtfs-toulouse", ("cities", 6): "gtfs-rennes", ("cities", 7): "gtfs-lyon",
-         ("cities", 8): "gtfs-nantes", ("cities", 9): "gtfs-aura",
-         ("cities", 10): "gtfs-paris", ("cities", 11): "gtfs-france-all",
+         ("cities", 3): "gtfs-saint-etienne", ("cities", 4): "gtfs-toulouse",
+         ("cities", 5): "gtfs-rennes", ("cities", 6): "gtfs-lyon",
+         ("cities", 7): "gtfs-aura", ("cities", 8): "gtfs-paris", ("cities", 9): "gtfs-france-all",
          ("k", 10): "gtfs-france-k10", ("k", 50): "gtfs-france-k50", ("k", 100): "gtfs-france-k100"}
 
 

@@ -9,14 +9,14 @@
   "first quarterly campaign: no earlier campaign to compare with"
  ],
  "context": {
-  "snapshot": "37a953c94e79c7de6874940f24982eed323935ebeb32fa421257b9990650d2f9",
+  "snapshot": "03bb922d3d3478a61b17661685f151f42893039837bfa61b7914bf6ce6912cfa",
   "kgc_bench": {
    "tag": null,
    "branch": "gtfs-france",
    "commit": "f22d4a98db666e6a719e2b1694b6ca61fcebcc58",
    "harness": "14d55199d14452391aa09b8f223b0ef8a9adf788"
   },
-  "plan": "7f3605720565c5711930b6a380e87a9acb7f872644f2fe642eadf253c16a95da",
+  "plan": "640e0ce40cf8bc195b673216a5abfb4d2ea9fcfea1403da4592d4c4ec5206e0f",
   "machine": {
    "cpu": "Intel(R) Xeon(R) E-2146G CPU @ 3.50GHz",
    "cpus": 12,
@@ -61,7 +61,7 @@
   "time_s": 600,
   "time_s_long": 3600,
   "long": [
-   "level 11 of the cities (step R3)",
+   "level 9 of the cities, the whole territory (step R3)",
    "GTFS-Madrid-Bench at scale 1000 (step R11)"
   ],
   "runs_per_configuration": 3
@@ -77,7 +77,7 @@
    "id": "run10",
    "dates": "2026-12-02 to 2026-12-05",
    "steps": "every step of scripts/campaign-plan.tsv",
-   "note": "the RML engines and the translated mappings; level 11 and GTFS-Madrid-Bench at scale 1000 with a limit of 3,600 s"
+   "note": "the RML engines and the translated mappings; level 9 and GTFS-Madrid-Bench at scale 1000 with a limit of 3,600 s"
   },
   {
    "id": "run11",

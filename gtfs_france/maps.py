@@ -134,6 +134,10 @@ NEIGHBOUR = "#e2e0dc"
 NEIGHBOUR_TEXT = "#9a968f"
 REGION_EDGE = "#ffffff"
 REGION_TEXT = "#8c7b5c"
+# the label of the region over its own dense lines: darker, on a light box, so that the bottom
+# of the letters stays legible
+REGION_LABEL = "#5e4f34"
+REGION_BOX = dict(boxstyle="square,pad=0.18", facecolor="white", edgecolor="none", alpha=0.8)
 ARA_FILL = "#e3d2ad"
 ARA_LINE = "#a88a55"
 RAIL = "#4a4a4a"
@@ -219,22 +223,13 @@ def in_france(lon, lat):
 
 # Feeds without shapes.txt whose networks the maps draw from the line traces that their
 # operators publish (the maps only: the data of the benchmark are not changed).
-MEL_WFS = "https://data.lillemetropole.fr/geoserver/wfs"
-OPERATOR_TRACES = {
-    # Lille, Ilevia: Metropole Europeenne de Lille, Licence Ouverte 2.0. Bus lines (record
-    # 0a4bc518-fe9c-4fd5-9500-65ca63588b23), tram lines, metro lines (layer of the PLUi,
-    # record ce3f12ab-89d0-4edc-a79d-963207cb53c1).
-    "r81995": [(MEL_WFS, "dsp_ilevia:ilevia_traceslignes", False),
-               (MEL_WFS, "mel_mobilite_et_transport:tramway_lignes", True),
-               (MEL_WFS, "mel_plu:od_metro_tram", True)],
-}
 # Lyon, TCL: SYTRAL Mobilites on data.grandlyon.com, Licence Ouverte 2.0 (« Lignes de bus du
 # reseau TCL (v2) », « Lignes de tramway du reseau TCL (v2) », « Lignes de metro et funiculaire
 # du reseau TCL (v2) », the licence of the last one confirmed by Maxime on 2026-11-28).
 LYON_WFS = "https://data.grandlyon.com/geoserver/sytral/ows"
-OPERATOR_TRACES["tcl"] = [(LYON_WFS, "sytral:tcl_sytral.tcllignebus_2_0_0", False),
-                          (LYON_WFS, "sytral:tcl_sytral.tcllignetram_2_0_0", True),
-                          (LYON_WFS, "sytral:tcl_sytral.tcllignemf_2_0_0", True)]
+OPERATOR_TRACES = {"tcl": [(LYON_WFS, "sytral:tcl_sytral.tcllignebus_2_0_0", False),
+                           (LYON_WFS, "sytral:tcl_sytral.tcllignetram_2_0_0", True),
+                           (LYON_WFS, "sytral:tcl_sytral.tcllignemf_2_0_0", True)]}
 FROM_FEED = {}     # route types drawn from the feed with the traces (none since the metro layer)
 
 
@@ -708,7 +703,7 @@ def scalebar(ax, x, y, length_km, label=None, lw=0.8):
 
 SOURCES = ("Data: GTFS feeds of transport.data.gouv.fr, snapshot of 2026-11-28\n"
            "(ODbL, Licence Ouverte; Île-de-France Mobilités and TCL under the Licence Mobilités).\n"
-           "Lines of Lille and Lyon: Métropole Européenne de Lille, SYTRAL Mobilités (Licence Ouverte 2.0).\n"
+           "Lines of Lyon: SYTRAL Mobilités (Licence Ouverte 2.0).\n"
            "Tracks: Train Nomade (from OpenStreetMap), SNCF Réseau (ODbL). Boundaries: IGN ADMIN EXPRESS, "
            "Natural Earth. Lambert-93.")
 
@@ -915,10 +910,8 @@ CITIES = {
     "r82352": dict(centre=(-0.4590, 46.3230), radius=10, at=(210, 6440), label="below"),    # Niort
     "r81023": dict(centre=(4.3870, 45.4400), radius=12, at=(1150, 6430), label="below"),    # Saint-Étienne
     "r81678": dict(centre=(1.4440, 43.6040), radius=15, at=(455, 6125), label="right"),     # Toulouse
-    "r81995": dict(centre=(3.0635, 50.6366), radius=14, at=(880, 7240), label="right"),     # Lille
     "r83281": dict(centre=(-1.6780, 48.1110), radius=14, at=(10, 6860), label="above"),     # Rennes
     "tcl": dict(centre=(4.8400, 45.7600), radius=12, at=(1150, 6610), label="above"),       # Lyon
-    "r84101": dict(centre=(-1.5540, 47.2180), radius=14, at=(80, 6655), label="left"),      # Nantes
     "r80921": dict(centre=(2.3480, 48.8560), radius=30, at=(560, 7210), label="left"),      # Paris
 }
 LOUPE_R = 72 * KM      # radius of a magnifying circle on the map
@@ -946,7 +939,7 @@ def fig_cities(dpi, coaches=False):
     draw_base(ax, reg, world, extent, labels=False)
     avoid = [reg.dissolve().geometry.iloc[0]]
 
-    # 9: the regional aggregate, in place
+    # the regional aggregate (7), in place
     ara = reg[reg.code == "84"]
     ara.plot(ax=ax, color=ARA_FILL, edgecolor=REGION_EDGE, linewidth=0.6, zorder=2.2)
     ara_lines = [(h, np.asarray(shapely.simplify(shapely.LineString(xy), 150.0).coords))
@@ -957,14 +950,14 @@ def fig_cities(dpi, coaches=False):
     cx, cy = 690 * KM, cy - 10 * KM
     ax.text(cx - 40 * KM, cy - 95 * KM, region_scale(sc)[0], fontsize=9, fontweight="bold", color=LOUPE_EDGE,
             ha="right", va="center", zorder=12, path_effects=HALO)
-    ax.text(cx - 34 * KM, cy - 95 * KM, spaced("AUVERGNE-RHÔNE-ALPES"), fontsize=6, color=REGION_TEXT,
-            ha="left", va="center", zorder=12, path_effects=HALO)
+    ax.text(cx - 34 * KM, cy - 95 * KM, spaced("AUVERGNE-RHÔNE-ALPES"), fontsize=6, color=REGION_LABEL,
+            ha="left", va="center", zorder=12, bbox=REGION_BOX)
     ara_sub = "regional aggregate (shapes)"
     ara_pop = population().get(region_scale(sc)[1]["feeds"])
     if ara_pop:
         ara_sub += " · %s inhabitants" % sig2(ara_pop)
     ax.text(cx - 34 * KM, cy - 113 * KM, ara_sub, fontsize=5.5,
-            style="italic", color=REGION_TEXT, ha="left", va="center", zorder=12, path_effects=HALO)
+            style="italic", color=REGION_LABEL, ha="left", va="center", zorder=12, bbox=REGION_BOX)
 
     # 3 (rail series): the rail core, on the tracks
     draw_rail(ax, sc[("rail", "3")]["feeds"].split())
@@ -1220,14 +1213,13 @@ def fig_territory(dpi):
 # ---------------------------------------------------------------- one figure for LNCS
 
 # The figure printed at 12.2 cm x 7.9 cm (LNCS \linewidth), every scale on one map:
-# 1-8 magnified, 3 and 9 in place, 10 as the stops behind, k as points.
+# the cities magnified, the rail core (3) and the regional aggregate (7) in place, the
+# territory (9) as the stops behind, k as points.
 # Per city: centre of the circle on the map (Lambert-93, km), side of its label.
 LNCS_AT = {
     "r83281": ((-160, 6985), "right"),    # Rennes
-    "r84101": ((-160, 6790), "right"),    # Nantes
     "r82352": ((-160, 6510), "right"),    # Niort
     "r81678": ((420, 6118), "right"),     # Toulouse
-    "r81995": ((1375, 6990), "left", 70),       # Lille
     "r80921": ((1365, 6790), "left", 85),       # Paris
     "tcl": ((1375, 6585), "left", 70),          # Lyon
     "r81023": ((1375, 6395), "left", 70),       # Saint-Étienne
@@ -1266,13 +1258,13 @@ def fig_scales(dpi):
                 color=NEIGHBOUR_TEXT, zorder=3)
     halo = [pe.withStroke(linewidth=1.8, foreground="white")]
 
-    # 10: the stops of the territory, behind everything
+    # the stops of the territory, behind everything
     st, terr, k100 = territory_stops(sc)
     m = st[in_metro(st.lon, st.lat) & st.feed.isin(set(terr))]
     x, y = tr.transform(m.lon.values, m.lat.values)
     ax.scatter(x, y, s=0.02, c="#8d8270", linewidths=0, alpha=0.35, zorder=2.5, rasterized=True)
 
-    # 9: the regional aggregate, in place
+    # the regional aggregate (7), in place
     ara = reg[reg.code == "84"]
     ara.plot(ax=ax, color=ARA_FILL, edgecolor=REGION_EDGE, linewidth=0.4, zorder=2.2)
     ara_lines = [(h, np.asarray(shapely.simplify(shapely.LineString(xy), 300.0).coords))
@@ -1280,7 +1272,7 @@ def fig_scales(dpi):
     draw_lines(ax, ara_lines, heavy_lw=0.18, bus_lw=0.12, heavy_c=ARA_LINE, bus_c=ARA_LINE,
                zorder=3, alpha=0.7)
     ax.text(598 * KM, 6432 * KM, "%s  AUVERGNE-RHÔNE-ALPES" % region_scale(sc)[0], fontsize=7, fontweight="bold",
-            color=REGION_TEXT, ha="left", va="center", zorder=12, path_effects=halo)
+            color=REGION_LABEL, ha="left", va="center", zorder=12, bbox=REGION_BOX)
 
     # 3: the rail core, on the tracks
     draw_rail(ax, sc[("rail", "3")]["feeds"].split(), scale=0.7)
@@ -1377,7 +1369,7 @@ def fig_scales(dpi):
     ax.text(-115 * KM, y0 + 6 * KM,
             "transport.data.gouv.fr, 2026-11-28;\n"
             "IDFM, TCL: Licence Mobilités. Train Nomade, OSM,\n"
-            "SNCF Réseau, MEL, SYTRAL, IGN, Natural Earth.",
+            "SNCF Réseau, SYTRAL, IGN, Natural Earth.",
             fontsize=4.5, color="#6b6b6b", ha="left", va="bottom", zorder=20, path_effects=halo)
     out = os.path.join(OUT, "scales.png")
     fig.savefig(out, dpi=dpi)
@@ -1591,7 +1583,7 @@ def feed_titles():
 
 def web_layers(out=None):
     """The layers of the interactive map of the site (maps/web/, GeoJSON in WGS 84, a few MB):
-    the network of every city of the cities series (levels 1 to 10, the regional aggregate
+    the network of every city of the cities series (levels 1 to 8, the regional aggregate
     included), the rail core on the tracks and its coaches on the roads, by class of trips.
     The lines are snapped to a grid, every shared stretch kept once, merged and simplified."""
     out = out or os.path.join(BENCH, "maps", "web")

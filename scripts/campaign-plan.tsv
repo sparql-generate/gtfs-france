@@ -17,16 +17,16 @@ DEFAULTS	defaults	-	-	-	-	RUNS=3 TIMEOUT=600 MEM_CAP=24G KGC_BENCH_MEM_CAP=24G K
 K1	control	Madrid	gtfs	1 10	morph-kgc	RUNS=5
 K2	control	official	gtfs-france-cities	3	morph-kgc	RUNS=5
 R1	run	official	gtfs-france-rail gtfs-france-rail-feeds	3	@rml	-
-R2	run	official	gtfs-france-cities	1 2 3 4 5 6 7 8 9 10	@rml	-
-R3	run	official, C4	gtfs-france-cities gtfs-france-cities-feeds	11	@rml	TIMEOUT=3600
+R2	run	official	gtfs-france-cities	1 2 3 4 5 6 7 8	@rml	-
+R3	run	official, C4	gtfs-france-cities gtfs-france-cities-feeds	9	@rml	TIMEOUT=3600
 R4	run	C4	gtfs-france-k gtfs-france-k-feeds	10 50 100	@rml	-
-R5	run	C7	gtfs-france-cities-shapes gtfs-france-cities-shapes0	1 2 3 5 6 8 9 10	@rml	-
-R6	run	C5	gtfs-france-cities-lv-join	1 2 3 4 5 6 7 8 9 10	@rml -morph-kgc -flexrml	-
-R7	run	C6	gtfs-france-cities-lists	1 2 3 5 6 8 9 10	@rml -morph-kgc -flexrml	-
-R8	run	C9	gtfs-france-cities-fn-subject gtfs-france-cities-fn-subject0 gtfs-france-cities-fn-subject-nojoin gtfs-france-cities-fn-subject0-nojoin	1 2 3 4 5 6 7 8 9 10	@rml	-
-R9	run	C10	gtfs-france-cities-raw	1 2 3 4 5 6 7 8 9 10	@rml	-
+R5	run	C7	gtfs-france-cities-shapes gtfs-france-cities-shapes0	1 2 3 4 5 7 8	@rml	-
+R6	run	C5	gtfs-france-cities-lv-join	1 2 3 4 5 6 7 8	@rml -morph-kgc -flexrml	-
+R7	run	C6	gtfs-france-cities-lists	1 2 3 4 5 7 8	@rml -morph-kgc -flexrml	-
+R8	run	C9	gtfs-france-cities-fn-subject gtfs-france-cities-fn-subject0 gtfs-france-cities-fn-subject-nojoin gtfs-france-cities-fn-subject0-nojoin	1 2 3 4 5 6 7 8	@rml	-
+R9	run	C10	gtfs-france-cities-raw	1 2 3 4 5 6 7 8	@rml	-
 R10	run	C8	gtfs-france-catalog	1 3 10 30 100	@rml -morph-kgc -flexrml	-
-R0a	run	C1, C2, C3	gtfs-france-cities-stops gtfs-france-cities-trip-bounds gtfs-france-cities-issues	1 2 3 4 5 6 7 8 9 10	@own	-
-R0b	run	C2	gtfs-france-cities-geometry	1 2 3 5 6 8 9 10	@own	-
+R0a	run	C1, C2, C3	gtfs-france-cities-stops gtfs-france-cities-trip-bounds gtfs-france-cities-issues	1 2 3 4 5 6 7 8	@own	-
+R0b	run	C2	gtfs-france-cities-geometry	1 2 3 4 5 7 8	@own	-
 R0c	run	C1, C2, C3	gtfs-france-k-stops gtfs-france-k-geometry gtfs-france-k-trip-bounds gtfs-france-k-issues	10 50 100	@own	-
 R11	run	Madrid	gtfs gtfs-inverted gtfs-denorm-k6	1 10 100	@rml	-
