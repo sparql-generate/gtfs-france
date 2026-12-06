@@ -251,7 +251,7 @@ Its tables, columns and official RML mapping are those of
 <a href="https://github.com/oeg-upm/gtfs-bench">GTFS-Madrid-Bench</a>, so that the two benchmarks can be compared. GTFS-Madrid-Bench
 is made of copies of one feed of the Madrid metro, while GTFS France is made of hundreds of real feeds as they are
 published, with their missing files, their rows out of order and their sizes from a few trips to the whole of
-Île-de-France. Ten challenges, from C1 to C10, come from what these real feeds contain.</p>
+Île-de-France. Eight challenges, from C1 to C8, come from what these real feeds contain.</p>
 <p class="notice">The data are a snapshot of the catalogue taken on %(date)s. %(status)s</p>
 <p>The <a href="data.html">Data</a> page describes the scales of the benchmark, with maps of the networks they contain. The
 <a href="results.html">Results</a> page lists every run of every engine, with filters and a figure that follows them. The

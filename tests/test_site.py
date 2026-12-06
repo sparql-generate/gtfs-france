@@ -175,7 +175,10 @@ def test_classify():
     assert M.classify("gtfs-france-cities") == ("official", "official", "cities")
     assert M.classify("gtfs-france-k-feeds") == ("C4", "challenge", "k")
     assert M.classify("gtfs-france-cities-shapes0") == ("official", "control", "cities")
-    assert M.classify("gtfs-france-catalog") == ("C8", "challenge", "catalog")
+    assert M.classify("gtfs-france-catalog") == ("C7", "challenge", "catalog")
+    assert M.classify("gtfs-france-cities-fn-subject") == ("C8", "challenge", "cities")
+    assert M.classify("gtfs-france-cities-raw") == ("C8", "challenge", "cities")
+    assert M.classify("gtfs-france-cities-shapes") == ("shapes", "candidate", "cities")
     assert M.classify("gtfs-france-cities-trip-bounds") == ("C2", "challenge", "cities")
     assert M.classify("gtfs") == ("madrid", "official", "madrid")
 

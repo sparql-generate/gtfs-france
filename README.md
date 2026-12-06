@@ -125,7 +125,7 @@ already cited do not change.
 
 The levels of the cities follow the number of triples generated with the official mapping (the
 sizes of the normalised tables are in the same order): the regional aggregate of
-Auvergne-Rhône-Alpes (60 M) comes before Paris (118 M). For the challenges on shapes (C6, C7),
+Auvergne-Rhône-Alpes (60 M) comes before Paris (118 M). For the challenge on shapes (C6),
 the aggregate, with 8.2 M shape points against 3.5 M for Paris, weighs more: no single order
 fits every challenge.
 | `k` | 10, 50, 100 | `gtfs-france-k10`, `-k50`, `-k100` | the K smallest regional or urban feeds with shapes, by the uncompressed size of their archive: at K = 100, the volume of Saint-Étienne |
@@ -257,10 +257,10 @@ snapshot (Zenodo) are in [DATA-LICENCES.md](DATA-LICENCES.md).
 | `gtfs-france-<series>-feeds` against `gtfs-france-<series>` | C4: one copy of the mapping per feed |
 | `gtfs-france-<series>-lv-join` | C5: a term made of two sources (RML-LV) |
 | `gtfs-france-<series>-lists` | C6: a list gathered over rows (RML-CC) |
-| `gtfs-france-<series>-shapes`, control `-shapes0` | C7: the join of the shape points with their shape |
-| `gtfs-france-catalog` | C8: nested records (RML-LV), the catalogue itself |
-| `gtfs-france-cities-fn-subject`, controls `-fn-subject0`, `-nojoin` | C9: a function in a subject map |
-| `gtfs-france-cities-raw` | C10: the raw codes of real feeds (RML-FNML) |
+| `gtfs-france-catalog` | C7: nested records (RML-LV), the catalogue itself |
+| `gtfs-france-cities-fn-subject`, controls `-fn-subject0`, `-nojoin` | C8: functions (RML-FNML), a computed IRI in a subject map |
+| `gtfs-france-cities-raw` | C8: functions (RML-FNML), the raw codes of real feeds |
+| `gtfs-france-<series>-shapes`, control `-shapes0` | the join of the shape points with their shape (a measured candidate, not a challenge) |
 | `gtfs_france/expected.py` | C1 to C3, which no RML mapping expresses: their expected outputs |
 
 ## Results site and maintenance

@@ -53,9 +53,9 @@ python3 -m morph_kgc config.ini
 
 - [X] RML-Core
 - [X] RML-IO (sources and targets)
-- [ ] RML-LV (logical views; C5, C8)
+- [ ] RML-LV (logical views; C5, C7)
 - [ ] RML-CC (collections and containers; C6)
-- [X] RML-FNML (functions; C9, C10)
+- [X] RML-FNML (functions; C8)
 - [ ] RML-star
 - [ ] R2RML / legacy RML (rml.io namespace)
 
@@ -90,7 +90,7 @@ def test_parse_issue_body():
     assert f["type"] == "New version of a listed engine"
     assert f["engine"] == "Morph-KGC" and f["version"] == "2.11.0" and f["licence"] == "Apache-2.0"
     assert f["install"] == "pip install morph-kgc==2.11.0"
-    assert f["modules"] == ["RML-Core", "RML-IO (sources and targets)", "RML-FNML (functions; C9, C10)"]
+    assert f["modules"] == ["RML-Core", "RML-IO (sources and targets)", "RML-FNML (functions; C8)"]
     assert f["features"] == ""
     assert len(f["agreement"]) == 4 and f["agreement_all"] == 4
 

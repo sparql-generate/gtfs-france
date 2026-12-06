@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "gtfs-france"
 version = "0.1.0"
-description = "GTFS France: real transport feeds of the French National Access Point, and ten challenges for knowledge graph construction with RML"
+description = "GTFS France: real transport feeds of the French National Access Point, and eight challenges for knowledge graph construction with RML"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"

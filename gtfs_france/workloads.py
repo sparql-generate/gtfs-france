@@ -137,7 +137,10 @@ class GTFSFranceModule(GTFSModule):
 
 
 class GTFSFranceShapes(GTFSFrance):
-    """Challenge C7 of GTFS France: the join of the shape points with their shape. The
+    """A measured candidate of GTFS France, not a challenge (no decisive gap: six of seven
+    engines replace the self-join by the row; BURP is over the time limit from Niort on; test
+    case RMLTC0033a proposed to the RML Community Group): the join of the shape points with
+    their shape. The
     triples maps shapes_0 and shapePoints_0 of the mapping of gtfs-france alone, both on
     SHAPES.csv: shapes_0 links each shape to its points by a referencing object map whose
     parent is shapePoints_0, joined on (feed_id, shape_id), a join of the table with itself
@@ -176,7 +179,8 @@ class GTFSFranceShapes(GTFSFrance):
 
 
 class GTFSFranceFnSubject(GTFSFnSubject):
-    """Challenge C9 of GTFS France: the subjects of stoptimes_0 and shapePoints_0 of the
+    """Challenge C8 of GTFS France, functions (RML-FNML), a computed IRI in a subject map:
+    the subjects of stoptimes_0 and shapePoints_0 of the
     mapping of gtfs-france computed by grel:toUpperCase of their template (GTFSFnSubject on
     the concatenated tables); function=False, the control with the templates; joins=False
     without the three referencing object maps of these triples maps. SPARQL-Generate runs
@@ -205,7 +209,8 @@ class GTFSFranceFnSubject(GTFSFnSubject):
 
 
 class GTFSFranceRawCodes(GTFSFrance):
-    """Challenge C10 of GTFS France: the raw codes of real feeds. exception_type of
+    """Challenge C8 of GTFS France, functions (RML-FNML), the raw codes of real feeds.
+    exception_type of
     calendar_dates.txt as published (1: service added, 2: removed), mapped to the
     xsd:boolean of the mapping by one function of the RML-FNML test cases,
     grel:string_replace ("2" by "0"), once per row of CALENDAR_DATES.csv. The data: the
@@ -353,7 +358,7 @@ class GTFSFranceExpressive(Workload):
 
 
 class GTFSFranceCatalog(Workload):
-    """Challenge C8 of GTFS France: the catalogue of the National Access Point (the JSON of
+    """Challenge C7 of GTFS France: the catalogue of the National Access Point (the JSON of
     /api/datasets of the snapshot, data/gtfs-france/catalog/), every resource a
     distribution of its dataset with the licence of its dataset: an RML-LV logical view with
     an iterable field (workloads/gtfs-france-catalog/). scale 1: the catalogue once; scale N:

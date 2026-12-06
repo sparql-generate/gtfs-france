@@ -111,9 +111,9 @@ def lane_of(r):
 
 # (key, label, family of engines): the lanes of the main figure, in this order
 LANES = [("official: cities", "official mapping, cities", "rml"), ("official: k, rail", "official mapping, k and rail", "rml"),
-         ("controls", "controls of C7 and C9", "rml"), ("C4", "C4 one mapping per feed", "rml"),
-         ("C5", "C5 view join", "rml"), ("C6", "C6 lists", "rml"), ("C7", "C7 shape join", "rml"),
-         ("C8", "C8 nested records", "rml"), ("C9", "C9 function in a subject", "rml"), ("C10", "C10 raw codes", "rml"),
+         ("controls", "controls of C8 and the shapes self-join", "rml"), ("C4", "C4 one mapping per feed", "rml"),
+         ("C5", "C5 view join", "rml"), ("C6", "C6 lists", "rml"), ("C7", "C7 nested records", "rml"),
+         ("C8", "C8 functions", "rml"), ("shapes", "shapes self-join (candidate)", "rml"),
          ("C1", "C1 source named by a value", "own"), ("C2", "C2 order of rows", "own"), ("C3", "C3 nested JSON", "own")]
 NOTIME = ("oom", "error", "notread", "notrun")
 RLO, RHI = 0.25, 120.0
@@ -222,9 +222,10 @@ def lanes(rows, engines, fits, out, name="lanes"):
 SERIES6 = [("official mapping", lambda r: r["challenge"] == "official" and r["role"] == "official"),
            ("C4 one mapping per feed", lambda r: r["challenge"] == "C4"),
            ("C5 view join", lambda r: r["challenge"] == "C5"), ("C6 lists", lambda r: r["challenge"] == "C6"),
-           ("C7 shape join", lambda r: r["challenge"] == "C7"), ("C8 nested records", lambda r: r["challenge"] == "C8"),
-           ("C9 function in a subject", lambda r: r["challenge"] == "C9"),
-           ("C10 raw codes", lambda r: r["challenge"] == "C10")]
+           ("C7 nested records", lambda r: r["challenge"] == "C7"),
+           ("C8 computed subject", lambda r: r["challenge"] == "C8" and "fn-subject" in r["workload"]),
+           ("C8 raw codes", lambda r: r["challenge"] == "C8" and r["workload"].endswith("-raw")),
+           ("shapes self-join (candidate)", lambda r: r["challenge"] == "shapes")]
 
 
 def largest(rows, engines, out, name="largest"):

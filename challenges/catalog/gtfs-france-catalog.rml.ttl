@@ -1,4 +1,4 @@
-# gtfs-france-catalog (challenge C8): the catalogue of the French National Access Point
+# gtfs-france-catalog (challenge C7): the catalogue of the French National Access Point
 # (/api/datasets, 2026-11-28), an array of datasets each with an array of resources. Every
 # resource is a dcat:Distribution of its dataset, with its own format and the licence of
 # its dataset. An iteration over $[*].resources[*] does not reach the dataset (JSONPath has

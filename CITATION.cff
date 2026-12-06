@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use GTFS France, please cite it as below."
-title: "GTFS France: Real Transport Feeds and Ten Challenges for Knowledge Graph Construction with RML"
+title: "GTFS France: Real Transport Feeds and Eight Challenges for Knowledge Graph Construction with RML"
 type: software
 authors:
   - family-names: "Lefrançois"

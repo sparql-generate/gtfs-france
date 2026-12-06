@@ -310,7 +310,7 @@ def exclusion(row, dataset, date):
 # The city ladder (Maxime's choice, 2026-11-28; order of 2026-11-29): one network per level,
 # ordered by the number of triples generated with the official mapping (the sizes in MB are
 # in the same order): the regional aggregate of Auvergne-Rhône-Alpes (60 M) before Paris
-# (118 M); then the whole territory. For the challenges on shapes (C6, C7), the aggregate, with more shape points than
+# (118 M); then the whole territory. For the challenge on shapes (C6), the aggregate, with more shape points than
 # Paris, weighs more: no single order fits every challenge.
 CITIES = [
     (1, "Bastia (Via Bastia)", 83962),

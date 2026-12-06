@@ -50,7 +50,7 @@ EXTRA_COLORS = ["#1b9aaa", "#c0392b", "#7f8c8d", "#8e44ad"]   # engines not list
 
 # The engines that do not read a mapping of a workload (no RML-LV, no RML-CC): their cells are
 # "mapping not read", whatever the harness recorded. RMLMapper (8.1.0 and development 86e961d7):
-# "The Logical Source does not have a source" on the 31 test cases of RML-LV, as on C5 and C8.
+# "The Logical Source does not have a source" on the 31 test cases of RML-LV, as on C5 and C7.
 NOT_READ = {"morph-kgc": ("lv-join", "lists", "catalog"), "flexrml": ("lv-join", "lists", "catalog"),
             "rmlmapper": ("lv-join", "catalog")}
 
@@ -86,8 +86,8 @@ CHALLENGES = [
     ("official", "official mapping and controls"),
     ("C1", "C1 a source named by a value"), ("C2", "C2 order of rows (geometry, trip bounds)"),
     ("C3", "C3 nested JSON of the catalogue (quality)"), ("C4", "C4 one mapping per feed"),
-    ("C5", "C5 view join (RML-LV)"), ("C6", "C6 lists (RML-CC)"), ("C7", "C7 shape join"),
-    ("C8", "C8 nested records (RML-LV)"), ("C9", "C9 function in a subject"), ("C10", "C10 raw codes (RML-FNML)"),
+    ("C5", "C5 view join (RML-LV)"), ("C6", "C6 lists (RML-CC)"), ("C7", "C7 nested records (RML-LV)"),
+    ("C8", "C8 functions (RML-FNML)"), ("shapes", "shapes self-join (candidate)"),
     ("madrid", "GTFS-Madrid-Bench (reference)"),
 ]
 CHALLENGE_LABEL = dict(CHALLENGES)
@@ -95,19 +95,21 @@ MADRID_WORKLOADS = {"gtfs", "gtfs-inverted", "gtfs-denorm-k6"}
 
 
 def classify(workload):
-    """-> (challenge, role, series) of a workload; role: official, control, challenge."""
+    """-> (challenge, role, series) of a workload; role: official, control, challenge, candidate
+    (the join of the shape points with their shape: measured, without a decisive gap, not a
+    challenge; its key "shapes" takes the place of a challenge in the lists and figures)."""
     if workload in MADRID_WORKLOADS:
         return "madrid", "official", "madrid"
     w = workload[len("gtfs-france-"):] if workload.startswith("gtfs-france-") else workload
     if w == "catalog":
-        return "C8", "challenge", "catalog"
+        return "C7", "challenge", "catalog"
     series, _, rest = w.partition("-")
     if rest == "":
         return "official", "official", series
-    table = {"feeds": ("C4", "challenge"), "shapes": ("C7", "challenge"), "shapes0": ("official", "control"),
-             "lv-join": ("C5", "challenge"), "lists": ("C6", "challenge"), "fn-subject": ("C9", "challenge"),
-             "fn-subject-nojoin": ("C9", "challenge"), "fn-subject0": ("official", "control"),
-             "fn-subject0-nojoin": ("official", "control"), "raw": ("C10", "challenge"),
+    table = {"feeds": ("C4", "challenge"), "shapes": ("shapes", "candidate"), "shapes0": ("official", "control"),
+             "lv-join": ("C5", "challenge"), "lists": ("C6", "challenge"), "fn-subject": ("C8", "challenge"),
+             "fn-subject-nojoin": ("C8", "challenge"), "fn-subject0": ("official", "control"),
+             "fn-subject0-nojoin": ("official", "control"), "raw": ("C8", "challenge"),
              "stops": ("C1", "challenge"), "geometry": ("C2", "challenge"), "trip-bounds": ("C2", "challenge"),
              "issues": ("C3", "challenge")}
     ch, role = table.get(rest, ("other", "challenge"))
