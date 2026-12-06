@@ -458,9 +458,30 @@ def load(root=ROOT):
     engines = sorted({r["engine"] for r in rows}, key=engine_order)
     rows.sort(key=lambda r: (camps[r["campaign"]]["sort"], challenge_order(r["challenge"]), r["workload"],
                              r["lkey"], engine_order(r["engine"]), r["date"]))
+    # the Madrid fit of each campaign: its own runs of GTFS-Madrid-Bench (same machine and limits),
+    # else the reference directories results/madrid-*
+    fits_by = {}
+    for c in campaigns:
+        ref = madrid_reference(results, [c], reference)
+        fits_by[c["id"]] = fits(madrid_rows(results, ref, rel)) if ref else {}
+    reference = madrid_reference(results, campaigns, reference)
     madrid = madrid_rows(results, reference, rel) if reference else []
     return dict(campaigns=campaigns, rows=rows, versions=versions, engines=engines, scales=scales, facts=facts,
-                madrid=madrid, fits=fits(madrid), reference=reference, population=population(root))
+                madrid=madrid, fits=fits(madrid), fits_by=fits_by, reference=reference, population=population(root))
+
+
+def madrid_reference(results, campaigns, fallback):
+    """The runs of GTFS-Madrid-Bench that the Madrid fit uses: those of the latest quarterly
+    campaign of `campaigns` that measured the workload gtfs (same machine and limits as its GTFS
+    France runs), else the reference directories results/madrid-* (fallback)."""
+    for c in reversed(campaigns):
+        if c["kind"] != "quarterly":
+            continue
+        for name in c["dirs"]:
+            p = os.path.join(results, name, "perf.csv")
+            if os.path.exists(p) and any(r["workload"] == "gtfs" for r in read_csv(p)):
+                return dict(fallback or {}, id=c["id"], kind="quarterly", dirs=list(c["dirs"]))
+    return fallback
 
 
 def engine_order(e):
@@ -507,8 +528,9 @@ MADRID_TRIPLES = 395953    # distinct triples of GTFS-Madrid-Bench at scale 1 (o
 
 
 def madrid_rows(results, reference, rel=None):
-    """The rows of GTFS-Madrid-Bench (workload gtfs) of the reference directories: the latest per
-    (scale, engine), with the distinct triples of the scale."""
+    """The rows of GTFS-Madrid-Bench (workload gtfs) of the reference directories (a quarterly
+    campaign or results/madrid-*): the latest per (scale, engine), with the distinct triples of the
+    scale."""
     latest = {}
     for name in reference["dirs"]:
         p = os.path.join(results, name, "perf.csv")

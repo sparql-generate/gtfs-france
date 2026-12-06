@@ -1,0 +1,183 @@
+== sg-java (09:03:26)
+== gtfs-france-cities-stops scale 1
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 2
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 3
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 4
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 5
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 6
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 7
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 8
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 9
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 10
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 1
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 2
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 3
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 4
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 5
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 6
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 7
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 8
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 9
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 10
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 1
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 2
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 3
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 4
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 5
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 6
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 7
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 8
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 9
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 10
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== pysparql-generate (09:03:28)
+== gtfs-france-cities-stops scale 1
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 2
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 3
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 4
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 5
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 6
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 7
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 8
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 9
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 10
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 1
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 2
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 3
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 4
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 5
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 6
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 7
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: wrong-output
+== gtfs-france-cities-trip-bounds scale 8
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 9
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 10
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 1
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 2
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 3
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 4
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 5
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 6
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 7
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 8
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 9
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 10
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== sparql-anything (09:03:29)
+== gtfs-france-cities-stops scale 1
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 2
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 3
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 4
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 5
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 6
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 7
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 8
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 9
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-stops scale 10
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 1
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 2
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 3
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 4
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 5
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 6
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 7
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 8
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 9
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-trip-bounds scale 10
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: OOM
+== gtfs-france-cities-issues scale 1
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 2
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 3
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 4
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 5
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 6
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 7
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 8
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 9
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-issues scale 10
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok

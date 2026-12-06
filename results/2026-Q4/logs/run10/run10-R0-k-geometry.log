@@ -1,0 +1,21 @@
+== sg-java (09:03:40)
+== gtfs-france-k-geometry scale 10
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-geometry scale 50
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-geometry scale 100
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== pysparql-generate (09:03:41)
+== gtfs-france-k-geometry scale 10
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-geometry scale 50
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-geometry scale 100
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== sparql-anything (09:03:42)
+== gtfs-france-k-geometry scale 10
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-geometry scale 50
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-geometry scale 100
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok

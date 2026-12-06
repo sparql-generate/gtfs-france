@@ -1,0 +1,57 @@
+== sg-java (09:03:35)
+== gtfs-france-k-stops scale 10
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-stops scale 50
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-stops scale 100
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-trip-bounds scale 10
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-trip-bounds scale 50
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-trip-bounds scale 100
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-issues scale 10
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-issues scale 50
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-issues scale 100
+  sg-java              already measured in campaign 2026-11-30-gtfs-france: ok
+== pysparql-generate (09:03:37)
+== gtfs-france-k-stops scale 10
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-stops scale 50
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-stops scale 100
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-trip-bounds scale 10
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-trip-bounds scale 50
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-trip-bounds scale 100
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-issues scale 10
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-issues scale 50
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-issues scale 100
+  pysparql-generate    already measured in campaign 2026-11-30-gtfs-france: ok
+== sparql-anything (09:03:38)
+== gtfs-france-k-stops scale 10
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-stops scale 50
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-stops scale 100
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-trip-bounds scale 10
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-trip-bounds scale 50
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-trip-bounds scale 100
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: wrong-output
+== gtfs-france-k-issues scale 10
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-issues scale 50
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-k-issues scale 100
+  sparql-anything      already measured in campaign 2026-11-30-gtfs-france: ok

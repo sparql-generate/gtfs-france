@@ -1,0 +1,109 @@
+== sdm-rdfizer (18:28:41)
+== gtfs-france-cities-lists scale 1
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 1.516s  peak 145.4 MB  0 triples  
+== gtfs-france-cities-lists scale 2
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 2.292s  peak 158.0 MB  0 triples  
+== gtfs-france-cities-lists scale 3
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 4.947s  peak 214.2 MB  0 triples  
+== gtfs-france-cities-lists scale 5
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 4.807s  peak 223.4 MB  0 triples  
+== gtfs-france-cities-lists scale 6
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 5.428s  peak 230.3 MB  0 triples  
+== gtfs-france-cities-lists scale 8
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 1.244s  peak 141.6 MB  0 triples  
+== gtfs-france-cities-lists scale 9
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 159.681s  peak 3055.4 MB  0 triples  
+== gtfs-france-cities-lists scale 10
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 60.102s  peak 1399.0 MB  0 triples  
+== burp (18:40:53)
+== gtfs-france-cities-lists scale 1
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-cities-lists scale 2
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-cities-lists scale 3
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-cities-lists scale 5
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-cities-lists scale 6
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-cities-lists scale 8
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-cities-lists scale 9
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-cities-lists scale 10
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== rmlmapper (18:41:11)
+== gtfs-france-cities-lists scale 1
+  rmlmapper
+  rmlmapper            ok    best 1.714s  peak 451.1 MB  994 triples  
+== gtfs-france-cities-lists scale 2
+  rmlmapper
+  rmlmapper            ok    best 2.109s  peak 873.9 MB  201 triples  
+== gtfs-france-cities-lists scale 3
+  rmlmapper
+  rmlmapper            ok    best 2.761s  peak 1404.4 MB  501 triples  
+== gtfs-france-cities-lists scale 5
+  rmlmapper
+  rmlmapper            ok    best 2.771s  peak 1673.6 MB  347 triples  
+== gtfs-france-cities-lists scale 6
+  rmlmapper
+  rmlmapper            ok    best 2.915s  peak 1399.6 MB  568 triples  
+== gtfs-france-cities-lists scale 8
+  rmlmapper
+  rmlmapper            ok    best 1.529s  peak 297.3 MB  338 triples  
+== gtfs-france-cities-lists scale 9
+  rmlmapper
+  rmlmapper            ok    best 45.419s  peak 15864.3 MB  10451 triples  
+== gtfs-france-cities-lists scale 10
+  rmlmapper
+  rmlmapper            ok    best 18.986s  peak 9060.3 MB  9645 triples  
+== sg-java-translated (18:45:23)
+== gtfs-france-cities-lists scale 1
+  sg-java-translated   not available
+== gtfs-france-cities-lists scale 2
+  sg-java-translated   not available
+== gtfs-france-cities-lists scale 3
+  sg-java-translated   not available
+== gtfs-france-cities-lists scale 5
+  sg-java-translated   not available
+== gtfs-france-cities-lists scale 6
+  sg-java-translated   not available
+== gtfs-france-cities-lists scale 8
+  sg-java-translated   not available
+== gtfs-france-cities-lists scale 9
+  sg-java-translated   not available
+== gtfs-france-cities-lists scale 10
+  sg-java-translated   not available
+== pysparql-generate-translated (18:45:24)
+== gtfs-france-cities-lists scale 1
+  pysparql-generate-translated not available
+== gtfs-france-cities-lists scale 2
+  pysparql-generate-translated not available
+== gtfs-france-cities-lists scale 3
+  pysparql-generate-translated not available
+== gtfs-france-cities-lists scale 5
+  pysparql-generate-translated not available
+== gtfs-france-cities-lists scale 6
+  pysparql-generate-translated not available
+== gtfs-france-cities-lists scale 8
+  pysparql-generate-translated not available
+== gtfs-france-cities-lists scale 9
+  pysparql-generate-translated not available
+== gtfs-france-cities-lists scale 10
+  pysparql-generate-translated not available

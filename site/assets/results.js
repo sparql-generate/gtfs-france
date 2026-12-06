@@ -1,7 +1,7 @@
 /* GTFS France results: the filters, the table and the main figure, drawn as SVG in the browser.
    No framework and no network. The data are embedded in the page (#results-data), as in
    data/results.json. The filter state lives in the fragment of the address, so that a view can
-   be shared, e.g. #ch=C4,C6&eng=morph-kgc&st=finished&all=1 (camp: campaigns, ch: challenges,
+   be shared, e.g. #ch=C4,C5&eng=morph-kgc&st=finished&all=1 (camp: campaigns, ch: challenges,
    eng: engines, ver: versions, lvl: levels, st: statuses, all=1: every version of an engine). */
 (function () {
   "use strict";
@@ -172,7 +172,9 @@
     if (r.challenge === "official") return r.role === "control" ? "controls" : (r.series === "cities" ? "official: cities" : "official: k, rail");
     return r.challenge;
   }
-  function predicted(e, n) { var f = D.fits[e]; return f && n ? f[0] + f[1] * n : null; }
+  // the Madrid fit of the campaign a row was measured in (its machine and limits)
+  function fitOf(r) { var c = D.fits[r.measured_in] || D.fits[r.campaign] || {}; return c[r.engine] || null; }
+  function predicted(r) { var f = fitOf(r); return f && r.n ? f[0] + f[1] * r.n : null; }
   function renderLanes(rows) {
     var box = document.getElementById("fig-lanes");
     if (!box) return;
@@ -249,7 +251,7 @@
           var m = pts.length, path = [];
           pts.forEach(function (r, k) {
             var dy = m > 1 ? (k / (m - 1) - 0.5) * PITCH * 0.62 : 0, x = null, why = "";
-            var pr = predicted(r.engine, r.n);
+            var pr = predicted(r);
             if (r.t !== null && pr) { x = XA(r.t / pr); why = "time ÷ Madrid fit " + fmt(r.t / pr, 2); }
             else if (r.t !== null && r.limit) { x = XB(r.t / r.limit); why = "time ÷ limit " + fmt(r.t / r.limit, 2); }
             var tip = e.text + " " + r.vlabel + "\n" + r.workload + ", " + r.level + "\n" + STATUS[r.status] +
@@ -272,7 +274,7 @@
     var legend = document.getElementById("lanes-legend");
     if (legend) {
       var used = D.engines.filter(function (e) { return rows.some(function (r) { return r.engine === e.id; }); });
-      legend.innerHTML = used.map(function (e) { return '<li><span class="dot" style="background:' + e.color + '"></span>' + e.name + (D.fits[e.id] ? "" : " <span class=\"muted small\">(no fit)</span>") + "</li>"; }).join("");
+      legend.innerHTML = used.map(function (e) { return '<li><span class="dot" style="background:' + e.color + '"></span>' + e.name + (rows.some(function (r) { return r.engine === e.id && fitOf(r); }) ? "" : " <span class=\"muted small\">(no fit)</span>") + "</li>"; }).join("");
     }
   }
 

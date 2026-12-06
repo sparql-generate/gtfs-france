@@ -1,0 +1,100 @@
+{
+ "campaign": "2026-Q4",
+ "previous": null,
+ "status": "finished",
+ "started": "2026-11-30T17:26:38",
+ "finished": "2026-12-06T14:01:03",
+ "mode": "full",
+ "reasons": [
+  "first quarterly campaign: no earlier campaign to compare with"
+ ],
+ "context": {
+  "snapshot": "37a953c94e79c7de6874940f24982eed323935ebeb32fa421257b9990650d2f9",
+  "kgc_bench": {
+   "tag": null,
+   "branch": "gtfs-france",
+   "commit": "f22d4a98db666e6a719e2b1694b6ca61fcebcc58",
+   "harness": "14d55199d14452391aa09b8f223b0ef8a9adf788"
+  },
+  "plan": "7f3605720565c5711930b6a380e87a9acb7f872644f2fe642eadf253c16a95da",
+  "machine": {
+   "cpu": "Intel(R) Xeon(R) E-2146G CPU @ 3.50GHz",
+   "cpus": 12,
+   "ram_gb": 31.2,
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "kernel": "6.12.118+deb13-amd64",
+   "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+   "python": "3.13.5"
+  }
+ },
+ "pins": {
+  "burp": "0.1.3+patched",
+  "flexrml": "3.1.0+patched",
+  "morph-kgc": "2.10.0 [patches: main 979ade7, Read RML-IO source descriptions (rml:RelativePathSource, Natural datatype of JSON integers (RML-Core), Resolve relative IRIs against a base IRI (base_iri, Accept the fno:Parameter of GREL parameters, Read JSONPath references in bracket notation ($['Country, Accept rml:URI as a term type (RML-Core), Keep the datatype and language tag of constant literals, Support rml:childMap and rml:parentMap in join conditions, Remove a self join only when one of its subjects depends on]",
+  "pysparql-generate": "pysparql-generate 53e856329b",
+  "pysparql-generate-translated": "pysparql-generate 53e856329b + rml2sparql-generate d81cdee",
+  "rmlmapper": "development-86e961d7+patched",
+  "sdm-rdfizer": "4.7.5.15.4.1 [patches: Add a base_iri option for the relative IRIs of a mapping, Fix join conditions with template or constant child and, Connect to PostgreSQL on the port of the configuration, Natural datatypes for JSON values of RML-Core mappings, Language maps: the language tag without quotes, Reference-valued IRI term maps: the value as is, not, Remove a self join only when one of its subjects depends on]",
+  "sg-java": "2.6.4 (release)",
+  "sg-java-translated": "2.6.4 (release) + rml2sparql-generate d81cdee",
+  "sparql-anything": "1.3.0"
+ },
+ "engines_run": [
+  "burp",
+  "flexrml",
+  "morph-kgc",
+  "pysparql-generate",
+  "pysparql-generate-translated",
+  "rmlmapper",
+  "sdm-rdfizer",
+  "sg-java",
+  "sg-java-translated",
+  "sparql-anything"
+ ],
+ "control": {
+  "tolerance": 0.1,
+  "reasons": [],
+  "note": "taken from the rows of the campaign (3 runs each), not from a separate control run of 5"
+ },
+ "limits": {
+  "memory": "24G",
+  "time_s": 600,
+  "time_s_long": 3600,
+  "long": [
+   "level 11 of the cities (step R3)",
+   "GTFS-Madrid-Bench at scale 1000 (step R11)"
+  ],
+  "runs_per_configuration": 3
+ },
+ "runs": [
+  {
+   "id": "run9",
+   "dates": "2026-11-30 to 2026-12-02",
+   "steps": "every step of scripts/campaign-plan.tsv",
+   "note": "kept: the hand-written queries of C1 and C2 (geometry), and the runs of SDM-RDFizer and RMLMapper on RML-LV and RML-CC; the other RML runs stopped before measuring (the clone had no third_party/, and the BURP jar no SHACL shapes) and have no row"
+  },
+  {
+   "id": "run10",
+   "dates": "2026-12-02 to 2026-12-05",
+   "steps": "every step of scripts/campaign-plan.tsv",
+   "note": "the RML engines and the translated mappings; level 11 and GTFS-Madrid-Bench at scale 1000 with a limit of 3,600 s"
+  },
+  {
+   "id": "run11",
+   "dates": "2026-12-05",
+   "steps": "R0a, R0c: C2 trip bounds and C3",
+   "note": "again after two fixes: the expected output of C3 (empty on the server, the feeds read from a whole row of FEEDS.csv) and c2-trip-bounds.rqg (no triple for an empty time); replaces the rows of run9 for these workloads"
+  },
+  {
+   "id": "run12",
+   "dates": "2026-12-06",
+   "steps": "R0a, R0c: C3",
+   "note": "again after the fix of challenges/existence/c3-issues.rqg (a member name between double quotes, for network names with an apostrophe); replaces the rows of run11 for C3; pysparql-generate 0.4.4, before the fix of quoted keys of 0.4.5"
+  }
+ ],
+ "submissions": [],
+ "written_after": {
+  "date": "2026-12-06",
+  "note": "The campaign ran on the dedicated server from 2026-11-30 to 2026-12-06, before scripts/campaign.sh drove the cycle: four runs of kgc-bench's scripts/gtfs_france_runs.sh (harness of the branch gtfs-france, commit above), under the campaign id 2026-11-30-gtfs-france of perf.csv. This record was written after the fact from their results; plan.json was never written."
+ }
+}

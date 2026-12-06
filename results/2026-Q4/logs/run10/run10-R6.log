@@ -1,0 +1,121 @@
+== sdm-rdfizer (14:49:21)
+== gtfs-france-cities-lv-join scale 1
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lv-join scale 2
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lv-join scale 3
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lv-join scale 4
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lv-join scale 5
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lv-join scale 6
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lv-join scale 7
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lv-join scale 8
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lv-join scale 9
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lv-join scale 10
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: DNF
+== burp (14:49:22)
+== gtfs-france-cities-lv-join scale 1
+  burp
+  burp                 ok    best 8.419s  peak 1695.4 MB  41014 triples  
+== gtfs-france-cities-lv-join scale 2
+  burp
+  burp                 ok    best 60.456s  peak 1976.2 MB  127826 triples  
+== gtfs-france-cities-lv-join scale 3
+  burp
+  burp                 DNF   best s  peak 8199.3 MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-cities-lv-join scale 4
+== gtfs-france-cities-lv-join scale 5
+== gtfs-france-cities-lv-join scale 6
+== gtfs-france-cities-lv-join scale 7
+== gtfs-france-cities-lv-join scale 8
+== gtfs-france-cities-lv-join scale 9
+== gtfs-france-cities-lv-join scale 10
+== rmlmapper (15:04:30)
+== gtfs-france-cities-lv-join scale 1
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: error
+== gtfs-france-cities-lv-join scale 2
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: error
+== gtfs-france-cities-lv-join scale 3
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: error
+== gtfs-france-cities-lv-join scale 4
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: error
+== gtfs-france-cities-lv-join scale 5
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: error
+== gtfs-france-cities-lv-join scale 6
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: error
+== gtfs-france-cities-lv-join scale 7
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: error
+== gtfs-france-cities-lv-join scale 8
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: error
+== gtfs-france-cities-lv-join scale 9
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: error
+== gtfs-france-cities-lv-join scale 10
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: error
+== sg-java-translated (15:04:32)
+== gtfs-france-cities-lv-join scale 1
+  sg-java-translated
+  sg-java-translated   ok    best 2.023s  peak 571.7 MB  41014 triples  translation 1.70s (untimed)
+== gtfs-france-cities-lv-join scale 2
+  sg-java-translated
+  sg-java-translated   ok    best 3.783s  peak 726.4 MB  127826 triples  translation 1.90s (untimed)
+== gtfs-france-cities-lv-join scale 3
+  sg-java-translated
+  sg-java-translated   ok    best 24.171s  peak 1218.8 MB  1229414 triples  translation 1.82s (untimed)
+== gtfs-france-cities-lv-join scale 4
+  sg-java-translated
+  sg-java-translated   ok    best 48.324s  peak 1277.5 MB  2519816 triples  translation 1.74s (untimed)
+== gtfs-france-cities-lv-join scale 5
+  sg-java-translated
+  sg-java-translated   ok    best 41.283s  peak 1175.3 MB  2095330 triples  translation 1.75s (untimed)
+== gtfs-france-cities-lv-join scale 6
+  sg-java-translated
+  sg-java-translated   ok    best 83.397s  peak 2165.5 MB  4329179 triples  translation 1.72s (untimed)
+== gtfs-france-cities-lv-join scale 7
+  sg-java-translated
+  sg-java-translated   ok    best 131.816s  peak 2742.6 MB  6906702 triples  translation 1.75s (untimed)
+== gtfs-france-cities-lv-join scale 8
+  sg-java-translated
+  sg-java-translated   ok    best 167.195s  peak 2979.6 MB  7999772 triples  translation 1.77s (untimed)
+== gtfs-france-cities-lv-join scale 9
+  sg-java-translated
+  sg-java-translated   ok    best 54.564s  peak 1475.7 MB  2593350 triples  translation 1.72s (untimed)
+== gtfs-france-cities-lv-join scale 10
+  sg-java-translated
+  sg-java-translated   ok    best 467.925s  peak 4905.8 MB  23871058 triples  translation 1.75s (untimed)
+== pysparql-generate-translated (16:12:20)
+== gtfs-france-cities-lv-join scale 1
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 0.552s  peak 396.2 MB  41014 triples  translation 1.80s (untimed)
+== gtfs-france-cities-lv-join scale 2
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 0.649s  peak 524.2 MB  127826 triples  translation 1.88s (untimed)
+== gtfs-france-cities-lv-join scale 3
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 1.535s  peak 920.0 MB  1229414 triples  translation 1.79s (untimed)
+== gtfs-france-cities-lv-join scale 4
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 2.626s  peak 1396.3 MB  2519816 triples  translation 1.73s (untimed)
+== gtfs-france-cities-lv-join scale 5
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 2.423s  peak 1303.8 MB  2095330 triples  translation 1.70s (untimed)
+== gtfs-france-cities-lv-join scale 6
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 4.306s  peak 2134.2 MB  4329179 triples  translation 1.91s (untimed)
+== gtfs-france-cities-lv-join scale 7
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 6.96s  peak 3442.9 MB  6906702 triples  translation 1.81s (untimed)
+== gtfs-france-cities-lv-join scale 8
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 9.556s  peak 5251.3 MB  7999772 triples  translation 1.71s (untimed)
+== gtfs-france-cities-lv-join scale 9
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 3.516s  peak 2089.3 MB  2593350 triples  translation 1.77s (untimed)
+== gtfs-france-cities-lv-join scale 10
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 21.478s  peak 11821.8 MB  23871058 triples  translation 1.73s (untimed)

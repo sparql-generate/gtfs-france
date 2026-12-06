@@ -6,7 +6,7 @@ right-pointing triangle at the limit: over the time limit; thick cross: out of m
 engine error; dash: mapping not read; small dot: not run).
 
     lanes    the main figure, as c01 of the paper: one lane per challenge, one sub-row per engine,
-             time divided by the time of the engine's Madrid fit (GTFS-Madrid-Bench, results/madrid-*)
+             time divided by the time of the engine's Madrid fit (GTFS-Madrid-Bench of the campaign, else results/madrid-*)
     largest  per series, the largest task finished and the smallest over a limit (as b06)
     feeds    what the real feeds have that the copies of GTFS-Madrid-Bench do not (as b07,
              without the Madrid row), for the Data page
@@ -212,7 +212,7 @@ def lanes(rows, engines, fits, out, name="lanes"):
     axC.set_xlabel("no time", loc="left")
     h = [plt.Line2D([], [], marker="o", markersize=4.5, linestyle="none", color=M.color(e, engines)) for e in used]
     fig.legend(h, ["%s%s" % (M.MPL_NAME.get(e, e), "" if e in fits else " (no fit)") for e in used], loc="upper center",
-               bbox_to_anchor=(0.5, 0.999), ncol=min(len(used), 6), frameon=False, handletextpad=0.1,
+               bbox_to_anchor=(0.5, 0.999), ncol=min(len(used), 5), frameon=False, handletextpad=0.1,
                columnspacing=0.8, borderaxespad=0)
     status_key(fig)
     return save(fig, out, name)

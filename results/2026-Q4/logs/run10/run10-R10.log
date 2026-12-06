@@ -1,0 +1,70 @@
+== sdm-rdfizer (08:58:09)
+== gtfs-france-catalog scale 1
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: error
+== gtfs-france-catalog scale 3
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: error
+== gtfs-france-catalog scale 10
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: error
+== gtfs-france-catalog scale 30
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: error
+== gtfs-france-catalog scale 100
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: error
+== burp (08:58:10)
+== gtfs-france-catalog scale 1
+  burp
+  burp                 ok    best 1.384s  peak 275.5 MB  11049 triples  
+== gtfs-france-catalog scale 3
+  burp
+  burp                 ok    best 1.731s  peak 379.2 MB  33147 triples  
+== gtfs-france-catalog scale 10
+  burp
+  burp                 ok    best 2.391s  peak 572.5 MB  110490 triples  
+== gtfs-france-catalog scale 30
+  burp
+  burp                 ok    best 3.57s  peak 1116.6 MB  331470 triples  
+== gtfs-france-catalog scale 100
+  burp
+  burp                 ok    best 7.078s  peak 3966.0 MB  1104900 triples  
+== rmlmapper (08:59:22)
+== gtfs-france-catalog scale 1
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: error
+== gtfs-france-catalog scale 3
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: error
+== gtfs-france-catalog scale 10
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: error
+== gtfs-france-catalog scale 30
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: error
+== gtfs-france-catalog scale 100
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: error
+== sg-java-translated (08:59:24)
+== gtfs-france-catalog scale 1
+  sg-java-translated
+  sg-java-translated   ok    best 1.249s  peak 357.2 MB  11049 triples  translation 1.74s (untimed)
+== gtfs-france-catalog scale 3
+  sg-java-translated
+  sg-java-translated   ok    best 1.782s  peak 387.3 MB  33147 triples  translation 1.86s (untimed)
+== gtfs-france-catalog scale 10
+  sg-java-translated
+  sg-java-translated   ok    best 2.841s  peak 635.8 MB  110490 triples  translation 1.80s (untimed)
+== gtfs-france-catalog scale 30
+  sg-java-translated
+  sg-java-translated   ok    best 5.444s  peak 818.7 MB  331470 triples  translation 1.77s (untimed)
+== gtfs-france-catalog scale 100
+  sg-java-translated
+  sg-java-translated   ok    best 13.916s  peak 1437.1 MB  1104900 triples  translation 1.76s (untimed)
+== pysparql-generate-translated (09:01:29)
+== gtfs-france-catalog scale 1
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 1.26s  peak 528.8 MB  11049 triples  translation 1.75s (untimed)
+== gtfs-france-catalog scale 3
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 1.484s  peak 768.1 MB  33147 triples  translation 1.71s (untimed)
+== gtfs-france-catalog scale 10
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 2.302s  peak 793.8 MB  110490 triples  translation 1.72s (untimed)
+== gtfs-france-catalog scale 30
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 4.581s  peak 914.8 MB  331470 triples  translation 1.77s (untimed)
+== gtfs-france-catalog scale 100
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 12.433s  peak 1030.0 MB  1104900 triples  translation 1.78s (untimed)

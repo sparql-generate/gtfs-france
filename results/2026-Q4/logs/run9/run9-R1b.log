@@ -1,0 +1,17 @@
+memory cap: 24G per process, 27917287424 for slice agents-kgcbench.slice
+machine: {"date": "2026-11-30T19:27:56", "host": "FAYOL-IOT-SERVEUR", "cpu": "Intel(R) Xeon(R) E-2146G CPU @ 3.50GHz", "cpus": 12, "ram_gb": 31.2, "kernel": "6.12.118+deb13-amd64", "os": "Debian GNU/Linux 13 (trixie)", "java": "openjdk version \"21.0.13.1\" 2026-11-17", "python": "3.13.5", "loadavg": ["3.92", "4.45", "3.79"], "mem_available_gb": 27.7, "mem_cap": "24G", "busy": [], "cpus_allowed": "2-11", "limits": {"memory": "24G", "time_s": 600, "time_s_at": [], "xmx": "18432m"}}
+== gtfs-france-rail scale 3
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/kgcbench/kgc-bench-france/harness/perf.py", line 831, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/kgcbench/kgc-bench-france/harness/perf.py", line 693, in main
+    job0 = wl.job(scale, os.path.join(TMP, wname, str(scale)))
+  File "/home/kgcbench/kgc-bench-france/harness/workloads.py", line 583, in job
+    rml = self.rml()
+  File "/home/kgcbench/kgc-bench-france/harness/workloads.py", line 574, in rml
+    text = text if text is not None else open(cls.mapping, encoding="utf-8").read()
+                                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/kgcbench/kgc-bench-france/third_party/gtfs-bench/mappings/gtfs-csv.rml.ttl'

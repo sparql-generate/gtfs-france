@@ -1,0 +1,160 @@
+== morph-kgc (07:54:39)
+== gtfs-france-k scale 10
+  morph-kgc
+  morph-kgc            ok    best 5.646s  peak 587.4 MB  28187 triples  
+== gtfs-france-k scale 50
+  morph-kgc
+  morph-kgc            ok    best 6.42s  peak 2102.5 MB  849439 triples  
+== gtfs-france-k scale 100
+  morph-kgc
+  morph-kgc            ok    best 9.842s  peak 5402.4 MB  4201046 triples  
+== gtfs-france-k-feeds scale 10
+  morph-kgc
+  morph-kgc            ok    best 36.133s  peak 1004.1 MB  28187 triples  
+== gtfs-france-k-feeds scale 50
+  morph-kgc
+  morph-kgc            ok    best 176.548s  peak 1946.3 MB  849439 triples  
+== gtfs-france-k-feeds scale 100
+  morph-kgc
+  morph-kgc            ok    best 355.569s  peak 2881.2 MB  4201046 triples  
+== flexrml (08:27:20)
+== gtfs-france-k scale 10
+  flexrml
+  flexrml              ok    best 0.045s  peak 13.6 MB  28187 triples  
+  check flexrml              vs morph-kgc (stored, 2026-12-03): yes 
+== gtfs-france-k scale 50
+  flexrml
+  flexrml              ok    best 0.541s  peak 198.4 MB  849439 triples  
+  check flexrml              vs morph-kgc (stored, 2026-12-03): no fingerprint differs: 849439 triples, 849439 for morph-kgc (stored, 2026-12-03)
+== gtfs-france-k scale 100
+  flexrml
+  flexrml              ok    best 2.575s  peak 874.0 MB  4201046 triples  
+  check flexrml              vs morph-kgc (stored, 2026-12-03): no fingerprint differs: 4201046 triples, 4201046 for morph-kgc (stored, 2026-12-03)
+== gtfs-france-k-feeds scale 10
+  flexrml
+  flexrml              ok    best 0.68s  peak 23.0 MB  28187 triples  
+  check flexrml              vs morph-kgc (stored, 2026-12-03): yes 
+== gtfs-france-k-feeds scale 50
+  flexrml
+  flexrml              ok    best 12.371s  peak 133.9 MB  849439 triples  
+  check flexrml              vs morph-kgc (stored, 2026-12-03): no fingerprint differs: 849439 triples, 849439 for morph-kgc (stored, 2026-12-03)
+== gtfs-france-k-feeds scale 100
+  flexrml
+  flexrml              ok    best 60.302s  peak 328.1 MB  4201046 triples  
+  check flexrml              vs morph-kgc (stored, 2026-12-03): no fingerprint differs: 4201046 triples, 4201046 for morph-kgc (stored, 2026-12-03)
+== sdm-rdfizer (08:34:14)
+== gtfs-france-k scale 10
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 2.619s  peak 143.9 MB  28187 triples  
+  check sdm-rdfizer          vs morph-kgc (stored, 2026-12-03): no fingerprint differs: 28187 triples, 28187 for morph-kgc (stored, 2026-12-03)
+== gtfs-france-k scale 50
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 14.321s  peak 267.0 MB  849439 triples  
+  check sdm-rdfizer          vs morph-kgc (stored, 2026-12-03): no fingerprint differs: 849439 triples, 849439 for morph-kgc (stored, 2026-12-03)
+== gtfs-france-k scale 100
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 61.293s  peak 711.8 MB  4201046 triples  
+  check sdm-rdfizer          vs morph-kgc (stored, 2026-12-03): no fingerprint differs: 4201046 triples, 4201046 for morph-kgc (stored, 2026-12-03)
+== gtfs-france-k-feeds scale 10
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 16.364s  peak 156.0 MB  28187 triples  
+  check sdm-rdfizer          vs morph-kgc (stored, 2026-12-03): no fingerprint differs: 28187 triples, 28187 for morph-kgc (stored, 2026-12-03)
+== gtfs-france-k-feeds scale 50
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 91.153s  peak 317.7 MB  849439 triples  
+  check sdm-rdfizer          vs morph-kgc (stored, 2026-12-03): no fingerprint differs: 849439 triples, 849439 for morph-kgc (stored, 2026-12-03)
+== gtfs-france-k-feeds scale 100
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 229.306s  peak 851.4 MB  4201046 triples  
+  check sdm-rdfizer          vs morph-kgc (stored, 2026-12-03): no fingerprint differs: 4201046 triples, 4201046 for morph-kgc (stored, 2026-12-03)
+== burp (08:57:39)
+== gtfs-france-k scale 10
+  burp
+  burp                 ok    best 3.779s  peak 1189.2 MB  28187 triples  
+  check burp                 vs morph-kgc (stored, 2026-12-03): yes 
+== gtfs-france-k scale 50
+  burp
+  burp                 DNF   best s  peak 11096.5 MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-k scale 100
+== gtfs-france-k-feeds scale 10
+  burp
+  burp                 ok    best 4.178s  peak 970.7 MB  28187 triples  
+  check burp                 vs morph-kgc (stored, 2026-12-03): yes 
+== gtfs-france-k-feeds scale 50
+  burp
+  burp                 ok    best 227.396s  peak 18963.7 MB  849439 triples  
+  check burp                 vs morph-kgc (stored, 2026-12-03): yes 
+== gtfs-france-k-feeds scale 100
+  burp
+  burp                 DNF   best s  peak 18964.1 MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== rmlmapper (09:40:58)
+== gtfs-france-k scale 10
+  rmlmapper
+  rmlmapper            ok    best 4.458s  peak 936.4 MB  28187 triples  
+  check rmlmapper            vs morph-kgc (stored, 2026-12-03): yes 
+== gtfs-france-k scale 50
+  rmlmapper
+  rmlmapper            DNF   best s  peak 2315.5 MB   triples  
+== gtfs-france-k scale 100
+== gtfs-france-k-feeds scale 10
+  rmlmapper
+  rmlmapper            ok    best 2.488s  peak 478.5 MB  28187 triples  
+  check rmlmapper            vs morph-kgc (stored, 2026-12-03): yes 
+== gtfs-france-k-feeds scale 50
+  rmlmapper
+  rmlmapper            ok    best 26.843s  peak 3945.6 MB  849439 triples  
+  check rmlmapper            vs morph-kgc (stored, 2026-12-03): yes 
+== gtfs-france-k-feeds scale 100
+  rmlmapper
+  rmlmapper            ok    best 193.225s  peak 5564.8 MB  4201046 triples  
+  check rmlmapper            vs morph-kgc (stored, 2026-12-03): no fingerprint differs: 4201046 triples, 4201046 for morph-kgc (stored, 2026-12-03)
+== sg-java-translated (10:03:43)
+== gtfs-france-k scale 10
+  sg-java-translated
+  sg-java-translated   ok    best 1.499s  peak 552.9 MB  28187 triples  translation 2.82s (untimed)
+  check sg-java-translated   vs morph-kgc (stored, 2026-12-03): yes 
+== gtfs-france-k scale 50
+  sg-java-translated
+  sg-java-translated   ok    best 6.164s  peak 770.8 MB  849439 triples  translation 2.79s (untimed)
+  check sg-java-translated   vs morph-kgc (stored, 2026-12-03): yes 
+== gtfs-france-k scale 100
+  sg-java-translated
+  sg-java-translated   ok    best 24.351s  peak 1357.1 MB  4201046 triples  translation 2.77s (untimed)
+  check sg-java-translated   vs morph-kgc (stored, 2026-12-03): no fingerprint differs: 4201046 triples, 4201046 for morph-kgc (stored, 2026-12-03)
+== gtfs-france-k-feeds scale 10
+  sg-java-translated
+  sg-java-translated   ok    best 3.753s  peak 1654.5 MB  28187 triples  translation 9.10s (untimed)
+  check sg-java-translated   vs morph-kgc (stored, 2026-12-03): yes 
+== gtfs-france-k-feeds scale 50
+  sg-java-translated
+  sg-java-translated   ok    best 16.564s  peak 4466.0 MB  849439 triples  translation 32.63s (untimed)
+  check sg-java-translated   vs morph-kgc (stored, 2026-12-03): yes 
+== gtfs-france-k-feeds scale 100
+  sg-java-translated
+  sg-java-translated   ok    best 42.551s  peak 4406.2 MB  4201046 triples  translation 61.45s (untimed)
+  check sg-java-translated   vs morph-kgc (stored, 2026-12-03): no fingerprint differs: 4201046 triples, 4201046 for morph-kgc (stored, 2026-12-03)
+== pysparql-generate-translated (10:17:07)
+== gtfs-france-k scale 10
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 1.379s  peak 329.6 MB  28187 triples  translation 2.75s (untimed)
+  check pysparql-generate-translated vs morph-kgc (stored, 2026-12-03): yes 
+== gtfs-france-k scale 50
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 2.343s  peak 478.1 MB  849439 triples  translation 2.75s (untimed)
+  check pysparql-generate-translated vs morph-kgc (stored, 2026-12-03): yes 
+== gtfs-france-k scale 100
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 5.807s  peak 806.5 MB  4201046 triples  translation 2.72s (untimed)
+  check pysparql-generate-translated vs morph-kgc (stored, 2026-12-03): no fingerprint differs: 4201046 triples, 4201046 for morph-kgc (stored, 2026-12-03)
+== gtfs-france-k-feeds scale 10
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 8.201s  peak 297.4 MB  28187 triples  translation 9.16s (untimed)
+  check pysparql-generate-translated vs morph-kgc (stored, 2026-12-03): yes 
+== gtfs-france-k-feeds scale 50
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 41.156s  peak 627.0 MB  849439 triples  translation 32.59s (untimed)
+  check pysparql-generate-translated vs morph-kgc (stored, 2026-12-03): yes 
+== gtfs-france-k-feeds scale 100
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 86.639s  peak 1158.7 MB  4201046 triples  translation 60.58s (untimed)
+  check pysparql-generate-translated vs morph-kgc (stored, 2026-12-03): no fingerprint differs: 4201046 triples, 4201046 for morph-kgc (stored, 2026-12-03)

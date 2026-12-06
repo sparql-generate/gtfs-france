@@ -1,0 +1,135 @@
+== sdm-rdfizer (17:26:38)
+== gtfs-france-cities-lv-join scale 1
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 3.824s  peak 167.5 MB  41014 triples  
+== gtfs-france-cities-lv-join scale 2
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 6.183s  peak 234.1 MB  127826 triples  
+== gtfs-france-cities-lv-join scale 3
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 35.641s  peak 1022.2 MB  1229414 triples  
+== gtfs-france-cities-lv-join scale 4
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 72.793s  peak 1945.5 MB  2519816 triples  
+== gtfs-france-cities-lv-join scale 5
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 59.418s  peak 1680.4 MB  2095330 triples  
+== gtfs-france-cities-lv-join scale 6
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 122.716s  peak 3320.3 MB  4324934 triples  
+== gtfs-france-cities-lv-join scale 7
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 195.911s  peak 5260.5 MB  6906702 triples  
+== gtfs-france-cities-lv-join scale 8
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 224.587s  peak 6259.9 MB  7999772 triples  
+== gtfs-france-cities-lv-join scale 9
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 76.272s  peak 2136.7 MB  2593350 triples  
+== gtfs-france-cities-lv-join scale 10
+  sdm-rdfizer
+  sdm-rdfizer          DNF   best s  peak 17663.6 MB   triples  TM: http://example.com/StopTimes
+== burp (18:28:07)
+== gtfs-france-cities-lv-join scale 1
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-cities-lv-join scale 2
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-cities-lv-join scale 3
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-cities-lv-join scale 4
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-cities-lv-join scale 5
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-cities-lv-join scale 6
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-cities-lv-join scale 7
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-cities-lv-join scale 8
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-cities-lv-join scale 9
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-cities-lv-join scale 10
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== rmlmapper (18:28:29)
+== gtfs-france-cities-lv-join scale 1
+  rmlmapper
+  rmlmapper            error best s  peak  MB   triples  at be.ugent.rml.cli.Main.main(Main.java:49)
+== gtfs-france-cities-lv-join scale 2
+  rmlmapper
+  rmlmapper            error best s  peak  MB   triples  at be.ugent.rml.cli.Main.main(Main.java:49)
+== gtfs-france-cities-lv-join scale 3
+  rmlmapper
+  rmlmapper            error best s  peak  MB   triples  at be.ugent.rml.cli.Main.main(Main.java:49)
+== gtfs-france-cities-lv-join scale 4
+  rmlmapper
+  rmlmapper            error best s  peak  MB   triples  at be.ugent.rml.cli.Main.main(Main.java:49)
+== gtfs-france-cities-lv-join scale 5
+  rmlmapper
+  rmlmapper            error best s  peak  MB   triples  at be.ugent.rml.cli.Main.main(Main.java:49)
+== gtfs-france-cities-lv-join scale 6
+  rmlmapper
+  rmlmapper            error best s  peak  MB   triples  at be.ugent.rml.cli.Main.main(Main.java:49)
+== gtfs-france-cities-lv-join scale 7
+  rmlmapper
+  rmlmapper            error best s  peak  MB   triples  at be.ugent.rml.cli.Main.main(Main.java:49)
+== gtfs-france-cities-lv-join scale 8
+  rmlmapper
+  rmlmapper            error best s  peak  MB   triples  at be.ugent.rml.cli.Main.main(Main.java:49)
+== gtfs-france-cities-lv-join scale 9
+  rmlmapper
+  rmlmapper            error best s  peak  MB   triples  at be.ugent.rml.cli.Main.main(Main.java:49)
+== gtfs-france-cities-lv-join scale 10
+  rmlmapper
+  rmlmapper            error best s  peak  MB   triples  at be.ugent.rml.cli.Main.main(Main.java:49)
+== sg-java-translated (18:28:38)
+== gtfs-france-cities-lv-join scale 1
+  sg-java-translated   not available
+== gtfs-france-cities-lv-join scale 2
+  sg-java-translated   not available
+== gtfs-france-cities-lv-join scale 3
+  sg-java-translated   not available
+== gtfs-france-cities-lv-join scale 4
+  sg-java-translated   not available
+== gtfs-france-cities-lv-join scale 5
+  sg-java-translated   not available
+== gtfs-france-cities-lv-join scale 6
+  sg-java-translated   not available
+== gtfs-france-cities-lv-join scale 7
+  sg-java-translated   not available
+== gtfs-france-cities-lv-join scale 8
+  sg-java-translated   not available
+== gtfs-france-cities-lv-join scale 9
+  sg-java-translated   not available
+== gtfs-france-cities-lv-join scale 10
+  sg-java-translated   not available
+== pysparql-generate-translated (18:28:39)
+== gtfs-france-cities-lv-join scale 1
+  pysparql-generate-translated not available
+== gtfs-france-cities-lv-join scale 2
+  pysparql-generate-translated not available
+== gtfs-france-cities-lv-join scale 3
+  pysparql-generate-translated not available
+== gtfs-france-cities-lv-join scale 4
+  pysparql-generate-translated not available
+== gtfs-france-cities-lv-join scale 5
+  pysparql-generate-translated not available
+== gtfs-france-cities-lv-join scale 6
+  pysparql-generate-translated not available
+== gtfs-france-cities-lv-join scale 7
+  pysparql-generate-translated not available
+== gtfs-france-cities-lv-join scale 8
+  pysparql-generate-translated not available
+== gtfs-france-cities-lv-join scale 9
+  pysparql-generate-translated not available
+== gtfs-france-cities-lv-join scale 10
+  pysparql-generate-translated not available

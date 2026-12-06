@@ -175,6 +175,13 @@ results/<YYYY-Qn>/
 The runs made before the quarterly cycle stay in their directories (`results/gtfs-france-2026-11-28/`
 and the like); `scripts/build_site.py` groups them by date as provisional campaigns.
 
+The first quarterly campaign, `results/2026-Q4/`, ran on the dedicated server before
+`scripts/campaign.sh` drove the cycle: four runs of `scripts/gtfs_france_runs.sh` of kgc-bench,
+from 2026-11-30 to 2026-12-06. Its `campaign.json` was written after the fact from their results
+(field `written_after`), it has no `plan.json`, and its control set is taken from the rows of the
+campaign. Its harness is a commit of a branch of kgc-bench, not a tag: the next campaign is a full
+run.
+
 ## Governance
 
 The current maintainer offers the repository to the **W3C Knowledge Graph Construction Community

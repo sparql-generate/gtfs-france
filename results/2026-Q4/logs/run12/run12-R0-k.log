@@ -1,0 +1,36 @@
+== sg-java (14:00:44)
+== gtfs-france-k-issues scale 10
+  sg-java
+  sg-java              ok    best 0.642s  peak 134.2 MB  38 triples  
+== gtfs-france-k-issues scale 50
+  sg-java
+  sg-java              ok    best 0.76s  peak 136.5 MB  374 triples  
+== gtfs-france-k-issues scale 100
+  sg-java
+  sg-java              ok    best 0.79s  peak 142.7 MB  960 triples  
+== pysparql-generate (14:00:54)
+== gtfs-france-k-issues scale 10
+  pysparql-generate
+  pysparql-generate    ok    best 0.548s  peak 221.0 MB  38 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-06): yes 
+== gtfs-france-k-issues scale 50
+  pysparql-generate
+  pysparql-generate    ok    best 0.579s  peak 216.7 MB  372 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-06): no fingerprint differs: 372 triples, 374 for sg-java (stored, 2026-12-06)
+== gtfs-france-k-issues scale 100
+  pysparql-generate
+  pysparql-generate    ok    best 0.596s  peak 216.7 MB  958 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-06): no fingerprint differs: 958 triples, 960 for sg-java (stored, 2026-12-06)
+== sparql-anything (14:01:03)
+== gtfs-france-k-issues scale 10
+  sparql-anything
+  sparql-anything      ok    best 0.6s  peak 115.0 MB  38 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-06): yes 
+== gtfs-france-k-issues scale 50
+  sparql-anything
+  sparql-anything      ok    best 0.703s  peak 116.4 MB  374 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-06): yes 
+== gtfs-france-k-issues scale 100
+  sparql-anything
+  sparql-anything      ok    best 0.769s  peak 121.4 MB  960 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-06): yes 

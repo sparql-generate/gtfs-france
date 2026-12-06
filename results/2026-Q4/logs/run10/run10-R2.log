@@ -1,0 +1,197 @@
+== morph-kgc (22:33:17)
+== gtfs-france-cities scale 1
+  morph-kgc
+  morph-kgc            ok    best 5.724s  peak 1075.3 MB  292797 triples  
+== gtfs-france-cities scale 2
+  morph-kgc
+  morph-kgc            ok    best 6.494s  peak 2319.4 MB  927767 triples  
+== gtfs-france-cities scale 3
+  morph-kgc
+  morph-kgc            ok    best 10.47s  peak 7284.8 MB  5903489 triples  
+== gtfs-france-cities scale 4
+  morph-kgc
+  morph-kgc            ok    best 15.704s  peak 13639.5 MB  11862113 triples  
+== gtfs-france-cities scale 5
+  morph-kgc
+  morph-kgc            ok    best 16.019s  peak 13167.9 MB  12119036 triples  
+== gtfs-france-cities scale 6
+  morph-kgc
+  morph-kgc            OOM   best s  peak 24345.6 MB   triples  killed at the memory cap (24G)
+== gtfs-france-cities scale 7
+== gtfs-france-cities scale 8
+== gtfs-france-cities scale 9
+== gtfs-france-cities scale 10
+== flexrml (22:46:55)
+== gtfs-france-cities scale 1
+  flexrml
+  flexrml              ok    best 0.219s  peak 101.0 MB  292797 triples  
+  check flexrml              vs morph-kgc (stored, 2026-12-02): yes 
+== gtfs-france-cities scale 2
+  flexrml
+  flexrml              ok    best 0.585s  peak 236.9 MB  927767 triples  
+  check flexrml              vs morph-kgc (stored, 2026-12-02): yes 
+== gtfs-france-cities scale 3
+  flexrml
+  flexrml              ok    best 2.843s  peak 1081.6 MB  5903489 triples  
+  check flexrml              vs morph-kgc (stored, 2026-12-02): yes 
+== gtfs-france-cities scale 4
+  flexrml
+  flexrml              ok    best 5.76s  peak 1371.9 MB  11862113 triples  
+  check flexrml              vs morph-kgc (stored, 2026-12-02): no fingerprint differs: 11862113 triples, 11862113 for morph-kgc (stored, 2026-12-02)
+== gtfs-france-cities scale 5
+  flexrml
+  flexrml              ok    best 6.213s  peak 1804.4 MB  12119036 triples  
+  check flexrml              vs morph-kgc (stored, 2026-12-02): yes 
+== gtfs-france-cities scale 6
+  flexrml
+  flexrml              ok    best 8.045s  peak 3999.5 MB  21724969 triples  
+== gtfs-france-cities scale 7
+  flexrml
+  flexrml              ok    best 11.173s  peak 4203.8 MB  29112769 triples  
+== gtfs-france-cities scale 8
+  flexrml
+  flexrml              ok    best 17.68s  peak 8908.4 MB  37348956 triples  
+== gtfs-france-cities scale 9
+  flexrml
+  flexrml              ok    best 44.636s  peak 18574.6 MB  60370136 triples  
+== gtfs-france-cities scale 10
+  flexrml
+  flexrml              ok    best 62.532s  peak 16997.9 MB  117647137 triples  
+== sdm-rdfizer (00:25:56)
+== gtfs-france-cities scale 1
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 5.98s  peak 173.5 MB  292797 triples  
+  check sdm-rdfizer          vs morph-kgc (stored, 2026-12-02): no fingerprint differs: 292797 triples, 292797 for morph-kgc (stored, 2026-12-02)
+== gtfs-france-cities scale 2
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 14.223s  peak 254.9 MB  927767 triples  
+  check sdm-rdfizer          vs morph-kgc (stored, 2026-12-02): no fingerprint differs: 927767 triples, 927767 for morph-kgc (stored, 2026-12-02)
+== gtfs-france-cities scale 3
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 77.003s  peak 851.6 MB  5903489 triples  
+  check sdm-rdfizer          vs morph-kgc (stored, 2026-12-02): no fingerprint differs: 5903489 triples, 5903489 for morph-kgc (stored, 2026-12-02)
+== gtfs-france-cities scale 4
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 148.259s  peak 1702.7 MB  11862113 triples  
+  check sdm-rdfizer          vs morph-kgc (stored, 2026-12-02): no fingerprint differs: 11862113 triples, 11862113 for morph-kgc (stored, 2026-12-02)
+== gtfs-france-cities scale 5
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 144.076s  peak 1639.8 MB  12119036 triples  
+  check sdm-rdfizer          vs morph-kgc (stored, 2026-12-02): no fingerprint differs: 12119036 triples, 12119036 for morph-kgc (stored, 2026-12-02)
+== gtfs-france-cities scale 6
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 244.22s  peak 3090.5 MB  21724969 triples  
+== gtfs-france-cities scale 7
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 344.291s  peak 4782.5 MB  29112769 triples  
+== gtfs-france-cities scale 8
+  sdm-rdfizer
+  sdm-rdfizer          ok    best 417.536s  peak 5881.7 MB  37348955 triples  
+== gtfs-france-cities scale 9
+  sdm-rdfizer
+  sdm-rdfizer          DNF   best s  peak 6330.0 MB   triples  TM: http://example.com/shapePoints_0
+== gtfs-france-cities scale 10
+== burp (02:20:30)
+== gtfs-france-cities scale 1
+  burp
+  burp                 ok    best 77.426s  peak 2177.2 MB  292797 triples  
+  check burp                 vs morph-kgc (stored, 2026-12-02): yes 
+== gtfs-france-cities scale 2
+  burp
+  burp                 DNF   best s  peak 9720.2 MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-cities scale 3
+== gtfs-france-cities scale 4
+== gtfs-france-cities scale 5
+== gtfs-france-cities scale 6
+== gtfs-france-cities scale 7
+== gtfs-france-cities scale 8
+== gtfs-france-cities scale 9
+== gtfs-france-cities scale 10
+== rmlmapper (02:36:25)
+== gtfs-france-cities scale 1
+  rmlmapper
+  rmlmapper            ok    best 68.494s  peak 1561.9 MB  292797 triples  
+  check rmlmapper            vs morph-kgc (stored, 2026-12-02): yes 
+== gtfs-france-cities scale 2
+  rmlmapper
+  rmlmapper            DNF   best s  peak 2661.0 MB   triples  
+== gtfs-france-cities scale 3
+== gtfs-france-cities scale 4
+== gtfs-france-cities scale 5
+== gtfs-france-cities scale 6
+== gtfs-france-cities scale 7
+== gtfs-france-cities scale 8
+== gtfs-france-cities scale 9
+== gtfs-france-cities scale 10
+== sg-java-translated (02:49:59)
+== gtfs-france-cities scale 1
+  sg-java-translated
+  sg-java-translated   ok    best 3.071s  peak 655.5 MB  292797 triples  translation 2.93s (untimed)
+  check sg-java-translated   vs morph-kgc (stored, 2026-12-02): yes 
+== gtfs-france-cities scale 2
+  sg-java-translated
+  sg-java-translated   ok    best 6.785s  peak 897.9 MB  927767 triples  translation 2.74s (untimed)
+  check sg-java-translated   vs morph-kgc (stored, 2026-12-02): yes 
+== gtfs-france-cities scale 3
+  sg-java-translated
+  sg-java-translated   ok    best 31.175s  peak 1404.0 MB  5903489 triples  translation 2.74s (untimed)
+  check sg-java-translated   vs morph-kgc (stored, 2026-12-02): yes 
+== gtfs-france-cities scale 4
+  sg-java-translated
+  sg-java-translated   ok    best 61.029s  peak 1435.3 MB  11862113 triples  translation 2.71s (untimed)
+  check sg-java-translated   vs morph-kgc (stored, 2026-12-02): yes 
+== gtfs-france-cities scale 5
+  sg-java-translated
+  sg-java-translated   ok    best 60.194s  peak 1689.1 MB  12119036 triples  translation 2.69s (untimed)
+  check sg-java-translated   vs morph-kgc (stored, 2026-12-02): yes 
+== gtfs-france-cities scale 6
+  sg-java-translated
+  sg-java-translated   ok    best 101.033s  peak 1462.1 MB  21724969 triples  translation 2.86s (untimed)
+== gtfs-france-cities scale 7
+  sg-java-translated
+  sg-java-translated   ok    best 158.639s  peak 1629.5 MB  29112769 triples  translation 2.74s (untimed)
+== gtfs-france-cities scale 8
+  sg-java-translated
+  sg-java-translated   ok    best 217.705s  peak 1355.7 MB  37348956 triples  translation 2.70s (untimed)
+== gtfs-france-cities scale 9
+  sg-java-translated
+  sg-java-translated   ok    best 292.386s  peak 1445.2 MB  60370136 triples  translation 2.73s (untimed)
+== gtfs-france-cities scale 10
+  sg-java-translated
+  sg-java-translated   DNF   best s  peak 1969.5 MB   triples  translation 2.72s (untimed)
+== pysparql-generate-translated (05:02:57)
+== gtfs-france-cities scale 1
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 1.653s  peak 386.2 MB  292797 triples  translation 2.78s (untimed)
+  check pysparql-generate-translated vs morph-kgc (stored, 2026-12-02): yes 
+== gtfs-france-cities scale 2
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 2.462s  peak 505.9 MB  927767 triples  translation 2.78s (untimed)
+  check pysparql-generate-translated vs morph-kgc (stored, 2026-12-02): yes 
+== gtfs-france-cities scale 3
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 6.074s  peak 966.0 MB  5903489 triples  translation 2.89s (untimed)
+  check pysparql-generate-translated vs morph-kgc (stored, 2026-12-02): yes 
+== gtfs-france-cities scale 4
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 11.538s  peak 1550.2 MB  11862113 triples  translation 2.81s (untimed)
+  check pysparql-generate-translated vs morph-kgc (stored, 2026-12-02): yes 
+== gtfs-france-cities scale 5
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 11.674s  peak 1669.8 MB  12119036 triples  translation 2.77s (untimed)
+  check pysparql-generate-translated vs morph-kgc (stored, 2026-12-02): yes 
+== gtfs-france-cities scale 6
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 15.463s  peak 2548.2 MB  21724969 triples  translation 2.71s (untimed)
+== gtfs-france-cities scale 7
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 20.051s  peak 3895.7 MB  29112769 triples  translation 2.77s (untimed)
+== gtfs-france-cities scale 8
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 32.663s  peak 4754.9 MB  37348956 triples  translation 2.75s (untimed)
+== gtfs-france-cities scale 9
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 47.127s  peak 5842.0 MB  60370136 triples  translation 2.76s (untimed)
+== gtfs-france-cities scale 10
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 88.294s  peak 12486.5 MB  117647137 triples  translation 2.77s (untimed)

@@ -1,0 +1,222 @@
+== sg-java (22:04:19)
+== gtfs-france-cities-trip-bounds scale 1
+  sg-java
+  sg-java              ok    best 0.91s  peak 252.3 MB  1988 triples  
+== gtfs-france-cities-trip-bounds scale 2
+  sg-java
+  sg-java              ok    best 1.186s  peak 530.3 MB  5584 triples  
+== gtfs-france-cities-trip-bounds scale 3
+  sg-java
+  sg-java              ok    best 3.261s  peak 2145.5 MB  50234 triples  
+== gtfs-france-cities-trip-bounds scale 4
+  sg-java
+  sg-java              ok    best 5.711s  peak 3491.5 MB  85538 triples  
+== gtfs-france-cities-trip-bounds scale 5
+  sg-java
+  sg-java              ok    best 4.975s  peak 4409.8 MB  90684 triples  
+== gtfs-france-cities-trip-bounds scale 6
+  sg-java
+  sg-java              ok    best 9.089s  peak 6550.9 MB  192998 triples  
+== gtfs-france-cities-trip-bounds scale 7
+  sg-java
+  sg-java              ok    best 14.388s  peak 11770.8 MB  343506 triples  
+== gtfs-france-cities-trip-bounds scale 8
+  sg-java
+  sg-java              ok    best 16.252s  peak 13908.2 MB  318758 triples  
+== gtfs-france-cities-trip-bounds scale 9
+  sg-java
+  sg-java              ok    best 6.15s  peak 5232.2 MB  117282 triples  
+== gtfs-france-cities-trip-bounds scale 10
+  sg-java
+  sg-java              ok    best 46.913s  peak 18560.9 MB  1055828 triples  
+== gtfs-france-cities-issues scale 1
+  sg-java
+  sg-java              ok    best 0.647s  peak 133.7 MB  7 triples  
+== gtfs-france-cities-issues scale 2
+  sg-java
+  sg-java              ok    best 0.665s  peak 133.4 MB  15 triples  
+== gtfs-france-cities-issues scale 3
+  sg-java
+  sg-java              ok    best 0.66s  peak 135.2 MB  27 triples  
+== gtfs-france-cities-issues scale 4
+  sg-java
+  sg-java              ok    best 0.639s  peak 134.0 MB  23 triples  
+== gtfs-france-cities-issues scale 5
+  sg-java
+  sg-java              ok    best 0.664s  peak 137.2 MB  19 triples  
+== gtfs-france-cities-issues scale 6
+  sg-java
+  sg-java              ok    best 0.669s  peak 130.7 MB  11 triples  
+== gtfs-france-cities-issues scale 7
+  sg-java
+  sg-java              ok    best 0.645s  peak 133.3 MB  0 triples  
+== gtfs-france-cities-issues scale 8
+  sg-java
+  sg-java              ok    best 0.629s  peak 130.7 MB  11 triples  
+== gtfs-france-cities-issues scale 9
+  sg-java
+  sg-java              ok    best 0.738s  peak 135.8 MB  142 triples  
+== gtfs-france-cities-issues scale 10
+  sg-java
+  sg-java              ok    best 0.728s  peak 135.0 MB  225 triples  
+== pysparql-generate (22:10:52)
+== gtfs-france-cities-trip-bounds scale 1
+  pysparql-generate
+  pysparql-generate    ok    best 0.305s  peak 148.6 MB  1988 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-trip-bounds scale 2
+  pysparql-generate
+  pysparql-generate    ok    best 0.321s  peak 161.0 MB  5584 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-trip-bounds scale 3
+  pysparql-generate
+  pysparql-generate    ok    best 0.57s  peak 233.0 MB  50234 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-trip-bounds scale 4
+  pysparql-generate
+  pysparql-generate    ok    best 0.874s  peak 304.5 MB  85538 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-trip-bounds scale 5
+  pysparql-generate
+  pysparql-generate    ok    best 0.747s  peak 338.5 MB  90684 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-trip-bounds scale 6
+  pysparql-generate
+  pysparql-generate    ok    best 0.867s  peak 505.6 MB  192998 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-trip-bounds scale 7
+  pysparql-generate
+  pysparql-generate    ok    best 1.052s  peak 774.9 MB  343506 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-05): no fingerprint differs: 343506 triples, 343506 for sg-java (stored, 2026-12-05)
+== gtfs-france-cities-trip-bounds scale 8
+  pysparql-generate
+  pysparql-generate    ok    best 1.185s  peak 1541.9 MB  318758 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-trip-bounds scale 9
+  pysparql-generate
+  pysparql-generate    ok    best 0.703s  peak 476.5 MB  117282 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-trip-bounds scale 10
+  pysparql-generate
+  pysparql-generate    ok    best 2.133s  peak 2286.9 MB  1055828 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-issues scale 1
+  pysparql-generate
+  pysparql-generate    ok    best 0.538s  peak 216.7 MB  7 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-issues scale 2
+  pysparql-generate
+  pysparql-generate    ok    best 0.539s  peak 214.6 MB  15 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-issues scale 3
+  pysparql-generate
+  pysparql-generate    ok    best 0.555s  peak 216.5 MB  27 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-issues scale 4
+  pysparql-generate
+  pysparql-generate    ok    best 0.511s  peak 214.9 MB  23 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-issues scale 5
+  pysparql-generate
+  pysparql-generate    ok    best 0.518s  peak 215.0 MB  19 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-issues scale 6
+  pysparql-generate
+  pysparql-generate    ok    best 0.553s  peak 212.6 MB  11 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-issues scale 7
+  pysparql-generate
+  pysparql-generate    ok    best 0.513s  peak 206.7 MB  0 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-issues scale 8
+  pysparql-generate
+  pysparql-generate    ok    best 0.545s  peak 207.0 MB  11 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-issues scale 9
+  pysparql-generate
+  pysparql-generate    ok    best 0.551s  peak 212.9 MB  142 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-issues scale 10
+  pysparql-generate
+  pysparql-generate    ok    best 0.557s  peak 211.0 MB  225 triples  
+  check pysparql-generate    vs sg-java (stored, 2026-12-05): yes 
+== sparql-anything (22:12:19)
+== gtfs-france-cities-trip-bounds scale 1
+  sparql-anything
+  sparql-anything      ok    best 1.56s  peak 490.0 MB  1988 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-trip-bounds scale 2
+  sparql-anything
+  sparql-anything      ok    best 2.594s  peak 1036.2 MB  5584 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-trip-bounds scale 3
+  sparql-anything
+  sparql-anything      ok    best 12.945s  peak 5712.0 MB  50234 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-trip-bounds scale 4
+  sparql-anything
+  sparql-anything      ok    best 26.017s  peak 7654.5 MB  85538 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-trip-bounds scale 5
+  sparql-anything
+  sparql-anything      ok    best 22.006s  peak 7747.1 MB  90684 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-trip-bounds scale 6
+  sparql-anything
+  sparql-anything      ok    best 42.613s  peak 12290.7 MB  192998 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-trip-bounds scale 7
+  sparql-anything
+  sparql-anything      ok    best 72.725s  peak 15656.9 MB  343506 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-trip-bounds scale 8
+  sparql-anything
+  sparql-anything      ok    best 81.128s  peak 18883.0 MB  318758 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-trip-bounds scale 9
+  sparql-anything
+  sparql-anything      ok    best 27.507s  peak 9142.6 MB  117282 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-trip-bounds scale 10
+  sparql-anything
+  sparql-anything      OOM   best s  peak 18938.9 MB   triples  at org.apache.jena.sparql.engine.main.OpExecutor.execute(OpExecutor.java:459)
+== gtfs-france-cities-issues scale 1
+  sparql-anything
+  sparql-anything      ok    best 0.559s  peak 113.6 MB  7 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-issues scale 2
+  sparql-anything
+  sparql-anything      ok    best 0.574s  peak 113.7 MB  15 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-issues scale 3
+  sparql-anything
+  sparql-anything      ok    best 0.551s  peak 111.5 MB  27 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-issues scale 4
+  sparql-anything
+  sparql-anything      ok    best 0.543s  peak 111.9 MB  23 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-issues scale 5
+  sparql-anything
+  sparql-anything      ok    best 0.56s  peak 111.4 MB  19 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-issues scale 6
+  sparql-anything
+  sparql-anything      ok    best 0.564s  peak 114.6 MB  11 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-issues scale 7
+  sparql-anything
+  sparql-anything      ok    best 0.557s  peak 114.7 MB  0 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-issues scale 8
+  sparql-anything
+  sparql-anything      ok    best 0.588s  peak 111.0 MB  11 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-05): yes 
+== gtfs-france-cities-issues scale 9
+  sparql-anything
+  sparql-anything      ok    best 0.687s  peak 116.7 MB  156 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-05): no fingerprint differs: 156 triples, 142 for sg-java (stored, 2026-12-05)
+== gtfs-france-cities-issues scale 10
+  sparql-anything
+  sparql-anything      ok    best 0.7s  peak 118.0 MB  231 triples  
+  check sparql-anything      vs sg-java (stored, 2026-12-05): no fingerprint differs: 231 triples, 225 for sg-java (stored, 2026-12-05)

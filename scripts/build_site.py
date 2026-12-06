@@ -162,7 +162,7 @@ def export(data):
     return dict(latest=M.latest_campaign(data), campaigns=[dict(id=c["id"], kind=c["kind"], label=campaign_label(c)) for c in camps],
                 engines=engines, versions=versions, challenges=[list(x) for x in M.CHALLENGES if x[0] != "madrid"],
                 statuses=[list(s) for s in M.STATUSES], text_symbol=M.TEXT_SYMBOL, levels=levels,
-                lanes=[list(x) for x in F.LANES], fits={k: list(v) for k, v in data["fits"].items()}, rows=rows)
+                lanes=[list(x) for x in F.LANES], fits={c: {k: list(v) for k, v in f.items()} for c, f in data["fits_by"].items()}, rows=rows)
 
 
 def campaign_label(c):
@@ -180,7 +180,7 @@ def figures(data, out):
     for c in data["campaigns"]:
         rows = M.default_view(data["rows"], c["id"])
         d = os.path.join(out, "figures", c["id"])
-        made[c["id"]] = dict(lanes=bool(F.lanes(rows, data["engines"], data["fits"], d)),
+        made[c["id"]] = dict(lanes=bool(F.lanes(rows, data["engines"], data["fits_by"][c["id"]], d)),
                              largest=bool(F.largest(rows, data["engines"], d)))
     made["feeds"] = bool(F.feeds(ROOT, os.path.join(out, "figures")))
     F.key(os.path.join(out, "figures"))
@@ -200,7 +200,7 @@ KEY_TEXT = ("A filled circle is a run that finished with the reference output, a
 LANES_CAP = ("Each lane holds the tasks of one challenge, with one row per engine in a fixed order. In the left part, the "
              "time of a run is divided by the time predicted by the engine's Madrid fit for the same number of triples, on a "
              "log scale where 1 means as predicted and the grey band a factor of two. The Madrid fit of an engine is the line "
-             "t = a + b·n fitted on its finished runs of GTFS-Madrid-Bench at scales 1, 10 and 100, on the same workstation "
+             "t = a + b·n fitted on its finished runs of GTFS-Madrid-Bench, on the same machine "
              "and under the same limits, by least squares on the relative error. The engines with fewer than two finished "
              "Madrid runs have no fit, so their time is divided by the time limit in the middle part. The runs without a time "
              "are in the right part, one slot per task of the lane. Within a row, a thin line joins the runs of one workload "
@@ -214,6 +214,32 @@ FEEDS_CAP = ("For every scale, the upper part has the share of its input rows by
 
 
 # ---------------------------------------------------------------------------------- pages
+def prov_notice(data, cid):
+    """The notice of provisional numbers, when the campaign shown is the provisional one."""
+    return PROVISIONAL if any(c["id"] == cid and c["kind"] == "provisional" for c in data["campaigns"]) else ""
+
+
+def status_text(data):
+    """The status of the results on the home page."""
+    c = data["campaigns"][-1] if data["campaigns"] else None
+    if c is None or c["kind"] == "provisional":
+        return ("The results are provisional, because the runs were made on a shared workstation. A campaign on a "
+                "dedicated server will replace them, and the benchmark will then be measured again every quarter.")
+    return ("The results shown by default are those of campaign %s, measured on a dedicated server; the benchmark is "
+            "measured again every quarter." % e(c["id"]))
+
+
+def madrid_text(data):
+    ref = data.get("reference") or {}
+    if ref.get("kind") == "quarterly":
+        scales = sorted({r["scale"] for r in data["madrid"]}, key=float)
+        return ("These runs are those of campaign %s, at scales %s, on the same machine and under the same limits as its "
+                "runs of GTFS France." % (e(ref["id"]), e(", ".join(scales))))
+    return ("These runs were made at scales 1, 10 and 100 on the shared workstation of the provisional campaign, under its "
+            "limits of 180 s and 12 GB, and they are kept in <code>results/madrid-*</code> as a reference that is not a "
+            "campaign of GTFS France.")
+
+
 def index_page(data):
     date = snapshot_date()
     bib = citation()
@@ -226,9 +252,7 @@ Its tables, columns and official RML mapping are those of
 is made of copies of one feed of the Madrid metro, while GTFS France is made of hundreds of real feeds as they are
 published, with their missing files, their rows out of order and their sizes from a few trips to the whole of
 Île-de-France. Ten challenges, from C1 to C10, come from what these real feeds contain.</p>
-<p class="notice">The data are a snapshot of the catalogue taken on %(date)s. The results are provisional, because the runs were
-made on a shared workstation. A campaign on a dedicated server will replace them, and the benchmark will then be measured
-again every quarter.</p>
+<p class="notice">The data are a snapshot of the catalogue taken on %(date)s. %(status)s</p>
 <p>The <a href="data.html">Data</a> page describes the scales of the benchmark, with maps of the networks they contain. The
 <a href="results.html">Results</a> page lists every run of every engine, with filters and a figure that follows them. The
 <a href="engines.html">Engines and campaigns</a> page has the versions measured, the machine and the limits.</p>
@@ -243,7 +267,7 @@ the rules of the cycle.</p>
 <h2 id="cite">Citing GTFS France</h2>
 <p>The repository has a <a href="%(repo)s/blob/main/CITATION.cff">CITATION.cff</a> file, and its BibTeX form follows.</p>
 <pre>%(bib)s</pre>
-""" % dict(date=e(date), form=ISSUE_FORM, dispute=DISPUTE_FORM, repo=REPO_URL, bib=e(bib or ""))
+""" % dict(date=e(date), status=status_text(data), form=ISSUE_FORM, dispute=DISPUTE_FORM, repo=REPO_URL, bib=e(bib or ""))
     return page("Overview", body, "index.html")
 
 
@@ -384,7 +408,7 @@ table. The full data are in <a href="data/results.json">data/results.json</a> an
 <div class="table-wrap"><table id="results-table" class="sortable"><caption class="skip">Runs</caption><thead><tr>%(th)s</tr></thead>
 <tbody>%(trs)s</tbody></table></div>
 <script type="application/json" id="results-data">%(json)s</script>
-""" % dict(prov=PROVISIONAL, cap=LANES_CAP, key=KEY_TEXT, static=static, repo=REPO_URL, th=th(RESULT_COLS),
+""" % dict(prov=prov_notice(data, latest), cap=LANES_CAP, key=KEY_TEXT, static=static, repo=REPO_URL, th=th(RESULT_COLS),
            trs=table_rows(rows, data),
            largest=fig_html("figures/%s/largest" % latest, "Largest task finished and smallest task over a limit, for each series and RML engine.",
                             LARGEST_CAP + "It covers the latest campaign and does not follow the filters.") if m.get("largest") else "",
@@ -447,13 +471,11 @@ again, for the reasons listed in the table. The runs made before the quarterly c
 limit is not repeated at the larger scales of the same workload.</p>
 <div class="table-wrap"><table class="sortable"><thead><tr>%(mth)s</tr></thead><tbody>%(machines)s</tbody></table></div>
 <h2 id="madrid">The Madrid reference</h2>
-<p>In the main figure of the results, every run is compared with the engine's own speed on GTFS-Madrid-Bench. These runs were
-made at scales 1, 10 and 100 on the same workstation, under the same limits of 180 s and 12 GB, and they are kept in
-<code>results/madrid-*</code> as a reference that is not a campaign of GTFS France. For each engine, the line
+<p>In the main figure of the results, every run is compared with the engine's own speed on GTFS-Madrid-Bench. %(madrid)s For each engine, the line
 t = a + b·n is fitted by least squares on the relative error over its finished runs, where n is the number of distinct
 triples. %(nofit)s</p>
 <div class="table-wrap"><table class="sortable"><thead><tr>%(fth)s</tr></thead><tbody>%(fits)s</tbody></table></div>
-""" % dict(prov=PROVISIONAL, cards="".join(cards), camps="".join(camps), machines="".join(machines), fits=fits,
+""" % dict(prov=prov_notice(data, M.latest_campaign(data)), cards="".join(cards), madrid=madrid_text(data), camps="".join(camps), machines="".join(machines), fits=fits,
            cth=th([("Campaign", 0), ("Mode", 0), ("Rows measured", 1), ("Rows carried forward", 1), ("Limits", 0), ("Reasons for a full run", 0)]),
            mth=th([("Campaign", 0), ("CPU", 0), ("Cores", 1), ("RAM (GB)", 1), ("System", 0), ("Java", 0), ("Python", 0)]),
            fth=th([("Engine", 0), ("a (s)", 1), ("b (s per million triples)", 1), ("Madrid runs", 1)]),
@@ -484,7 +506,7 @@ def campaign_page(data, c, made):
 %(ctl)s
 <h2>Table</h2>
 <div class="table-wrap"><table class="sortable"><thead><tr>%(th)s</tr></thead><tbody>%(trs)s</tbody></table></div>
-""" % dict(id=e(cid), label=e(campaign_label(c)), prov=PROVISIONAL, dirs=e(", ".join("results/%s/" % d for d in c["dirs"])),
+""" % dict(id=e(cid), label=e(campaign_label(c)), prov=PROVISIONAL if c["kind"] == "provisional" else "", dirs=e(", ".join("results/%s/" % d for d in c["dirs"])),
            mode=(" It was a %s campaign%s." % (e(rec.get("mode")), (", for these reasons: " + e("; ".join(rec["reasons"]))) if rec.get("reasons") else "")) if rec else "",
            figs=figs, ctl=ctl, th=th(RESULT_COLS[1:]), trs=table_rows(rows, data, campaign_col=False))
     return page("Campaign %s" % cid, body, "engines.html", depth=1)

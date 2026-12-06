@@ -1,0 +1,70 @@
+== sdm-rdfizer (18:45:43)
+== gtfs-france-catalog scale 1
+  sdm-rdfizer
+  sdm-rdfizer          error best s  peak  MB   triples  KeyError: 'value'
+== gtfs-france-catalog scale 3
+  sdm-rdfizer
+  sdm-rdfizer          error best s  peak  MB   triples  KeyError: 'value'
+== gtfs-france-catalog scale 10
+  sdm-rdfizer
+  sdm-rdfizer          error best s  peak  MB   triples  KeyError: 'value'
+== gtfs-france-catalog scale 30
+  sdm-rdfizer
+  sdm-rdfizer          error best s  peak  MB   triples  KeyError: 'value'
+== gtfs-france-catalog scale 100
+  sdm-rdfizer
+  sdm-rdfizer          error best s  peak  MB   triples  KeyError: 'value'
+== burp (18:45:50)
+== gtfs-france-catalog scale 1
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-catalog scale 3
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-catalog scale 10
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-catalog scale 30
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== gtfs-france-catalog scale 100
+  burp
+  burp                 error best s  peak  MB   triples  SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+== rmlmapper (18:46:01)
+== gtfs-france-catalog scale 1
+  rmlmapper
+  rmlmapper            error best s  peak  MB   triples  at be.ugent.rml.cli.Main.main(Main.java:49)
+== gtfs-france-catalog scale 3
+  rmlmapper
+  rmlmapper            error best s  peak  MB   triples  at be.ugent.rml.cli.Main.main(Main.java:49)
+== gtfs-france-catalog scale 10
+  rmlmapper
+  rmlmapper            error best s  peak  MB   triples  at be.ugent.rml.cli.Main.main(Main.java:49)
+== gtfs-france-catalog scale 30
+  rmlmapper
+  rmlmapper            error best s  peak  MB   triples  at be.ugent.rml.cli.Main.main(Main.java:49)
+== gtfs-france-catalog scale 100
+  rmlmapper
+  rmlmapper            error best s  peak  MB   triples  at be.ugent.rml.cli.Main.main(Main.java:49)
+== sg-java-translated (18:46:06)
+== gtfs-france-catalog scale 1
+  sg-java-translated   not available
+== gtfs-france-catalog scale 3
+  sg-java-translated   not available
+== gtfs-france-catalog scale 10
+  sg-java-translated   not available
+== gtfs-france-catalog scale 30
+  sg-java-translated   not available
+== gtfs-france-catalog scale 100
+  sg-java-translated   not available
+== pysparql-generate-translated (18:46:08)
+== gtfs-france-catalog scale 1
+  pysparql-generate-translated not available
+== gtfs-france-catalog scale 3
+  pysparql-generate-translated not available
+== gtfs-france-catalog scale 10
+  pysparql-generate-translated not available
+== gtfs-france-catalog scale 30
+  pysparql-generate-translated not available
+== gtfs-france-catalog scale 100
+  pysparql-generate-translated not available

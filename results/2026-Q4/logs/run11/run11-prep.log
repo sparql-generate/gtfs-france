@@ -1,0 +1,16 @@
+issues cities 1: 7 triples, /home/kgcbench/kgc-bench-france/data/gtfs-france/cities/1/expected/issues.nt
+issues cities 2: 15 triples, /home/kgcbench/kgc-bench-france/data/gtfs-france/cities/2/expected/issues.nt
+issues cities 3: 27 triples, /home/kgcbench/kgc-bench-france/data/gtfs-france/cities/3/expected/issues.nt
+issues cities 4: 23 triples, /home/kgcbench/kgc-bench-france/data/gtfs-france/cities/4/expected/issues.nt
+issues cities 5: 19 triples, /home/kgcbench/kgc-bench-france/data/gtfs-france/cities/5/expected/issues.nt
+issues cities 6: 11 triples, /home/kgcbench/kgc-bench-france/data/gtfs-france/cities/6/expected/issues.nt
+issues cities 7: 0 triples, /home/kgcbench/kgc-bench-france/data/gtfs-france/cities/7/expected/issues.nt
+issues cities 8: 11 triples, /home/kgcbench/kgc-bench-france/data/gtfs-france/cities/8/expected/issues.nt
+issues cities 9: 156 triples, /home/kgcbench/kgc-bench-france/data/gtfs-france/cities/9/expected/issues.nt
+issues cities 10: 231 triples, /home/kgcbench/kgc-bench-france/data/gtfs-france/cities/10/expected/issues.nt
+issues cities 11: 5780 triples, /home/kgcbench/kgc-bench-france/data/gtfs-france/cities/11/expected/issues.nt
+issues k 10: 38 triples, /home/kgcbench/kgc-bench-france/data/gtfs-france/k/10/expected/issues.nt
+issues k 50: 374 triples, /home/kgcbench/kgc-bench-france/data/gtfs-france/k/50/expected/issues.nt
+issues k 100: 960 triples, /home/kgcbench/kgc-bench-france/data/gtfs-france/k/100/expected/issues.nt
+perf.csv 927 -> 849
+perf-runs.csv 2106 -> 1874

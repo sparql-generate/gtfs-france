@@ -1,0 +1,106 @@
+== sdm-rdfizer (16:31:40)
+== gtfs-france-cities-lists scale 1
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lists scale 2
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lists scale 3
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lists scale 5
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lists scale 6
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lists scale 8
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lists scale 9
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lists scale 10
+  sdm-rdfizer          already measured in campaign 2026-11-30-gtfs-france: ok
+== burp (16:31:42)
+== gtfs-france-cities-lists scale 1
+  burp
+  burp                 ok    best 1.575s  peak 383.5 MB  42008 triples  
+== gtfs-france-cities-lists scale 2
+  burp
+  burp                 ok    best 2.32s  peak 691.7 MB  127211 triples  
+== gtfs-france-cities-lists scale 3
+  burp
+  burp                 ok    best 3.904s  peak 2109.4 MB  441299 triples  no fingerprint: RDFC-1.0: canonicalization of /home/kgcbench/work/gtfs-france-cities-lists/3/burp/out.nt: timeout
+== gtfs-france-cities-lists scale 5
+  burp
+  burp                 ok    best 3.795s  peak 1903.0 MB  411545 triples  no fingerprint: RDFC-1.0: canonicalization of /home/kgcbench/work/gtfs-france-cities-lists/5/burp/out.nt: timeout
+== gtfs-france-cities-lists scale 6
+  burp
+  burp                 ok    best 4.266s  peak 1848.9 MB  480094 triples  no fingerprint: RDFC-1.0: canonicalization of /home/kgcbench/work/gtfs-france-cities-lists/6/burp/out.nt: timeout
+== gtfs-france-cities-lists scale 8
+  burp
+  burp                 ok    best 1.332s  peak 337.5 MB  15400 triples  
+== gtfs-france-cities-lists scale 9
+  burp
+  burp                 ok    best 103.754s  peak 17547.0 MB  16377793 triples  no fingerprint: RDFC-1.0:                 | awk -v f='/home/kgcbench/work/gtfs-france-cities-lists/9/burp/kgcb-digest-3k0mllzb.txt' '{print} /_:/ {b=1} END {print NR, b + 0 > f}'
+== gtfs-france-cities-lists scale 10
+  burp
+  burp                 ok    best 41.493s  peak 13892.8 MB  6994343 triples  no fingerprint: RDFC-1.0: 5)
+  code: 'ERR_STRING_TOO_LONG'
+== rmlmapper (17:26:06)
+== gtfs-france-cities-lists scale 1
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lists scale 2
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lists scale 3
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lists scale 5
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lists scale 6
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lists scale 8
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lists scale 9
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: ok
+== gtfs-france-cities-lists scale 10
+  rmlmapper            already measured in campaign 2026-11-30-gtfs-france: ok
+== sg-java-translated (17:26:07)
+== gtfs-france-cities-lists scale 1
+  sg-java-translated
+  sg-java-translated   ok    best 4.157s  peak 739.5 MB  42008 triples  translation 1.54s (untimed)
+== gtfs-france-cities-lists scale 2
+  sg-java-translated
+  sg-java-translated   ok    best 49.039s  peak 1597.9 MB  127211 triples  translation 1.55s (untimed)
+== gtfs-france-cities-lists scale 3
+  sg-java-translated
+  sg-java-translated   ok    best 278.431s  peak 2923.2 MB  441299 triples  translation 1.54s (untimed) no fingerprint: RDFC-1.0: canonicalization of /home/kgcbench/work/gtfs-france-cities-lists/3/sg-java-translated/out.nt: timeout
+== gtfs-france-cities-lists scale 5
+  sg-java-translated
+  sg-java-translated   ok    best 296.569s  peak 4088.2 MB  411545 triples  translation 1.53s (untimed) no fingerprint: RDFC-1.0: canonicalization of /home/kgcbench/work/gtfs-france-cities-lists/5/sg-java-translated/out.nt: timeout
+== gtfs-france-cities-lists scale 6
+  sg-java-translated
+  sg-java-translated   ok    best 250.988s  peak 2745.2 MB  480094 triples  translation 1.58s (untimed) no fingerprint: RDFC-1.0: canonicalization of /home/kgcbench/work/gtfs-france-cities-lists/6/sg-java-translated/out.nt: timeout
+== gtfs-france-cities-lists scale 8
+  sg-java-translated
+  sg-java-translated   ok    best 2.573s  peak 554.5 MB  15400 triples  translation 1.60s (untimed)
+== gtfs-france-cities-lists scale 9
+  sg-java-translated
+  sg-java-translated   DNF   best s  peak 18972.3 MB   triples  translation 1.53s (untimed)
+== gtfs-france-cities-lists scale 10
+== pysparql-generate-translated (19:00:06)
+== gtfs-france-cities-lists scale 1
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 1.2s  peak 702.1 MB  42008 triples  translation 1.56s (untimed)
+== gtfs-france-cities-lists scale 2
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 2.271s  peak 1300.3 MB  127211 triples  translation 1.55s (untimed)
+== gtfs-france-cities-lists scale 3
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 6.348s  peak 2791.5 MB  441299 triples  translation 1.64s (untimed) no fingerprint: RDFC-1.0: canonicalization of /home/kgcbench/work/gtfs-france-cities-lists/3/pysparql-generate-translated/out.nt: timeout
+== gtfs-france-cities-lists scale 5
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 5.728s  peak 2737.6 MB  411545 triples  translation 1.74s (untimed) no fingerprint: RDFC-1.0: canonicalization of /home/kgcbench/work/gtfs-france-cities-lists/5/pysparql-generate-translated/out.nt: timeout
+== gtfs-france-cities-lists scale 6
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 6.656s  peak 3222.6 MB  480094 triples  translation 1.62s (untimed) no fingerprint: RDFC-1.0: canonicalization of /home/kgcbench/work/gtfs-france-cities-lists/6/pysparql-generate-translated/out.nt: timeout
+== gtfs-france-cities-lists scale 8
+  pysparql-generate-translated
+  pysparql-generate-translated ok    best 0.756s  peak 506.1 MB  15400 triples  translation 1.74s (untimed)
+== gtfs-france-cities-lists scale 9
+  pysparql-generate-translated
+  pysparql-generate-translated OOM   best s  peak 22030.6 MB   triples  translation 1.60s (untimed) See also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads
+== gtfs-france-cities-lists scale 10
