@@ -50,7 +50,7 @@ EXTRA_COLORS = ["#1b9aaa", "#c0392b", "#7f8c8d", "#8e44ad"]   # engines not list
 
 # The engines that do not read a mapping of a workload (no RML-LV, no RML-CC): their cells are
 # "mapping not read", whatever the harness recorded. RMLMapper (8.1.0 and development 86e961d7):
-# "The Logical Source does not have a source" on the 31 test cases of RML-LV, as on C6 and C8.
+# "The Logical Source does not have a source" on the 31 test cases of RML-LV, as on C5 and C8.
 NOT_READ = {"morph-kgc": ("lv-join", "lists", "catalog"), "flexrml": ("lv-join", "lists", "catalog"),
             "rmlmapper": ("lv-join", "catalog")}
 
@@ -86,7 +86,7 @@ CHALLENGES = [
     ("official", "official mapping and controls"),
     ("C1", "C1 a source named by a value"), ("C2", "C2 order of rows (geometry, trip bounds)"),
     ("C3", "C3 nested JSON of the catalogue (quality)"), ("C4", "C4 one mapping per feed"),
-    ("C5", "C5 shape join"), ("C6", "C6 view join (RML-LV)"), ("C7", "C7 lists (RML-CC)"),
+    ("C5", "C5 view join (RML-LV)"), ("C6", "C6 lists (RML-CC)"), ("C7", "C7 shape join"),
     ("C8", "C8 nested records (RML-LV)"), ("C9", "C9 function in a subject"), ("C10", "C10 raw codes (RML-FNML)"),
     ("madrid", "GTFS-Madrid-Bench (reference)"),
 ]
@@ -104,8 +104,8 @@ def classify(workload):
     series, _, rest = w.partition("-")
     if rest == "":
         return "official", "official", series
-    table = {"feeds": ("C4", "challenge"), "shapes": ("C5", "challenge"), "shapes0": ("official", "control"),
-             "lv-join": ("C6", "challenge"), "lists": ("C7", "challenge"), "fn-subject": ("C9", "challenge"),
+    table = {"feeds": ("C4", "challenge"), "shapes": ("C7", "challenge"), "shapes0": ("official", "control"),
+             "lv-join": ("C5", "challenge"), "lists": ("C6", "challenge"), "fn-subject": ("C9", "challenge"),
              "fn-subject-nojoin": ("C9", "challenge"), "fn-subject0": ("official", "control"),
              "fn-subject0-nojoin": ("official", "control"), "raw": ("C10", "challenge"),
              "stops": ("C1", "challenge"), "geometry": ("C2", "challenge"), "trip-bounds": ("C2", "challenge"),
@@ -302,7 +302,7 @@ def discover(results_dir):
 # ---------------------------------------------------------------------------------- the rows
 def reference_counts(rows, scales, facts):
     """triples per (workload, scale): the reference engine (Morph-KGC) first, else the first engine
-    that finished; expected: the counts known from the data (C7: one ex:points per shape, and
+    that finished; expected: the counts known from the data (C6: one ex:points per shape, and
     rdf:first, rdf:rest per point; RML-CC lists have blank nodes, compared by count)."""
     triples, expected = {}, {}
     for r in rows:

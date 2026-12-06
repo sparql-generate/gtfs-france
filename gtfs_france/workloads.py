@@ -137,7 +137,7 @@ class GTFSFranceModule(GTFSModule):
 
 
 class GTFSFranceShapes(GTFSFrance):
-    """Challenge C5 of GTFS France: the join of the shape points with their shape. The
+    """Challenge C7 of GTFS France: the join of the shape points with their shape. The
     triples maps shapes_0 and shapePoints_0 of the mapping of gtfs-france alone, both on
     SHAPES.csv: shapes_0 links each shape to its points by a referencing object map whose
     parent is shapePoints_0, joined on (feed_id, shape_id), a join of the table with itself

@@ -1,7 +1,7 @@
 /* GTFS France results: the filters, the table and the main figure, drawn as SVG in the browser.
    No framework and no network. The data are embedded in the page (#results-data), as in
    data/results.json. The filter state lives in the fragment of the address, so that a view can
-   be shared, e.g. #ch=C4,C6&eng=morph-kgc&st=finished&all=1 (camp: campaigns, ch: challenges,
+   be shared, e.g. #ch=C4,C5&eng=morph-kgc&st=finished&all=1 (camp: campaigns, ch: challenges,
    eng: engines, ver: versions, lvl: levels, st: statuses, all=1: every version of an engine). */
 (function () {
   "use strict";

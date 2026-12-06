@@ -77,7 +77,7 @@ The same rules for every engine, stated with the results:
 - **First-failure rule**: an engine over a limit at one scale of a workload is not run at the
   larger scales of that workload (status "not run").
 - **Fingerprint checks**: the harness of kgc-bench compares every output with the reference output
-  by a fingerprint (canonical N-Quads, sorted, hashed); C7 (lists with blank nodes) by the expected
+  by a fingerprint (canonical N-Quads, sorted, hashed); C6 (lists with blank nodes) by the expected
   number of triples, C1 to C3 against `expected/fingerprints.csv`. An output that differs is
   reported as such; the maintainer reviews every one before publication.
 - **Runs**: `RUNS=3` cold processes per configuration; the times on the site are the medians.

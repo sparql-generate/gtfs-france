@@ -53,8 +53,8 @@ python3 -m morph_kgc config.ini
 
 - [X] RML-Core
 - [X] RML-IO (sources and targets)
-- [ ] RML-LV (logical views; C6, C8)
-- [ ] RML-CC (collections and containers; C7)
+- [ ] RML-LV (logical views; C5, C8)
+- [ ] RML-CC (collections and containers; C6)
 - [X] RML-FNML (functions; C9, C10)
 - [ ] RML-star
 - [ ] R2RML / legacy RML (rml.io namespace)

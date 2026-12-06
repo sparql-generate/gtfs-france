@@ -84,8 +84,8 @@ body:
       options:
         - label: RML-Core
         - label: RML-IO (sources and targets)
-        - label: RML-LV (logical views; C6, C8)
-        - label: RML-CC (collections and containers; C7)
+        - label: RML-LV (logical views; C5, C8)
+        - label: RML-CC (collections and containers; C6)
         - label: RML-FNML (functions; C9, C10)
         - label: RML-star
         - label: R2RML / legacy RML (rml.io namespace)
