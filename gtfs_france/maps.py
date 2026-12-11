@@ -1651,11 +1651,11 @@ def web_layers(out=None):
 # the frame is France itself, and the circles are in the seas and neighbours around it.
 # Per city: centre of the circle (Lambert-93, km), radius (km), side of the label
 # (above, below: aligned on the circle's left edge, centre or right edge; left of the circle).
-NARROW_W_CM = 7.4
-NARROW_EXTENT = (30, 1265, 5975, 7120)      # x0, x1, y0, y1, km
+NARROW_W_CM = 7.0                            # 167 km per cm, as at 7.4 cm on 1235 km
+NARROW_EXTENT = (95, 1265, 5975, 7120)      # x0, x1, y0, y1, km; x0: the labels of Rennes and Niort
 NARROW_AT = {
-    "r83281": ((215, 6820), 68, "below", "left"),       # Rennes, on Brittany
-    "r82352": ((245, 6545), 68, "below", "left"),       # Niort, by the coast
+    "r83281": ((173, 6965), 68, "above", "left"),       # Rennes, in the Channel north of Brittany
+    "r82352": ((173, 6545), 68, "below", "left"),       # Niort, by the coast
     "r81678": ((800, 6150), 64, "left", None),          # Toulouse, Gulf of Lion
     "r83962": ((990, 6145), 58, "below", "center"),     # Bastia, off Toulon
     "r81023": ((1045, 6300), 60, "above", "right"),     # Saint-Étienne, on Nice
@@ -1674,7 +1674,7 @@ def fig_scales_narrow(dpi):
     fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([0, 0, 1, 1])
     draw_base(ax, reg, world, (x0, x1, y0, y1), labels=False)
-    for name, (x, y) in {"UNITED KINGDOM": (250, 7095), "SPAIN": (470, 6010),
+    for name, (x, y) in {"UNITED KINGDOM": (560, 7100), "SPAIN": (470, 6010),
                          "ITALY": (1215, 6470)}.items():
         ax.text(x * KM, y * KM, spaced(name), ha="center", va="center", fontsize=5,
                 color=NEIGHBOUR_TEXT, zorder=3)
@@ -1751,7 +1751,7 @@ def fig_scales_narrow(dpi):
                 zorder=12, path_effects=halo)
 
     # legend, bottom left, over the Bay of Biscay and Spain
-    lx, ly, step = 40 * KM, 6330 * KM, 38 * KM
+    lx, ly, step = 105 * KM, 6330 * KM, 38 * KM
     items = [("line", NET_HEAVY, 0.9, "tram, metro, rail"),
              ("line", NET_BUS, 0.5, "bus, coach"),
              ("line", RAIL_TRACK, 0.7, "3  rail core"),
