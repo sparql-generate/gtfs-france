@@ -1654,13 +1654,13 @@ def web_layers(out=None):
 NARROW_W_CM = 7.4
 NARROW_EXTENT = (30, 1265, 5975, 7120)      # x0, x1, y0, y1, km
 NARROW_AT = {
-    "r83281": ((112, 6830), 68, "below", "left"),       # Rennes, towards Brest
-    "r82352": ((112, 6545), 68, "below", "left"),       # Niort, below Rennes
+    "r83281": ((215, 6820), 68, "below", "left"),       # Rennes, on Brittany
+    "r82352": ((245, 6545), 68, "below", "left"),       # Niort, by the coast
     "r81678": ((800, 6150), 64, "left", None),          # Toulouse, Gulf of Lion
     "r83962": ((990, 6145), 58, "below", "center"),     # Bastia, off Toulon
-    "r81023": ((1160, 6290), 60, "above", "right"),     # Saint-Étienne, between Nice and Corsica
+    "r81023": ((1045, 6300), 60, "above", "right"),     # Saint-Étienne, on Nice
     "tcl": ((1075, 6600), 64, "above", "center"),       # Lyon, towards Geneva
-    "r80921": ((1160, 6875), 80, "above", "right"),     # Paris, towards Strasbourg
+    "r80921": ((935, 6875), 80, "above", "right"),      # Paris, on Metz and Nancy
 }
 
 
