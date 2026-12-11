@@ -1754,7 +1754,7 @@ def fig_scales_narrow(dpi):
     lx, ly, step = 105 * KM, 6330 * KM, 38 * KM
     items = [("line", NET_HEAVY, 0.9, "tram, metro, rail"),
              ("line", NET_BUS, 0.5, "bus, coach"),
-             ("line", RAIL_TRACK, 0.7, "3  rail core"),
+             ("line", RAIL_TRACK, 0.7, "rail core (3 feeds)"),
              ("line", ARA_LINE, 0.7, "%s  AURA" % region_scale(sc)[0]),
              ("dot", "#8d8270", 0, "%s  a stop of France" % territory_scale(sc)[0]),
              ("k", K_TIERS[2][1], 0, "k  a feed of k 100")]
