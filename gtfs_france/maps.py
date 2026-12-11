@@ -1645,10 +1645,140 @@ def web_layers(out=None):
         raise SystemExit("the stop files are over their budget")
 
 
+# ---------------------------------------------------------------- the narrow LNCS figure
+
+# The map of every scale, narrow (Maxime, 2026-12-11), so that a figure fits on its right:
+# the frame is France itself, and the circles are in the seas and neighbours around it.
+# Per city: centre of the circle (Lambert-93, km), radius (km), side of the label
+# (above, below: aligned on the circle's left edge, centre or right edge; left of the circle).
+NARROW_W_CM = 7.4
+NARROW_EXTENT = (30, 1265, 5975, 7120)      # x0, x1, y0, y1, km
+NARROW_AT = {
+    "r83281": ((112, 6830), 68, "below", "left"),       # Rennes, towards Brest
+    "r82352": ((112, 6545), 68, "below", "left"),       # Niort, below Rennes
+    "r81678": ((800, 6150), 64, "left", None),          # Toulouse, Gulf of Lion
+    "r83962": ((990, 6145), 58, "below", "center"),     # Bastia, off Toulon
+    "r81023": ((1160, 6290), 60, "above", "right"),     # Saint-Étienne, between Nice and Corsica
+    "tcl": ((1075, 6600), 64, "above", "center"),       # Lyon, towards Geneva
+    "r80921": ((1160, 6875), 80, "above", "right"),     # Paris, towards Strasbourg
+}
+
+
+def fig_scales_narrow(dpi):
+    dep, reg, world = boundaries()
+    sc = scales()
+    tr = to_l93()
+    x0, x1, y0, y1 = (v * KM for v in NARROW_EXTENT)
+    W = NARROW_W_CM / 2.54
+    H = W * (y1 - y0) / (x1 - x0)
+    fig = plt.figure(figsize=(W, H))
+    ax = fig.add_axes([0, 0, 1, 1])
+    draw_base(ax, reg, world, (x0, x1, y0, y1), labels=False)
+    for name, (x, y) in {"UNITED KINGDOM": (250, 7095), "SPAIN": (470, 6010),
+                         "ITALY": (1215, 6470)}.items():
+        ax.text(x * KM, y * KM, spaced(name), ha="center", va="center", fontsize=5,
+                color=NEIGHBOUR_TEXT, zorder=3)
+    halo = [pe.withStroke(linewidth=1.6, foreground="white")]
+
+    st, terr, k100 = territory_stops(sc)
+    m = st[in_metro(st.lon, st.lat) & st.feed.isin(set(terr))]
+    x, y = tr.transform(m.lon.values, m.lat.values)
+    ax.scatter(x, y, s=0.015, c="#8d8270", linewidths=0, alpha=0.35, zorder=2.5, rasterized=True)
+
+    ara = reg[reg.code == "84"]
+    ara.plot(ax=ax, color=ARA_FILL, edgecolor=REGION_EDGE, linewidth=0.4, zorder=2.2)
+    ara_lines = [(h, np.asarray(shapely.simplify(shapely.LineString(xy), 300.0).coords))
+                 for h, xy in network(region_scale(sc)[1]["feeds"])]
+    draw_lines(ax, ara_lines, heavy_lw=0.15, bus_lw=0.1, heavy_c=ARA_LINE, bus_c=ARA_LINE,
+               zorder=3, alpha=0.7)
+    ax.text(640 * KM, 6400 * KM, "%s  AURA" % region_scale(sc)[0], fontsize=6.5, fontweight="bold",
+            color=REGION_LABEL, ha="left", va="center", zorder=12, bbox=REGION_BOX)
+
+    draw_rail(ax, sc[("rail", "3")]["feeds"].split(), scale=0.6)
+
+    ks = st[st.feed.isin(set(k100)) & in_metro(st.lon, st.lat)].copy()
+    ks = ks[in_france(ks.lon.values, ks.lat.values)]
+    med = ks.groupby("feed")[["lon", "lat"]].transform("median")
+    ks["d"] = (ks.lon - med.lon) ** 2 + (ks.lat - med.lat) ** 2
+    cen = ks.loc[ks.groupby("feed").d.idxmin()].set_index("feed")
+    x, y = tr.transform(cen.lon.values, cen.lat.values)
+    ax.scatter(x, y, s=4, c=K_TIERS[2][1], edgecolors=INK, linewidths=0.3, zorder=7)
+
+    line, gap = 40 * KM, 8 * KM
+    for feed, ((ax_, ay_), rk, side, align) in NARROW_AT.items():
+        spec = CITIES[feed]
+        k, row = city_scales(sc)[feed]
+        lon, lat = spec["centre"]
+        x, y = tr.transform(lon, lat)
+        R = spec["radius"] * KM
+        rr = rk * KM
+        px, py = ax_ * KM, ay_ * KM
+        s = rr / R
+
+        def T(xy, x=x, y=y, s=s, px=px, py=py):
+            return (xy - (x, y)) * s + (px, py)
+
+        d = np.hypot(px - x, py - y)
+        ex, ey = px - (px - x) * rr / d, py - (py - y) * rr / d
+        ax.plot([x, ex], [y, ey], color=LOUPE_EDGE, lw=0.4, zorder=8)
+        ax.add_patch(Circle((x, y), max(R, 9 * KM), facecolor="none", edgecolor=LOUPE_EDGE, lw=0.4,
+                            zorder=8))
+        disk = Circle((px, py), rr, facecolor=SEA, edgecolor="none", zorder=9)
+        ax.add_patch(disk)
+        near = dep[dep.intersects(box(x - R * 1.2, y - R * 1.2, x + R * 1.2, y + R * 1.2))]
+        for geom in near.geometry:
+            g = shapely.affinity.affine_transform(geom, [s, 0, 0, s, px - s * x, py - s * y])
+            gpd.GeoSeries([g]).plot(ax=ax, color=LOUPE_LAND, edgecolor="#e2d6bd", linewidth=0.2,
+                                    zorder=9.1)
+            ax.collections[-1].set_clip_path(disk)
+        dense = feed in ("tcl", "r80921")
+        draw_lines(ax, city_lines(row["feeds"])[0], transform=T, heavy_lw=0.3 if dense else 0.4,
+                   bus_lw=0.05 if dense else 0.12, zorder=10, clip=disk)
+        ax.add_patch(Circle((px, py), rr, facecolor="none", edgecolor=LOUPE_EDGE, lw=0.7, zorder=11))
+
+        city, net = short_label(row)
+        sub = "%s · Ø %d km" % (net, 2 * spec["radius"])
+        # first line (name) at (tx, ty), second line (network) below it
+        if side == "left":
+            tx, ty, ha = px - rr - gap, py + line / 2, "right"
+        else:
+            ty = py + rr + gap + line * 1.1 if side == "above" else py - rr - gap - line * 0.45
+            tx = {"left": px - rr, "center": px, "right": px + rr}[align]
+            ha = align
+        ax.text(tx, ty, "%s  %s" % (k, city.upper()), fontsize=7, fontweight="bold",
+                color=LOUPE_EDGE, ha=ha, va="center", zorder=12, path_effects=halo)
+        ax.text(tx, ty - line, sub, fontsize=6, color=INK, ha=ha, va="center",
+                zorder=12, path_effects=halo)
+
+    # legend, bottom left, over the Bay of Biscay and Spain
+    lx, ly, step = 40 * KM, 6330 * KM, 38 * KM
+    items = [("line", NET_HEAVY, 0.9, "tram, metro, rail"),
+             ("line", NET_BUS, 0.5, "bus, coach"),
+             ("line", RAIL_TRACK, 0.7, "3  rail core"),
+             ("line", ARA_LINE, 0.7, "%s  AURA" % region_scale(sc)[0]),
+             ("dot", "#8d8270", 0, "%s  a stop of France" % territory_scale(sc)[0]),
+             ("k", K_TIERS[2][1], 0, "k  a feed of k 100")]
+    for i, (kind, c, lw, text) in enumerate(items):
+        yy = ly - i * step
+        if kind == "line":
+            ax.plot([lx, lx + 36 * KM], [yy, yy], color=c, lw=lw, zorder=20)
+        elif kind == "dot":
+            ax.scatter([lx + 18 * KM], [yy], s=1.5, c=c, linewidths=0, zorder=20)
+        else:
+            ax.scatter([lx + 18 * KM], [yy], s=4, c=c, edgecolors=INK, linewidths=0.3, zorder=20)
+        ax.text(lx + 46 * KM, yy, text, fontsize=6, va="center", zorder=20, path_effects=halo)
+    scalebar(ax, lx, 6010 * KM, 100, lw=0.6)
+    ax.texts[-1].set_fontsize(5.5)
+    out = os.path.join(OUT, "scales-narrow.png")
+    fig.savefig(out, dpi=dpi)
+    plt.close(fig)
+    print("wrote %s (%.1f x %.1f cm)" % (out, W * 2.54, H * 2.54))
+
+
 def main():
     global OUT
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    p.add_argument("--only", choices=["cities", "territory", "scales", "coaches", "web"])
+    p.add_argument("--only", choices=["cities", "territory", "scales", "scales-narrow", "coaches", "web"])
     p.add_argument("--out", default=OUT, help="directory of the PNG files (default: %(default)s)")
     p.add_argument("--dpi", type=int, default=300)
     a = p.parse_args()
@@ -1664,6 +1794,8 @@ def main():
         fig_territory(a.dpi)
     if a.only == "scales":
         fig_scales(a.dpi)
+    if a.only == "scales-narrow":
+        fig_scales_narrow(a.dpi)
     if a.only in (None, "coaches"):
         fetch_route500()
         fig_cities(a.dpi, coaches=True)
