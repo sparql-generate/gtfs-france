@@ -1656,10 +1656,10 @@ NARROW_EXTENT = (95, 1265, 5975, 7120)      # x0, x1, y0, y1, km; x0: the labels
 NARROW_AT = {
     "r83281": ((173, 6965), 68, "above", "left"),       # Rennes, in the Channel north of Brittany
     "r82352": ((173, 6545), 68, "below", "left"),       # Niort, by the coast
-    "r81678": ((810, 6095), 64, "left", None),          # Toulouse, Gulf of Lion
+    "r81678": ((705, 6125), 64, "below", "center"),     # Toulouse, at the latitude of Bastia
     "r83962": ((990, 6125), 58, "below", "center"),     # Bastia, off Toulon
-    "r81023": ((1140, 6295), 60, "above", "right"),     # Saint-Étienne, off Nice
-    "tcl": ((1135, 6600), 64, "above", "center"),       # Lyon, towards Geneva
+    "r81023": ((1200, 6295), 60, "above", "right"),     # Saint-Étienne, off Nice, on the east edge
+    "tcl": ((1196, 6600), 64, "above", "right"),        # Lyon, on the east edge
     "r80921": ((1180, 6960), 80, "above", "right"),     # Paris, north-east, its label at the edges
 }
 
