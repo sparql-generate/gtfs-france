@@ -19,7 +19,7 @@ import sys
 
 from gtfs_france import snapshot as G
 
-BASE = "https://w3id.org/kgc-bench/gtfs-france/2026-11-28/"   # TODO: register the w3id
+BASE = "https://w3id.org/gtfs-france/2026-11-28/"
 LICENCES = {
     "ODbL-1.0": "https://opendatacommons.org/licenses/odbl/1-0/",
     "etalab-2.0": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",

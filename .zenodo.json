@@ -1,0 +1,19 @@
+{
+  "title": "GTFS France: Real Transport Feeds and Eight Challenges for Knowledge Graph Construction with RML",
+  "upload_type": "software",
+  "description": "<p>GTFS France is a benchmark of knowledge graph construction with RML, built from real GTFS feeds of the French National Access Point for transport data (transport.data.gouv.fr) and laid out as GTFS-Madrid-Bench. This repository holds the scripts that build the snapshot, its manifest, the workloads, the mappings of the challenges, the expected outputs and the results of the half-yearly campaigns. Persistent URL: <a href=\"https://w3id.org/gtfs-france\">https://w3id.org/gtfs-france</a>.</p>",
+  "creators": [
+    {
+      "name": "Lefrançois, Maxime",
+      "orcid": "0000-0001-9814-8991",
+      "affiliation": "Mines Saint-Étienne, Univ Clermont Auvergne, INP Clermont Auvergne, CNRS, UMR 6158 LIMOS"
+    }
+  ],
+  "license": "apache-2.0",
+  "keywords": ["GTFS", "RML", "knowledge graph construction", "benchmark", "open transport data"],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.25109630", "relation": "isSupplementedBy", "resource_type": "dataset", "scheme": "doi"},
+    {"identifier": "https://w3id.org/gtfs-france", "relation": "isDocumentedBy", "scheme": "url"},
+    {"identifier": "https://github.com/sparql-generate/kgc-bench", "relation": "requires", "scheme": "url"}
+  ]
+}

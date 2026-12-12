@@ -12,7 +12,7 @@
 
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-@prefix : <https://w3id.org/kgc-bench/gtfs-france/2026-11-28/> .
+@prefix : <https://w3id.org/gtfs-france/2026-11-28/> .
 
 
 

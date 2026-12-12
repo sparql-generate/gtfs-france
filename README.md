@@ -18,6 +18,14 @@ dedicated server from 2026-11-30 to 2026-12-06 (three runs per configuration, li
 24 GB). The earlier runs of a shared workstation stay in their directories as a provisional
 campaign.
 
+**Persistent URL:** <https://w3id.org/gtfs-france> redirects to the results site, and
+`https://w3id.org/gtfs-france/<path>` to the file or folder `<path>` of this repository
+(`https://w3id.org/gtfs-france/challenges/lists/`, `.../snapshot/manifest.csv`); the IRIs of the
+DCAT description of a snapshot are under `https://w3id.org/gtfs-france/<date>/`.
+**Data:** the redistributable feeds of the snapshot, normalised, are deposited on Zenodo under
+the ODbL, [doi:10.5281/zenodo.25109630](https://doi.org/10.5281/zenodo.25109630). The releases
+of this repository are archived on Zenodo; [CITATION.cff](CITATION.cff) says how to cite them.
+
 ## Quick start
 
 GTFS France runs in the harness of [kgc-bench](https://github.com/sparql-generate/kgc-bench),
@@ -60,6 +68,7 @@ the data (about 25 GB once built) on another file system.
 | `maps/web/` | the layers of the interactive map of the site, simplified GeoJSON (`python3 -m gtfs_france.maps --only web`) |
 | `results/<YYYY-Qn>/` | a half-yearly campaign, named by the quarter of its cut-off date: `perf.csv`, `perf-runs.csv`, `machine.json`, `campaign.json`, `control/` (MAINTENANCE.md); its runs of GTFS-Madrid-Bench are the reference of the Madrid fit of the main figure |
 | `results/madrid-*` | GTFS-Madrid-Bench on the shared workstation of the provisional runs: the reference of the Madrid fit when no campaign measured it |
+| `scripts/deposit.py` | the files of the Zenodo deposit of a snapshot: the redistributable feeds, normalised, with the manifest as attribution notice |
 | `scripts/population.py`, `snapshot/population.csv` | the inhabitants that each feed serves, from the base of the transport authorities of Cerema (« Liste et composition des AOM au 1/1/26 », ODbL; attribution in [DATA-LICENCES.md](DATA-LICENCES.md)) |
 | `MAINTENANCE.md`, `scripts/quarterly.py`, `scripts/campaign.sh`, `scripts/campaign-plan.tsv`, `submissions/` | the half-yearly cycle: submissions of engines, incremental campaigns on the dedicated server, publication |
 
@@ -248,7 +257,8 @@ The code is under the Apache License 2.0 (`LICENSE`). The feeds keep their licen
 Licence Ouverte 1.0 and 2.0, Licence Mobilités for Île-de-France Mobilités and Lyon), given
 per feed by the manifest; the feeds under the Licence Mobilités are measured and never
 redistributed. Our reading of the licences and the conditions of a redistribution of the
-snapshot (Zenodo) are in [DATA-LICENCES.md](DATA-LICENCES.md).
+snapshot (Zenodo) are in [DATA-LICENCES.md](DATA-LICENCES.md); the deposit of the snapshot of
+2026-11-28 is [doi:10.5281/zenodo.25109630](https://doi.org/10.5281/zenodo.25109630).
 
 ## The challenges
 
