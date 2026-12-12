@@ -80,7 +80,10 @@ The same rules for every engine, stated with the results:
 - **Fingerprint checks**: the harness of kgc-bench compares every output with the reference output
   by a fingerprint (canonical N-Quads, sorted, hashed); C6 (lists with blank nodes) by the expected
   number of triples, C1 to C3 against `expected/fingerprints.csv`. An output that differs is
-  reported as such; the maintainer reviews every one before publication.
+  reported as such; the maintainer reviews every one before publication. Where the review sets
+  another reference (the output of the reference engine is not conformant, or the reference
+  engine does not implement the mapping), `results/<YYYY-Qn>/references.csv` records the
+  fingerprint taken as reference and its rule; the site and the tables read it.
 - **Runs**: `RUNS=3` cold processes per configuration; the times on the site are the medians.
 
 ## Incremental campaigns

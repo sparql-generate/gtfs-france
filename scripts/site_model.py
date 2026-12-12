@@ -54,14 +54,21 @@ EXTRA_COLORS = ["#1b9aaa", "#c0392b", "#7f8c8d", "#8e44ad"]   # engines not list
 NOT_READ = {"morph-kgc": ("lv-join", "lists", "catalog"), "flexrml": ("lv-join", "lists", "catalog"),
             "rmlmapper": ("lv-join", "catalog")}
 
-# Fingerprints of a conformant output checked by hand where the reference engine (Morph-KGC)
-# has a triple that RML-Core does not give: at k 100, the agency_url "www.caprovenceverte.fr" of
-# r83429, which Morph-KGC writes as a relative IRI and RML-Core prepends with the base IRI; the
-# other 4,201,045 triples are equal after normalisation. One fingerprint per version of the
-# canonical forms of kgc-bench (before and since its datatype-aware forms).
-ADJUDICATED = {(w, "100"): {"828b163d04afd44f8144447c3857b1dab2e97cf2604976646ac22dd5e259ac53",
-                            "886cadd4bb2e2f0748b6c247db11bc3b3e4ccefe530837f41ae81f79c8c41cfb"}
-               for w in ("gtfs-france-k", "gtfs-france-k-feeds")}
+# The references set by the maintainer's review of the outputs that differ (MAINTENANCE.md):
+# results/<campaign>/references.csv gives, per workload and scale, the fingerprint of the
+# reference output where it is not the output of the reference engine (Morph-KGC), with its rule.
+# Filled by load(): (workload, scale) -> set of sha256.
+ADJUDICATED = {}
+
+
+def read_references(results):
+    refs = {}
+    for name in sorted(os.listdir(results)) if os.path.isdir(results) else ():
+        p = os.path.join(results, name, "references.csv")
+        if os.path.exists(p):
+            for r in read_csv(p):
+                refs.setdefault((r["workload"], r["scale"]), set()).add(r["sha256"])
+    return refs
 
 # ---------------------------------------------------------------------------------- statuses
 # symbol id -> (label, description); the symbols are drawn by figures.py and results.js
@@ -355,6 +362,8 @@ def load(root=ROOT):
     scales = read_csv(os.path.join(root, "snapshot", "scales.csv"))
     facts = read_json(os.path.join(root, "snapshot", "facts.json"))
     feeds_of = {(s["series"], s["scale"]): len(s["feeds"].split()) for s in scales}
+    ADJUDICATED.clear()
+    ADJUDICATED.update(read_references(results))
     camps = discover(results)
     reference = camps.pop("madrid", None)
     rel = releases()

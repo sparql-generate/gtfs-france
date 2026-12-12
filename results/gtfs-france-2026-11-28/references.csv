@@ -1,0 +1,3 @@
+workload,scale,reference,sha256,rule
+gtfs-france-k,100,"morph-kgc, base IRI applied",828b163d04afd44f8144447c3857b1dab2e97cf2604976646ac22dd5e259ac53,"The output of the reference engine with its one relative IRI resolved against the base IRI, as in results/2026-Q4/references.csv, under the canonical forms of kgc-bench before fd7dde7"
+gtfs-france-k-feeds,100,"morph-kgc, base IRI applied",828b163d04afd44f8144447c3857b1dab2e97cf2604976646ac22dd5e259ac53,"The output of the reference engine with its one relative IRI resolved against the base IRI, as in results/2026-Q4/references.csv, under the canonical forms of kgc-bench before fd7dde7"
