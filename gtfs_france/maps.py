@@ -1350,7 +1350,7 @@ def fig_scales(dpi):
              ("line", RAIL_TRACK, 0.7, "3  rail core (width: trips)"),
              ("line", ARA_LINE, 0.7, "%s  Auvergne-Rhône-Alpes" % region_scale(sc)[0]),
              ("dot", "#8d8270", 0, "%s  a stop of the territory" % territory_scale(sc)[0]),
-             ("k", K_TIERS[2][1], 0, "k  a feed of k 100"),
+             ("k", K_TIERS[2][1], 0, "k  a feed of k=100"),
              ("text", None, 0, "N / N  stop times / shape points")]
     for i, (kind, c, lw, text) in enumerate(items):
         yy = ly - i * step
@@ -1757,7 +1757,7 @@ def fig_scales_narrow(dpi):
              ("line", RAIL_TRACK, 0.7, "rail core (3 feeds)"),
              ("line", ARA_LINE, 0.7, "%s  AURA" % region_scale(sc)[0]),
              ("dot", "#8d8270", 0, "%s  a stop of France" % territory_scale(sc)[0]),
-             ("k", K_TIERS[2][1], 0, "k  a feed of k 100")]
+             ("k", K_TIERS[2][1], 0, "k  a feed of k=100")]
     for i, (kind, c, lw, text) in enumerate(items):
         yy = ly - i * step
         if kind == "line":
