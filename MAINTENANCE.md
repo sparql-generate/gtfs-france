@@ -1,6 +1,6 @@
-# Maintenance of GTFS France: the quarterly cycle
+# Maintenance of GTFS France: the half-yearly cycle
 
-GTFS France is measured again every quarter, with the engines and the versions that their authors
+GTFS France is measured again every six months, with the engines and the versions that their authors
 submit. This file covers the cycle: how a submission is taken into a campaign, the rules of a
 measurement, the commands that the maintainer runs, and what stays manual.
 
@@ -17,18 +17,19 @@ measurement, the commands that the maintainer runs, and what stays manual.
 
 ## Calendar
 
-Four cut-off dates a year: **1 March, 1 June, 1 September, 1 December**. The submissions accepted
-before a cut-off date are measured in the campaign of that quarter, named `YYYY-Qn` (1 March: Q1, 1 June:
-Q2, 1 September: Q3, 1 December: Q4). In the weeks after the cut-off date, the maintainer plans
+Two cut-off dates a year: **1 June and 1 December**. The submissions accepted before a cut-off
+date are measured in the campaign of that date, named by its quarter, `YYYY-Qn` (1 June: Q2,
+1 December: Q4). In the weeks after the cut-off date, the maintainer plans
 the campaign, runs it on the dedicated server, shows the results to the authors who asked for
 them (two weeks to answer), and publishes them.
 
-**Yearly snapshot.** Once a year, at the cut-off date of 1 December, the maintainer takes a new
+**Snapshot every five years.** Every five years, at the cut-off date of 1 December (next: 2031),
+the maintainer takes a new
 snapshot of the catalogue of transport.data.gouv.fr by the same rules (`python3 -m
 gtfs_france.snapshot catalog`, `candidates`, `select`; README.md), on that date. The new snapshot
 is kept next to the earlier ones, under its date; the scales keep their stable names, and a city
 added later takes a new level. A new snapshot changes the measurement context: the campaign of
-that quarter is a full run.
+that campaign is a full run.
 
 **Inhabitants.** Once a year, when Cerema publishes the base of the transport authorities on
 1 January of the year (« Liste et composition des AOM », data.gouv.fr, ODbL; the edition of
@@ -59,7 +60,7 @@ under the ODbL).
    its adapter is committed (the engine of its row in `adapters.csv` is an engine of the harness of
    kgc-bench at the pinned tag). `quarterly.py collect` lists the issues that are not yet accepted
    and the accepted ones without an adapter.
-4. Two versions of one engine in the same quarter are two engines of the harness (two adapters, two
+4. Two versions of one engine in the same campaign are two engines of the harness (two adapters, two
    pins); on the site, their results are side by side.
 
 A status of a published result can be contested with the form
@@ -93,17 +94,17 @@ When nothing else changed, only what is new is measured. The **measurement conte
 4. the campaign plan: `scripts/campaign-plan.tsv`.
 
 **Same context.** The server runs only the (engine, version) pairs that are new since the
-previous quarterly campaign (an engine whose pin in kgc-bench changed, or a new engine), and the
+previous campaign (an engine whose pin in kgc-bench changed, or a new engine), and the
 rows of the previous campaign are carried forward into `results/<YYYY-Qn>/carried.csv`, each with
-the campaign it was measured in. The view of a quarter is the latest measurement of each (engine,
+the campaign it was measured in. The view of a campaign is the latest measurement of each (engine,
 version) under the current context; on the site, a carried row reads "measured 2027-Q1, carried
 forward".
 
 **Full run.** After any change of the context, the campaign is a full run (every step, every engine), and the reasons are written in `campaign.json`, for instance: a new machine, a new kernel, the yearly
-snapshot, a new harness (fingerprint forms or limits), a new plan; also a first quarterly
+snapshot, a new harness (fingerprint forms or limits), a new plan; also a first
 campaign, and `quarterly.py plan --full`.
 
-**Control set.** Every quarter, even when nothing changed, the server first runs the control set
+**Control set.** Every campaign, even when nothing changed, the server first runs the control set
 (lines `control` of the plan): the reference engine, Morph-KGC, on GTFS-Madrid-Bench scales 1 and
 10 and on the cities level 3 (Saint-Étienne), 5 runs each. When a median time moves by more than
 **±10 %** (`QUARTERLY_TOLERANCE`) from the previous campaign, or a control run does not finish, the server falls back to a full run. When the reference engine itself has a new version, the
@@ -172,10 +173,10 @@ results/<YYYY-Qn>/
   campaign.log, public.log
 ```
 
-The runs made before the quarterly cycle stay in their directories (`results/gtfs-france-2026-11-28/`
+The runs made before the half-yearly cycle stay in their directories (`results/gtfs-france-2026-11-28/`
 and the like); `scripts/build_site.py` groups them by date as provisional campaigns.
 
-The first quarterly campaign, `results/2026-Q4/`, ran on the dedicated server before
+The first campaign, `results/2026-Q4/`, ran on the dedicated server before
 `scripts/campaign.sh` drove the cycle: four runs of `scripts/gtfs_france_runs.sh` of kgc-bench,
 from 2026-11-30 to 2026-12-06. Its `campaign.json` was written after the fact from their results
 (field `written_after`), it has no `plan.json`, and its control set is taken from the rows of the
@@ -189,9 +190,10 @@ Group** (KGC CG), whose GitHub organisation [kg-construct](https://github.com/kg
 the RML specifications, their test cases and the KGCW Challenge, in either of two forms, at the
 group's choice:
 
-- **a transfer** of the repository and of its maintenance to kg-construct;
+- **a transfer** of the repository, and of kgc-bench, and of their maintenance to kg-construct, with
+  maintainers and owners among the members of the group and the developers of the engines;
 - **co-maintenance**: members of the group get write access, review submissions and outputs that
-  differ, and run quarterly campaigns on a server of their own.
+  differ, and run campaigns on a server of their own.
 
 Either form is subject to the group's acceptance; nothing has been agreed yet.
 

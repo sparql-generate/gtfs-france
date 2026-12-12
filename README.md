@@ -13,7 +13,7 @@ columns, its official RML mapping) so that the two can be compared.
 | Shapes | in every copy (most of the triples) | only in the regional and urban feeds; none in the rail core |
 | Heterogeneity | none (copies) | absent optional files and columns, row orders, sizes from 6 to 159,379 trips |
 
-**Status:** snapshot of 2026-11-28; first quarterly campaign, `results/2026-Q4/`, measured on the
+**Status:** snapshot of 2026-11-28; first half-yearly campaign, `results/2026-Q4/`, measured on the
 dedicated server from 2026-11-30 to 2026-12-06 (three runs per configuration, limits of 600 s and
 24 GB). The earlier runs of a shared workstation stay in their directories as a provisional
 campaign.
@@ -55,13 +55,13 @@ the data (about 25 GB once built) on another file system.
 | `results/` | the `perf.csv` of the runs of GTFS France |
 | `maps/` | maps of the scales (`gtfs_france/maps.py`) |
 | `scripts/runs.sh` | the engines one at a time, with their patches (`scripts/patched_runs.sh` of kgc-bench) |
-| `tests/` | tests of the package, of the site and of the quarterly cycle |
+| `tests/` | tests of the package, of the site and of the half-yearly cycle |
 | `site/` | the results site, served by GitHub Pages: built from `results/`, `snapshot/` and `maps/` by `scripts/build_site.py` (`scripts/site_model.py`, `scripts/site_figures.py`, `scripts/site_assets/` with Leaflet 1.9.4) |
 | `maps/web/` | the layers of the interactive map of the site, simplified GeoJSON (`python3 -m gtfs_france.maps --only web`) |
-| `results/<YYYY-Qn>/` | a quarterly campaign: `perf.csv`, `perf-runs.csv`, `machine.json`, `campaign.json`, `control/` (MAINTENANCE.md); its runs of GTFS-Madrid-Bench are the reference of the Madrid fit of the main figure |
-| `results/madrid-*` | GTFS-Madrid-Bench on the shared workstation of the provisional runs: the reference of the Madrid fit when no quarterly campaign measured it |
+| `results/<YYYY-Qn>/` | a half-yearly campaign, named by the quarter of its cut-off date: `perf.csv`, `perf-runs.csv`, `machine.json`, `campaign.json`, `control/` (MAINTENANCE.md); its runs of GTFS-Madrid-Bench are the reference of the Madrid fit of the main figure |
+| `results/madrid-*` | GTFS-Madrid-Bench on the shared workstation of the provisional runs: the reference of the Madrid fit when no campaign measured it |
 | `scripts/population.py`, `snapshot/population.csv` | the inhabitants that each feed serves, from the base of the transport authorities of Cerema (« Liste et composition des AOM au 1/1/26 », ODbL; attribution in [DATA-LICENCES.md](DATA-LICENCES.md)) |
-| `MAINTENANCE.md`, `scripts/quarterly.py`, `scripts/campaign.sh`, `scripts/campaign-plan.tsv`, `submissions/` | the quarterly cycle: submissions of engines, incremental campaigns on the dedicated server, publication |
+| `MAINTENANCE.md`, `scripts/quarterly.py`, `scripts/campaign.sh`, `scripts/campaign-plan.tsv`, `submissions/` | the half-yearly cycle: submissions of engines, incremental campaigns on the dedicated server, publication |
 
 The data are **not** in git (`data/` is ignored). `python3 -m gtfs_france.snapshot` rebuilds
 them under `data/`. The base mapping is that of GTFS-Madrid-Bench (Apache-2.0), read from the
@@ -272,7 +272,7 @@ preview it locally: `python3 -m http.server -d site 8000`, then <http://localhos
 
 Engine authors submit a new engine or a new version with the
 [engine submission form](.github/ISSUE_TEMPLATE/engine-submission.yml); the maintainer measures
-the accepted ones every quarter (cut-off dates 1 March, 1 June, 1 September, 1 December), under the rules of
+the accepted ones every six months (cut-off dates 1 June and 1 December), under the rules of
 [MAINTENANCE.md](MAINTENANCE.md); [CONTRIBUTING.md](CONTRIBUTING.md) lists the other ways
 to contribute.
 

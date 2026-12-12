@@ -234,7 +234,10 @@ def test_current_quarter():
     import datetime
     d = datetime.date
     assert Q.current_quarter(d(2027, 2, 28)) == "2026-Q4"
-    assert Q.current_quarter(d(2027, 3, 1)) == "2027-Q1"
+    assert Q.current_quarter(d(2027, 3, 1)) == "2026-Q4"      # two cut-off dates a year
+    assert Q.current_quarter(d(2027, 5, 31)) == "2026-Q4"
+    assert Q.current_quarter(d(2027, 6, 1)) == "2027-Q2"
+    assert Q.current_quarter(d(2027, 11, 30)) == "2027-Q2"
     assert Q.current_quarter(d(2027, 12, 15)) == "2027-Q4"
 
 

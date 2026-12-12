@@ -1,5 +1,5 @@
 name: Engine submission
-description: Ask for a new engine, or a new version of a listed engine, to be measured in the next quarterly campaign of GTFS France.
+description: Ask for a new engine, or a new version of a listed engine, to be measured in the next half-yearly campaign of GTFS France.
 title: "[engine] <name> <version>"
 labels: ["engine-submission"]
 body:
@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Thank you for submitting an engine. The maintainer measures the submissions accepted before the
-        cut-off date of a quarter (1 March, 1 June, 1 September, 1 December) in the campaign of that quarter,
+        cut-off date of a campaign (1 June, 1 December) in that campaign,
         under the rules of [MAINTENANCE.md](../blob/main/MAINTENANCE.md).
 
         The maintainer never runs the commands of this form as written: they are read, reviewed, and turned

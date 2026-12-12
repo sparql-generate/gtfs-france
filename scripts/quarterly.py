@@ -60,7 +60,7 @@ ADAPTERS = os.path.join(ROOT, "submissions", "adapters.csv")
 SUBMISSIONS = os.path.join(ROOT, "submissions", "submissions.json")
 FORM = os.path.join(ROOT, ".github", "ISSUE_TEMPLATE", "engine-submission.yml")
 QUARTER = re.compile(r"^(\d{4})-Q([1-4])$")
-CUTOFF_MONTH = {1: 3, 2: 6, 3: 9, 4: 12}
+CUTOFF_MONTH = {2: 6, 4: 12}   # two campaigns a year, named by the quarter of their cut-off date
 
 # the groups of the plan
 GROUPS = {"rml": ["morph-kgc", "flexrml", "sdm-rdfizer", "burp", "rmlmapper", "sg-java-translated",
@@ -119,8 +119,8 @@ def now():
 
 
 def current_quarter(today=None):
-    """The campaign of the cut-off date last passed: 1 March -> Q1, 1 June -> Q2, 1 September ->
-    Q3, 1 December -> Q4 (January and February: Q4 of the year before)."""
+    """The campaign of the cut-off date last passed: 1 June -> Q2, 1 December -> Q4 (January to
+    May: Q4 of the year before)."""
     d = today or datetime.date.today()
     q = max((q for q, m in CUTOFF_MONTH.items() if (d.month, d.day) >= (m, 1)), default=None)
     return "%d-Q%d" % (d.year, q) if q else "%d-Q4" % (d.year - 1)
