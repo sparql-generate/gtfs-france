@@ -22,8 +22,8 @@ campaign.
 `https://w3id.org/gtfs-france/<path>` to the file or folder `<path>` of this repository
 (`https://w3id.org/gtfs-france/challenges/lists/`, `.../snapshot/manifest.csv`); the IRIs of the
 DCAT description of a snapshot are under `https://w3id.org/gtfs-france/<date>/`.
-**Data:** the redistributable feeds of the snapshot, normalised, are deposited on Zenodo under
-the ODbL, [doi:10.5281/zenodo.25109630](https://doi.org/10.5281/zenodo.25109630). The releases
+**Data:** the archives of the redistributable feeds of the snapshot, as downloaded, are deposited
+on Zenodo under the ODbL, [doi:10.5281/zenodo.24682947](https://doi.org/10.5281/zenodo.24682947). The releases
 of this repository are archived on Zenodo; [CITATION.cff](CITATION.cff) says how to cite them.
 
 ## Quick start
@@ -68,7 +68,6 @@ the data (about 25 GB once built) on another file system.
 | `maps/web/` | the layers of the interactive map of the site, simplified GeoJSON (`python3 -m gtfs_france.maps --only web`) |
 | `results/<YYYY-Qn>/` | a half-yearly campaign, named by the quarter of its cut-off date: `perf.csv`, `perf-runs.csv`, `machine.json`, `campaign.json`, `control/` (MAINTENANCE.md); its runs of GTFS-Madrid-Bench are the reference of the Madrid fit of the main figure |
 | `results/madrid-*` | GTFS-Madrid-Bench on the shared workstation of the provisional runs: the reference of the Madrid fit when no campaign measured it |
-| `scripts/deposit.py` | the files of the Zenodo deposit of a snapshot: the redistributable feeds, normalised, with the manifest as attribution notice |
 | `scripts/population.py`, `snapshot/population.csv` | the inhabitants that each feed serves, from the base of the transport authorities of Cerema (« Liste et composition des AOM au 1/1/26 », ODbL; attribution in [DATA-LICENCES.md](DATA-LICENCES.md)) |
 | `MAINTENANCE.md`, `scripts/quarterly.py`, `scripts/campaign.sh`, `scripts/campaign-plan.tsv`, `submissions/` | the half-yearly cycle: submissions of engines, incremental campaigns on the dedicated server, publication |
 
@@ -258,7 +257,7 @@ Licence Ouverte 1.0 and 2.0, Licence Mobilités for Île-de-France Mobilités an
 per feed by the manifest; the feeds under the Licence Mobilités are measured and never
 redistributed. Our reading of the licences and the conditions of a redistribution of the
 snapshot (Zenodo) are in [DATA-LICENCES.md](DATA-LICENCES.md); the deposit of the snapshot of
-2026-11-28 is [doi:10.5281/zenodo.25109630](https://doi.org/10.5281/zenodo.25109630).
+2026-11-28 is [doi:10.5281/zenodo.24682947](https://doi.org/10.5281/zenodo.24682947).
 
 ## The challenges
 

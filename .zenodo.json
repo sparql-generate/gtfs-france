@@ -12,7 +12,7 @@
   "license": "apache-2.0",
   "keywords": ["GTFS", "RML", "knowledge graph construction", "benchmark", "open transport data"],
   "related_identifiers": [
-    {"identifier": "10.5281/zenodo.25109630", "relation": "isSupplementedBy", "resource_type": "dataset", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.24682947", "relation": "isSupplementedBy", "resource_type": "dataset", "scheme": "doi"},
     {"identifier": "https://w3id.org/gtfs-france", "relation": "isDocumentedBy", "scheme": "url"},
     {"identifier": "https://github.com/sparql-generate/kgc-bench", "relation": "requires", "scheme": "url"}
   ]
